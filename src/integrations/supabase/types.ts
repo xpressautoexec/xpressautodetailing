@@ -25,6 +25,7 @@ export type Database = {
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           company_name?: string | null
           created_at?: string
@@ -67,6 +68,7 @@ export type Database = {
           time_on_site: string | null
           vehicle: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           category: string
@@ -117,6 +119,7 @@ export type Database = {
           source: string
           starts_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -178,6 +181,7 @@ export type Database = {
           vehicle_year: string | null
           wbraid: string | null
         }
+        ComputedFields: never
         Insert: {
           area?: string | null
           company_name?: string | null
@@ -265,7 +269,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_notify_contact_secret: { Args: never; Returns: string }
+      get_notify_contact_secret: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
