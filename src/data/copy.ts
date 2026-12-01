@@ -121,7 +121,7 @@ export const PASS_COPY = {
     },
   },
   terms: [
-    { title: `${PASS_TERM_MONTHS}-month membership, billed monthly`, body: `Card on file. Your first month is charged at sign-up. After ${PASS_TERM_MONTHS} months it continues month to month; cancel with 30 days' written notice. Leaving early costs $${PASS_EARLY_EXIT_FEE} plus GST.` },
+    { title: `${PASS_TERM_MONTHS}-month membership, billed monthly`, body: `Card on file. Your first month is charged at sign-up. After ${PASS_TERM_MONTHS} months it continues month to month; cancel with 30 days' written notice. Leaving early costs the regular price of the included visits and items you've used, less the membership fees you've paid, with a $${PASS_EARLY_EXIT_FEE} minimum, plus GST.` },
     { title: "Included visits run on your membership year", body: "Book them when it suits you, one per season works best. Unused included visits end with the membership year." },
     { title: "Winter visits", body: "From November to March, included details happen at our heated Airdrie shop, or mobile when the weather allows." },
     { title: "Add a second vehicle", body: `Put another vehicle on the same membership for $${tier("silver").secondVehicle}/month on Silver or $${tier("gold").secondVehicle}/month on Gold. It gets the full set of benefits.` },

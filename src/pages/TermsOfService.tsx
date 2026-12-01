@@ -167,7 +167,7 @@ const TermsOfService = () => (
 
             <div>
               <h2 className="font-heading text-xl font-semibold text-ink mb-3">12.2 Xpress Pass Membership</h2>
-              <p>Xpress Pass is a 12-month membership that then continues month to month. Monthly charges include GST and are made to your saved card. Cancellation requires 30 days' written notice; leaving within the first 12 months costs $99 plus GST unless we waive it. The full Xpress Pass Membership Agreement, shown and accepted at enrollment and emailed to you, governs the membership. Where it differs from these Terms, the agreement applies.</p>
+              <p>Xpress Pass is a 12-month membership that then continues month to month. Monthly charges include GST and are made to your saved card. Cancellation requires 30 days' written notice; leaving within the first 12 months costs an early exit fee equal to the regular price of the included visits and items you have used, less the membership fees you have paid before GST, with a minimum of $99, plus GST, unless we waive it. The full Xpress Pass Membership Agreement, shown and accepted at enrollment and emailed to you, governs the membership. Where it differs from these Terms, the agreement applies.</p>
             </div>
 
             <div>
