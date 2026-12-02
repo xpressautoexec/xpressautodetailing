@@ -1,6 +1,7 @@
 import BookingAssistant from "@/components/BookingAssistant";
 import { HubBookingProvider } from "@/lib/hubBooking";
 import BlackFridayBanner from "@/components/BlackFridayBanner";
+import WaterRestrictionBanner from "@/components/WaterRestrictionBanner";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -130,6 +131,7 @@ export const AnimatedRoutes = () => {
         location.pathname.startsWith("/lp/") ? "legacy-lp" : "main-site"
       }
     >
+      <WaterRestrictionBanner />
       <BlackFridayBanner />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>

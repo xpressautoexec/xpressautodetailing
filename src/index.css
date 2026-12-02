@@ -390,3 +390,9 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sale-banner-h, 0px) + 1r
   .main-site:has(.bf-banner) .site-header .nav-item { padding-inline: .4rem; letter-spacing: 0; }
   .main-site:has(.bf-banner) .site-header .pill-action { padding-inline: 1rem; }
 }
+
+/* Temporary service notice: City of Calgary Stage 4 water restrictions (Nov-Dec 2026). */
+.water-notice { background: hsl(var(--tint)); color: hsl(var(--ink)); border-bottom: 1px solid hsl(var(--border)); border-top: 3px solid hsl(var(--primary)); font-family: "Sofia Sans", sans-serif; }
+.water-notice-icon { color: hsl(var(--primary)); }
+.water-notice-link { color: hsl(var(--action)); }
+.water-notice-link:hover { color: hsl(var(--ink)); }
