@@ -510,3 +510,15 @@ export const CANCELLATION_SECTIONS: { title: string; body: string[] }[] = [
     ],
   },
 ];
+
+/** Temporary notice for the City of Calgary Stage 4 outdoor water restrictions (Nov 2026). */
+export const WATER_RESTRICTION_COPY = {
+  label: "Calgary water restrictions",
+  title: "Stage 4 water restrictions are in effect in Calgary from November 4, and are expected to lift the week of December 7.",
+  body: "Until then, all exterior work, including washes and exterior details, is done at our heated Airdrie shop only. Interior details are still available as mobile appointments with no changes.",
+  questions: `Questions? Call ${PHONE}.`,
+  sourceLabel: "City of Calgary notice (Water Utility Bylaw 40M2006)",
+  sourceUrl: "https://www.calgary.ca/content/dam/www/uep/water/documents/water-documents/Declaration-Stage-4-Water-Restrictions-Nov-4-2026.pdf",
+  /** Banner hides itself after this moment (end of Dec 13, 2026 MT). Extend if the City extends the restrictions. */
+  hideAfter: Date.parse("2026-12-14T06:59:59Z"),
+};
