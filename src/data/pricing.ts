@@ -857,6 +857,8 @@ export const TRAINING = [
     book: "https://fieldd.me/q/75Uzy",
     duration: "1 day",
     schedule: "1 day, 6–8 hours",
+    level: "Beginner",
+    prerequisite: "None",
     forWho: "Beginners who want to learn proper detailing from the ground up.",
     includes: [
       "Interior deep cleaning and hot-water extraction",
@@ -875,6 +877,8 @@ export const TRAINING = [
     book: "https://fieldd.me/q/w_cb9",
     duration: "2 days",
     schedule: "2 days, 6–8 hours each day",
+    level: "Intermediate",
+    prerequisite: "Detailing experience or Detailing Fundamentals",
     forWho: "Detailers ready to add machine correction to their services.",
     includes: [
       "Paint thickness measurement and assessment",
@@ -892,6 +896,8 @@ export const TRAINING = [
     book: "https://fieldd.me/q/Js-VA",
     duration: "4 hours",
     schedule: "4 hours",
+    level: "Intermediate",
+    prerequisite: "Detailing experience; best taken with Paint Correction Mastery",
     /** Discounted price when taken together with Paint Correction Mastery. */
     addOn: { courseId: "paint-correction", price: 399, book: "https://fieldd.me/q/QW5E2" },
     forWho: "Detailers who want to offer ceramic coatings properly, from prep to cure.",
@@ -905,6 +911,19 @@ export const TRAINING = [
     ],
   },
 ];
+
+/** Paint Correction Mastery + Ceramic Coating booked together (coating at its add-on price). */
+export const TRAINING_BUNDLE = (() => {
+  const coating = TRAINING.find((c) => c.addOn)!;
+  const base = TRAINING.find((c) => c.id === coating.addOn!.courseId)!;
+  return {
+    name: `${base.name} + ${coating.name}`,
+    price: base.price + coating.addOn!.price,
+    savings: coating.price - coating.addOn!.price,
+    book: coating.addOn!.book,
+    duration: `${base.duration} + ${coating.duration}`,
+  };
+})();
 
 /**
  * Training promo code. Fieldd > Discounts > TRAINING10: 10% off, training courses only,
