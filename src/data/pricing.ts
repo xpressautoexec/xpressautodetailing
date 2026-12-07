@@ -890,38 +890,65 @@ export const TRAINING = [
     ],
   },
   {
-    id: "ceramic-coating",
-    name: "Ceramic Coating",
-    price: 599,
-    book: "https://fieldd.me/q/Js-VA",
-    duration: "4 hours",
-    schedule: "4 hours",
+    id: "correction-ceramic",
+    name: "Paint Correction Mastery + Ceramic",
+    price: 1250,
+    /** Struck-through anchor: Paint Correction Mastery + the old standalone Ceramic Coating course. */
+    compareAt: 1498,
+    /** Fieldd > Training Courses: correction + ceramic combo. Day 2 runs the next day and is confirmed by us. */
+    book: "https://fieldd.me/q/QW5E2",
+    duration: "2 days",
+    schedule: "2 days, 8 hours each day",
     level: "Intermediate",
-    prerequisite: "Detailing experience; best taken with Paint Correction Mastery",
-    /** Discounted price when taken together with Paint Correction Mastery. */
-    addOn: { courseId: "paint-correction", price: 399, book: "https://fieldd.me/q/QW5E2" },
-    forWho: "Detailers who want to offer ceramic coatings properly, from prep to cure.",
+    prerequisite: "Detailing experience or Detailing Fundamentals",
+    forWho: "Everything in Paint Correction Mastery, plus ceramic coating from prep to cure, so you can sell both on the same job.",
     includes: [
-      "Surface preparation and decontamination",
-      "Correction before coating",
+      "Everything in Paint Correction Mastery",
+      "Surface prep and panel wipe before coating",
       "Coating application across several product lines",
       "Curing, environment and layering",
       "Maintenance coatings and aftercare",
       "Setting client expectations",
     ],
   },
+  {
+    id: "ppf-installation",
+    name: "PPF Installation",
+    price: 1950,
+    /** Not bookable yet: card shows "Coming soon" and the CTA goes to the seat request form. */
+    comingSoon: true,
+    book: null,
+    duration: "3 days",
+    schedule: "3 days, 6–8 hours each day",
+    level: "Advanced",
+    prerequisite: "Detailing experience; correction experience helps",
+    forWho: "Detailers ready to add paint protection film, one of the highest-ticket services in detailing.",
+    includes: [
+      "Film types, finishes and warranties",
+      "Surface prep and decontamination for film",
+      "Pattern software and plotter cutting",
+      "Slip and tack solutions, squeegee technique",
+      "Stretching, edges, corners and wrapped edges",
+      "Inspection, aftercare and client handover",
+    ],
+  },
 ];
 
-/** Paint Correction Mastery + Ceramic Coating booked together (coating at its add-on price). */
-export const TRAINING_BUNDLE = (() => {
-  const coating = TRAINING.find((c) => c.addOn)!;
-  const base = TRAINING.find((c) => c.id === coating.addOn!.courseId)!;
+/** "Learn it all": Fundamentals + Correction & Ceramic + PPF at one price. Struck-through total uses each course's compareAt or price. */
+export const TRAINING_PRO = (() => {
+  const ids = ["detailing-fundamentals", "correction-ceramic", "ppf-installation"];
+  const courses = ids.map((id) => TRAINING.find((c) => c.id === id)!);
+  const compareAt = courses.reduce((sum, c) => sum + (c.compareAt ?? c.price), 0);
+  const price = 3100;
   return {
-    name: `${base.name} + ${coating.name}`,
-    price: base.price + coating.addOn!.price,
-    savings: coating.price - coating.addOn!.price,
-    book: coating.addOn!.book,
-    duration: `${base.duration} + ${coating.duration}`,
+    id: "pro-path",
+    name: "The Pro Path",
+    courses,
+    price,
+    compareAt,
+    savings: compareAt - price,
+    duration: "6 days",
+    schedule: "6 days across three courses",
   };
 })();
 

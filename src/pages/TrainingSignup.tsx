@@ -8,7 +8,13 @@ import SEO from "@/components/SEO";
 import { Section, btnPrimary, cardClass } from "@/components/site/Section";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { TRAINING, TRAINING_TERMS, money } from "@/data/pricing";
+import { TRAINING, TRAINING_PRO, TRAINING_TERMS, money } from "@/data/pricing";
+
+/** Seat-request options: every course plus the Pro Path bundle. */
+const OPTIONS: { id: string; name: string; schedule: string; price: number; compareAt?: number; comingSoon?: boolean }[] = [
+  ...TRAINING,
+  TRAINING_PRO,
+];
 import { NAP } from "@/data/copy";
 import { trackLead } from "@/lib/tracking";
 
@@ -23,14 +29,14 @@ const inputClass =
  */
 const TrainingSignup = () => {
   const [searchParams] = useSearchParams();
-  const preselected = TRAINING.some((c) => c.id === searchParams.get("course")) ? searchParams.get("course")! : "";
+  const preselected = OPTIONS.some((c) => c.id === searchParams.get("course")) ? searchParams.get("course")! : "";
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [courseId, setCourseId] = useState(preselected);
   const [form, setForm] = useState({ name: "", email: "", phone: "", timing: TIMING[0], experience: "" });
 
-  const course = TRAINING.find((c) => c.id === courseId);
+  const course = OPTIONS.find((c) => c.id === courseId);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -62,7 +68,7 @@ const TrainingSignup = () => {
       <div className="min-h-screen bg-canvas">
         <SEO
           title="Request a Training Seat | Xpress Detailing Training"
-          description={`Request a 1-on-1, hands-on detailing, paint correction or ceramic coating course in Calgary.`}
+          description={`Request a 1-on-1, hands-on detailing, paint correction, ceramic coating or PPF course in Calgary.`}
           canonical="/training/signup"
         />
         <Navbar />
@@ -97,7 +103,7 @@ const TrainingSignup = () => {
               <fieldset>
                 <legend className="font-heading text-xl font-semibold text-ink">Course</legend>
                 <div className="mt-4 space-y-3">
-                  {TRAINING.map((c) => (
+                  {OPTIONS.map((c) => (
                     <label
                       key={c.id}
                       className={`flex cursor-pointer items-center justify-between gap-4 rounded-card border p-4 transition-colors ${
@@ -118,15 +124,13 @@ const TrainingSignup = () => {
                           <span className="block text-sm text-muted-ink">
                             {c.schedule}
                           </span>
-                          {c.addOn && (
-                            <span className="block text-sm text-muted-ink">
-                              {money(c.addOn.price)} when added to{" "}
-                              {TRAINING.find((t) => t.id === c.addOn?.courseId)?.name}
-                            </span>
-                          )}
+                          {c.comingSoon && <span className="block text-sm font-semibold text-electric">Coming soon</span>}
                         </span>
                       </span>
-                      <span className="font-heading text-lg font-semibold tabular-nums text-ink">{money(c.price)}</span>
+                      <span className="text-right">
+                        {c.compareAt && <s className="block text-sm text-muted-ink">{money(c.compareAt)}</s>}
+                        <span className="font-heading text-lg font-semibold tabular-nums text-ink">{money(c.price)}</span>
+                      </span>
                     </label>
                   ))}
                 </div>

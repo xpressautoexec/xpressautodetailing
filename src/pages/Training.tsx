@@ -25,9 +25,10 @@ import correctionImg from "@/assets/jobs/hero-ceramic-machine-polish.webp";
 import coatingImg from "@/assets/jobs/ceramic-rav4-finest-reserve-hood.webp";
 import oneOnOneImg from "@/assets/jobs/ceramic-mini-machine-polish-hood.webp";
 import shopImg from "@/assets/jobs/hero-paint-ceramics-xpress-studio.webp";
+import ppfImg from "@/assets/ppf-hero.jpg";
 import { PHOTOS } from "@/data/photos";
 import WorkShowcase from "@/components/site/WorkShowcase";
-import { TRAINING, TRAINING_BUNDLE, TRAINING_PROMO, TRAINING_TERMS, money } from "@/data/pricing";
+import { TRAINING, TRAINING_PRO, TRAINING_PROMO, TRAINING_TERMS, money } from "@/data/pricing";
 import BookLink from "@/components/site/BookLink";
 import { CERAMIC_CERTIFICATIONS, NAP, SHOP, TRAINING_CERTIFICATION } from "@/data/copy";
 import QualityProducts from "@/components/site/QualityProducts";
@@ -37,10 +38,11 @@ type Course = (typeof TRAINING)[number];
 const COURSE_IMAGES: Record<string, { src: string; alt: string }> = {
   "detailing-fundamentals": { src: fundamentalsImg, alt: "BMW red leather front seats after an interior detail" },
   "paint-correction": { src: correctionImg, alt: "Dual-action polisher working compound on black paint" },
-  "ceramic-coating": { src: coatingImg, alt: "CARPRO coating box on a freshly coated hood in the shop" },
+  "correction-ceramic": { src: coatingImg, alt: "CARPRO coating box on a freshly coated hood in the shop" },
+  "ppf-installation": { src: ppfImg, alt: "Squeegee setting paint protection film on a hood" },
 };
 
-const [fundamentals, correction, coating] = TRAINING;
+const [fundamentals, correction, correctionCeramic, ppf] = TRAINING;
 const minPrice = Math.min(...TRAINING.map((c) => c.price));
 
 const FACTS = [
@@ -55,13 +57,13 @@ const PATHS = [
     who: "Starting a detailing business",
     body: "You want a skill you can charge for. Start with the fundamentals, including pricing and startup basics, then add correction and coating when you are ready to sell higher-ticket work.",
     start: fundamentals,
-    then: TRAINING_BUNDLE.name,
+    then: `${correctionCeramic.name}, then ${ppf.name}`,
   },
   {
     who: "Already detailing, ready to level up",
-    body: "You can clean a car properly and want to add machine correction and ceramic coating to your menu. Take both together and save on the coating course.",
-    start: correction,
-    then: coating.name,
+    body: "You can clean a car properly and want to add machine correction and ceramic coating to your menu, then paint protection film.",
+    start: correctionCeramic,
+    then: ppf.name,
   },
   {
     who: "Enthusiast who wants it done right",
@@ -72,7 +74,7 @@ const PATHS = [
 ];
 
 const STEPS = [
-  { t: "Pick your course", b: "Choose the course that fits where you are now. Not sure? Call and we will point you to the right one." },
+  { t: "Pick your course", b: `Choose the course that fits where you are now, or take ${TRAINING_PRO.name} and learn it all. Not sure? Call and we will point you to the right one.` },
   { t: "Book your date", b: `Book online and pick any open date. Full-day courses run 9 AM to 5 PM at our ${SHOP.city} shop.` },
   { t: "Work on real vehicles", b: "You run the tools yourself, with the instructor beside you correcting technique as you go." },
   { t: "Leave certified", b: `Every graduate receives the ${TRAINING_CERTIFICATION}, with a certificate you can show clients and employers.` },
@@ -96,12 +98,16 @@ const trainingFAQs = [
     a: `At our heated shop: ${SHOP.full}. Full-day courses run 9 AM to 5 PM.`,
   },
   {
+    q: "What is the Pro Path?",
+    a: `All three core courses, taken in order: ${TRAINING_PRO.courses.map((c) => c.name).join(", then ")}. ${TRAINING_PRO.duration} of 1-on-1 training for ${money(TRAINING_PRO.price)}, saving ${money(TRAINING_PRO.savings)} on the separate prices. Call or request your dates and we will schedule all three.`,
+  },
+  {
     q: "Do I get certified?",
     a: `Yes. Every graduate who completes the course earns the ${TRAINING_CERTIFICATION}, with a certificate you can show clients and employers.`,
   },
   {
     q: "How do I book?",
-    a: `Book online and pick your date. For ${correction.name}, you book Day 1 and Day 2 runs the next day; we confirm both by email. If none of the open dates work, request a different date and we will find one.`,
+    a: `Book online and pick your date. For the two-day courses, you book Day 1 and Day 2 runs the next day; we confirm both by email. ${ppf.name} is coming soon: request a seat and we will email you when dates open. If none of the open dates work, request a different date and we will find one.`,
   },
   {
     q: "Can I change my date?",
@@ -109,7 +115,7 @@ const trainingFAQs = [
   },
   {
     q: "Is there a discount?",
-    a: `Yes. Enter ${TRAINING_PROMO.code} at online checkout for ${TRAINING_PROMO.percent}% off any course, one use per student. Taking ${coating.name} together with ${correction.name} also drops the coating course to ${money(coating.addOn!.price)}.`,
+    a: `Yes. ${correctionCeramic.name} is ${money(correctionCeramic.price)}, down from ${money(correctionCeramic.compareAt!)}. ${TRAINING_PRO.name} covers ${TRAINING_PRO.courses.map((c) => c.name).join(", ")} for ${money(TRAINING_PRO.price)}, down from ${money(TRAINING_PRO.compareAt)}. Booking a single course online? Enter ${TRAINING_PROMO.code} at checkout for ${TRAINING_PROMO.percent}% off, one use per student.`,
   },
 ];
 
@@ -119,25 +125,40 @@ const CourseCard = ({ c, index }: { c: Course; index: number }) => {
     <article className={`${cardClass} flex flex-col overflow-hidden`}>
       <div className="relative">
         <img src={img.src} alt={img.alt} loading="lazy" className="aspect-[16/10] w-full object-cover" />
-        <span className="absolute left-4 top-4 rounded-full bg-canvas/95 px-3 py-1 text-xs font-semibold uppercase tracking-label text-ink">
-          {c.level}
-        </span>
+        <div className="absolute left-4 top-4 flex gap-2">
+          <span className="rounded-full bg-canvas/95 px-3 py-1 text-xs font-semibold uppercase tracking-label text-ink">
+            {c.level}
+          </span>
+          {c.comingSoon && (
+            <span className="rounded-full bg-electric px-3 py-1 text-xs font-semibold uppercase tracking-label text-primary-foreground">
+              Coming soon
+            </span>
+          )}
+        </div>
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <p className="num text-sm text-electric">Course 0{index + 1}</p>
         <h3 className="mt-1 font-heading text-2xl font-bold leading-tight text-ink">{c.name}</h3>
-        <div className="mt-4 flex items-end justify-between gap-4 border-y border-line py-4">
-          <div className="space-y-1 text-sm text-ink-2">
+        <div className="mt-4 border-y border-line py-4">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <p className="num text-4xl leading-none text-ink">{money(c.price)}</p>
+            {c.compareAt && (
+              <p className="text-sm text-muted-ink">
+                <s>{money(c.compareAt)}</s>{" "}
+                <span className="font-semibold text-electric">Save {money(c.compareAt - c.price)}</span>
+              </p>
+            )}
+          </div>
+          <div className="mt-3 space-y-1 text-sm text-ink-2">
             <p className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-electric" aria-hidden="true" />
+              <Clock className="h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
               {c.schedule}
             </p>
             <p className="flex items-center gap-2">
-              <UserRound className="h-4 w-4 text-electric" aria-hidden="true" />
+              <UserRound className="h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
               1-on-1, hands-on
             </p>
           </div>
-          <p className="num text-4xl leading-none text-ink">{money(c.price)}</p>
         </div>
         <p className="mt-4 text-[15px] leading-relaxed text-ink-2">{c.forWho}</p>
         <p className="mt-5 text-xs font-semibold uppercase tracking-label text-muted-ink">What you'll learn</p>
@@ -153,9 +174,15 @@ const CourseCard = ({ c, index }: { c: Course; index: number }) => {
           <Award className="h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
           Includes the {TRAINING_CERTIFICATION}
         </p>
-        <BookLink href={c.book} className={`${btnPrimary} mt-5 w-full`}>
-          Book {c.name}
-        </BookLink>
+        {c.book ? (
+          <BookLink href={c.book} className={`${btnPrimary} mt-5 w-full`}>
+            Book online
+          </BookLink>
+        ) : (
+          <Link to={`/training/signup?course=${c.id}`} className={`${btnSecondary} mt-5 w-full`}>
+            Request a seat
+          </Link>
+        )}
       </div>
     </article>
   );
@@ -166,7 +193,7 @@ const Training = () => (
     <div className="min-h-screen bg-canvas">
       <SEO
         title="Auto Detailing Training Calgary"
-        description={`1-on-1, hands-on detailing, paint correction and ceramic coating courses at our Airdrie shop, serving Calgary. Certification included, from ${money(minPrice)}.`}
+        description={`1-on-1, hands-on detailing, paint correction, ceramic coating and PPF courses at our Airdrie shop, serving Calgary. Certification included, from ${money(minPrice)}.`}
         canonical="/training"
         jsonLd={[buildFAQJsonLd(trainingFAQs)]}
       />
@@ -176,7 +203,7 @@ const Training = () => (
         openings={false}
         eyebrow="1-on-1 · hands-on · certified"
         title="Detailing training"
-        subtitle={`Learn detailing, paint correction and ceramic coating 1-on-1 from the crew that does the work every day. Real vehicles, professional products, and the instructor to yourself. Courses from ${money(minPrice)}.`}
+        subtitle={`Learn detailing, paint correction, ceramic coating and PPF 1-on-1 from the crew that does the work every day. Real vehicles, professional products, and the instructor to yourself. Courses from ${money(minPrice)}.`}
         image={heroImg}
         imageAlt="Student machine polishing a MINI hood during a 1-on-1 course"
         ctaType="call"
@@ -210,34 +237,51 @@ const Training = () => (
         <SectionHeading
           eyebrow="Courses"
           title="Choose your course"
-          intro="Three courses, each taught 1-on-1 at our shop. Prices include every tool and product used on the day, and every graduate leaves certified."
+          intro="Four courses, each taught 1-on-1 at our shop. Prices include every tool and product used on the day, and every graduate leaves certified."
         />
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {TRAINING.map((c, i) => (
             <CourseCard key={c.id} c={c} index={i} />
           ))}
         </div>
 
-        {/* Bundle */}
+        {/* Pro Path */}
         <div className="mt-5 grid overflow-hidden rounded-card bg-charcoal lg:grid-cols-[1fr_auto]">
           <div className="p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-label text-primary-foreground/60">Best value</p>
+            <p className="text-xs font-semibold uppercase tracking-label text-primary-foreground/60">Learn it all</p>
             <h3 className="mt-2 font-heading text-2xl font-bold leading-tight text-primary-foreground sm:text-3xl">
-              {TRAINING_BUNDLE.name}
+              {TRAINING_PRO.name}
             </h3>
             <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-primary-foreground/70">
-              A coating is only as good as the correction under it, so learn the two together. Book both and the
-              coating course drops to {money(coating.addOn!.price)}. {TRAINING_BUNDLE.duration} of 1-on-1 training.
+              Go from your first wash to installing film. Three courses taken in order, {TRAINING_PRO.duration} of 1-on-1
+              training, one price.
             </p>
+            <ol className="mt-6 grid gap-3 sm:grid-cols-3">
+              {TRAINING_PRO.courses.map((c, i) => (
+                <li key={c.id} className="border-t border-primary-foreground/15 pt-3">
+                  <span className="num text-sm text-primary-foreground/50">0{i + 1}</span>
+                  <p className="mt-1 font-semibold leading-snug text-primary-foreground">{c.name}</p>
+                  <p className="mt-0.5 text-sm text-primary-foreground/60">
+                    {c.duration} · {money(c.compareAt ?? c.price)}
+                    {c.comingSoon && " · coming soon"}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="flex flex-col justify-center gap-3 border-t border-primary-foreground/10 p-6 sm:p-8 lg:min-w-[300px] lg:border-l lg:border-t-0">
-            <div className="flex items-baseline gap-3">
-              <p className="num text-5xl leading-none text-primary-foreground">{money(TRAINING_BUNDLE.price)}</p>
-              <p className="text-sm font-semibold text-primary-foreground/70">Save {money(TRAINING_BUNDLE.savings)}</p>
-            </div>
-            <BookLink href={TRAINING_BUNDLE.book} className={`${btnPrimary} w-full`}>
-              Book both courses
-            </BookLink>
+          <div className="flex flex-col justify-center gap-3 border-t border-primary-foreground/10 p-6 sm:p-8 lg:min-w-[320px] lg:border-l lg:border-t-0">
+            <p className="text-sm text-primary-foreground/60">
+              <s>{money(TRAINING_PRO.compareAt)}</s>{" "}
+              <span className="font-semibold text-primary-foreground">Save {money(TRAINING_PRO.savings)}</span>
+            </p>
+            <p className="num text-5xl leading-none text-primary-foreground">{money(TRAINING_PRO.price)}</p>
+            <Link to={`/training/signup?course=${TRAINING_PRO.id}`} className={`${btnPrimary} mt-2 w-full`}>
+              Request your dates
+            </Link>
+            <a href={NAP.phoneHref} className={`${btnSecondaryDark} w-full`}>
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Call {NAP.phone}
+            </a>
           </div>
         </div>
 
@@ -256,10 +300,10 @@ const Training = () => (
       <Section tone="surface">
         <SectionHeading eyebrow="At a glance" title="Compare the courses" />
         <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-          <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
+          <table className="w-full min-w-[860px] border-collapse text-left text-[15px]">
             <thead>
               <tr className="border-b-2 border-ink">
-                <th scope="col" className="w-[22%] py-4 pr-4 text-xs font-semibold uppercase tracking-label text-muted-ink">
+                <th scope="col" className="w-[18%] py-4 pr-4 text-xs font-semibold uppercase tracking-label text-muted-ink">
                   <span className="sr-only">Detail</span>
                 </th>
                 {TRAINING.map((c) => (
@@ -281,12 +325,9 @@ const Training = () => (
                   label: "Price",
                   cell: (c: Course) => (
                     <span>
+                      {c.compareAt && <s className="block text-sm text-muted-ink">{money(c.compareAt)}</s>}
                       <span className="num text-2xl text-ink">{money(c.price)}</span>
-                      {c.addOn && (
-                        <span className="mt-1 block text-sm text-muted-ink">
-                          {money(c.addOn.price)} with {correction.name}
-                        </span>
-                      )}
+                      {c.comingSoon && <span className="mt-1 block text-sm text-muted-ink">Coming soon</span>}
                     </span>
                   ),
                 },
