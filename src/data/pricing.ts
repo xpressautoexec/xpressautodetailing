@@ -483,8 +483,8 @@ export const MARINE_SERVICES = [
 // ---------- HEADLIGHT RESTORATION ----------
 /** Per pair of headlights. Standalone visit, or added to a detail booking at the add-on rate. */
 export const HEADLIGHT_RESTORATION = {
-  standalone: 120,
-  addOn: 90,
+  standalone: 150,
+  addOn: 120,
   /** Fog light pair, added to a headlight restoration. Owner-approved Oct 2026. */
   fogLights: 60,
   time: "45 min",
