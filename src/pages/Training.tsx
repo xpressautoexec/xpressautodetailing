@@ -25,7 +25,7 @@ import correctionImg from "@/assets/jobs/hero-ceramic-machine-polish.webp";
 import coatingImg from "@/assets/jobs/ceramic-rav4-finest-reserve-hood.webp";
 import oneOnOneImg from "@/assets/jobs/ceramic-mini-machine-polish-hood.webp";
 import shopImg from "@/assets/jobs/hero-paint-ceramics-xpress-studio.webp";
-import ppfImg from "@/assets/ppf-hero.jpg";
+import ppfImg from "@/assets/jobs/ppf-defender-door-install.webp";
 import { PHOTOS } from "@/data/photos";
 import WorkShowcase from "@/components/site/WorkShowcase";
 import { TRAINING, TRAINING_PRO, TRAINING_PROMO, TRAINING_TERMS, money } from "@/data/pricing";
@@ -39,7 +39,7 @@ const COURSE_IMAGES: Record<string, { src: string; alt: string }> = {
   "detailing-fundamentals": { src: fundamentalsImg, alt: "BMW red leather front seats after an interior detail" },
   "paint-correction": { src: correctionImg, alt: "Dual-action polisher working compound on black paint" },
   "correction-ceramic": { src: coatingImg, alt: "CARPRO coating box on a freshly coated hood in the shop" },
-  "ppf-installation": { src: ppfImg, alt: "Squeegee setting paint protection film on a hood" },
+  "ppf-installation": { src: ppfImg, alt: "Paint protection film being installed on the door of a black Land Rover Defender" },
 };
 
 const [fundamentals, correction, correctionCeramic, ppf] = TRAINING;

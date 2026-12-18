@@ -8,7 +8,7 @@ import PackageCard from "@/components/site/PackageCard";
 import { Check, Phone } from "lucide-react";
 import { CHIP_ZONES } from "@/components/ppf/PpfCoverageMap";
 import PPFCraft from "@/components/ppf/PPFCraft";
-import heroImg from "@/assets/ppf-hero.jpg";
+import heroImg from "@/assets/jobs/ppf-defender-door-install.webp";
 import covPartial from "@/assets/ppf/coverage-partial.webp";
 import covFullFront from "@/assets/ppf/coverage-full-front.webp";
 import covFullFrontPlus from "@/assets/ppf/coverage-full-front-plus.webp";

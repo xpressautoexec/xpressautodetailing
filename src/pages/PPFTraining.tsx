@@ -9,7 +9,7 @@ import ServiceFAQ from "@/components/ServiceFAQ";
 import SEO, { buildFAQJsonLd } from "@/components/SEO";
 import { Section, SectionHeading, btnPrimary, btnSecondary, btnSecondaryDark, cardClass, textLink } from "@/components/site/Section";
 import BookLink from "@/components/site/BookLink";
-import heroImg from "@/assets/ppf-hero.jpg";
+import heroImg from "@/assets/jobs/ppf-defender-door-install.webp";
 import windshieldImg from "@/assets/jobs/windshield-rock-chip-training.webp";
 import { TRAINING, TRAINING_PRO, TRAINING_PROMO, TRAINING_TERMS, money } from "@/data/pricing";
 import { NAP, SHOP, TRAINING_CERTIFICATION } from "@/data/copy";
@@ -164,7 +164,7 @@ const PPFTraining = () => (
         title="PPF Installation Course"
         subtitle={`${course.duration}, 1-on-1 and hands-on at our ${SHOP.city} shop. Learn to cut, install and sell paint protection film on real vehicles. ${money(course.price)}.`}
         image={heroImg}
-        imageAlt="Squeegee setting paint protection film on a hood"
+        imageAlt="Paint protection film being installed on the door of a black Land Rover Defender"
         ctaType="call"
         quoteHref={course.book ? "#pricing" : signupHref}
         quoteLabel={course.book ? "Book online" : "Reserve your seat"}
