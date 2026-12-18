@@ -23,11 +23,11 @@ export const WORK_TRUCK_FLEET_COPY = {
 
 export const GIFT_CARD_BONUS_COPY = {
   eyebrow: "Holiday bonus · Ends December 24",
-  title: "Get a bonus card up to $70",
-  intro: "Buy a gift card of $200 or more by December 24 and we email you a separate bonus card within 24 hours. Keep it for yourself or give it as a second gift.",
+  title: "Get a $50 bonus card",
+  intro: "Buy a gift card of $250 or more by December 24 and we email you a separate $50 bonus card within 24 hours. Keep it for yourself or give it as a second gift.",
   tierLabel: (min: number) => `Buy $${min} or more`,
   bonusLabel: (bonus: number) => `$${bonus} bonus card`,
-  customNote: "For $350 or $500, enter it as a custom amount at checkout.",
+  customNote: "Choose the $300 card, or enter $250 or more as a custom amount at checkout.",
   finePrint: "One bonus card per gift card purchased between now and December 24, 2026 at 11:59 PM MT. The bonus card is sent to the buyer's email and is promotional: it can't be exchanged for cash.",
 };
 

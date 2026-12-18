@@ -978,9 +978,7 @@ export const GIFT_CARD_BONUS = {
   deadline: Date.parse("2026-12-25T06:59:59Z"),
   deliveryHours: 24,
   tiers: [
-    { min: 200, bonus: 30 },
-    { min: 350, bonus: 50 },
-    { min: 500, bonus: 70 },
+    { min: 250, bonus: 50 },
   ],
 } as const;
 

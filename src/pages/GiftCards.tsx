@@ -53,7 +53,7 @@ const faqs = [
   },
 ];
 
-/** Holiday bonus tiers. Renders client-side only, and only before the deadline. */
+/** Holiday bonus offer. Renders client-side only, and only before the deadline. */
 const HolidayBonus = () => {
   const { active } = useGiftCardBonus();
   if (!active) return null;
@@ -61,7 +61,7 @@ const HolidayBonus = () => {
     <Section tone="surface" id="holiday-bonus">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{GIFT_CARD_BONUS_COPY.eyebrow}</p>
       <SectionHeading title={GIFT_CARD_BONUS_COPY.title} intro={GIFT_CARD_BONUS_COPY.intro} />
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid max-w-sm gap-5">
         {GIFT_CARD_BONUS.tiers.map((t) => (
           <article key={t.min} className={`${cardClass} p-6`}>
             <p className="text-sm font-semibold text-ink-2">{GIFT_CARD_BONUS_COPY.tierLabel(t.min)}</p>
