@@ -31,55 +31,6 @@ export const GIFT_CARD_BONUS_COPY = {
   finePrint: "One bonus card per gift card purchased between now and December 24, 2026 at 11:59 PM MT. The bonus card is sent to the buyer's email and is promotional: it can't be exchanged for cash.",
 };
 
-export const BLACK_FRIDAY_COPY = {
-  title: "Black Friday Packages",
-  subtitle: "Three winter-ready packages, each built around one goal. Priced for a limited time. Book by December 5.",
-  banner: "Black Friday Packages — save up to 47%",
-  seoTitle: "Black Friday Detailing & PPF Packages in Calgary & Airdrie | Xpress",
-  seoDescription: "Save up to 47% on Black Friday detailing, glass ceramic and PPF packages in Calgary and Airdrie. Book and pay a deposit by December 5, 2026.",
-  shopNote: "Installed at our heated Airdrie shop.",
-  finePrint: "Book and pay a deposit by December 5, 2026 at 11:59 PM MT. Appointments can be scheduled after December 5. Prices before GST. Cannot be combined with other offers or Xpress Pass discounts.",
-  heroEyebrow: "Black Friday 2026 · Ends December 5",
-  pickTitle: "Pick your goal",
-  valueLabel: "Regular value",
-  totalLabel: "Total regular value",
-  items: {
-    insideOut: "Inside & Out detail",
-    engineBay: "Engine bay detail",
-    headlights: "Headlight restoration",
-    headlightsFilm: "Headlight restoration sealed with protection film",
-    glassCeramic: "Ceramic coating on all glass",
-    windshieldFilm: "ExoShield GT3+ windshield protection film",
-    partialPpf: "Partial Front PPF (3M Scotchgard Pro film)",
-    correction: "1-step paint correction under the film",
-  },
-  packages: [
-    {
-      id: "bronze", name: "Bronze", shop: true, popular: false,
-      goal: "Winter reset",
-      goalBody: "A full clean inside and out, clear headlights, and glass that sheds sleet and slush.",
-      bestFor: "Daily drivers heading into winter",
-    },
-    {
-      id: "silver", name: "Silver", shop: true, popular: true,
-      goal: "Visibility through winter",
-      goalBody: "A chip-resistant windshield, every window coated to shed slush, and headlights sealed under film so they stay clear.",
-      bestFor: "Commuters who drive in the dark and on the highway",
-    },
-    {
-      id: "gold", name: "Gold", shop: true, popular: false,
-      goal: "Visibility + paint protection",
-      goalBody: "Everything you see through, plus clear film over freshly corrected paint on the front end, where rock chips and road salt hit hardest.",
-      bestFor: "Newer vehicles and highway drivers",
-    },
-  ],
-  winter: [
-    { title: "Clearer winter views", body: "Glass ceramic and windshield film help with sleet and road spray." },
-    { title: "Highway protection", body: "Rock-chip protection for Alberta highway driving." },
-    { title: "Clear headlights", body: "Restored headlights that stay clear." },
-  ],
-} as const;
-
 /** One-line mobile fee note. Shown small under every price list for mobile services. */
 export const MOBILE_FEE_NOTE = `Mobile visits include a $${MOBILE_FEE} mobile service fee. No fee at our Airdrie shop, and Xpress Pass members never pay it.`;
 

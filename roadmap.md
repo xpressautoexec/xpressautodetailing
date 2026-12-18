@@ -1,5 +1,5 @@
 # Redesign roadmap
-- [x] Black Friday: timed banner and navigation, package pricing page, expiry/dismissal tests and browser verification
+- [x] Ended 2026 seasonal sale: removed promotion code, content and banner offsets; legacy offer URL redirects home
 - [x] Xpress Hub: opt-in in-page booking modal for the assistant, finder and Pass, with Fieldd fallbacks (switch off)
 - [ ] Shared design system and ad-page isolation
 - [ ] Mega navigation, search, footer and sticky contact bar

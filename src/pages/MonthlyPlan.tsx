@@ -138,9 +138,9 @@ const MonthlyPlan = () => {
                 <article
                   key={plan.id}
                   data-tier={plan.id}
-                  className={`bf-card flex flex-col overflow-hidden rounded-card border bg-canvas ${plan.popular ? "bf-card-popular border-electric" : "border-line"}`}
+                  className={`pass-card flex flex-col overflow-hidden rounded-card border bg-canvas ${plan.popular ? "pass-card-popular border-electric" : "border-line"}`}
                 >
-                  <div className="bf-tier-stripe h-2" aria-hidden="true" />
+                  <div className="pass-tier-stripe h-2" aria-hidden="true" />
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-heading text-3xl font-bold text-ink">{plan.name}</h3>
