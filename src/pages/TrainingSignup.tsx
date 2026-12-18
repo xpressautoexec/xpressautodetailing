@@ -11,7 +11,14 @@ import { useToast } from "@/hooks/use-toast";
 import { TRAINING, TRAINING_PRO, TRAINING_TERMS, money } from "@/data/pricing";
 
 /** Seat-request options: every course plus the Pro Path bundle. */
-const OPTIONS: { id: string; name: string; schedule: string; price: number; compareAt?: number; comingSoon?: boolean }[] = [
+const OPTIONS: {
+  id: string;
+  name: string;
+  schedule: string;
+  price: number;
+  compareAt?: number;
+  addOn?: { id: string; name: string; price: number; schedule: string };
+}[] = [
   ...TRAINING,
   TRAINING_PRO,
 ];
@@ -34,9 +41,12 @@ const TrainingSignup = () => {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [courseId, setCourseId] = useState(preselected);
+  const [addOn, setAddOn] = useState(searchParams.get("addon") === "windshield-film");
   const [form, setForm] = useState({ name: "", email: "", phone: "", timing: TIMING[0], experience: "" });
 
   const course = OPTIONS.find((c) => c.id === courseId);
+  const withAddOn = Boolean(course?.addOn && addOn);
+  const total = course ? course.price + (withAddOn && course.addOn ? course.addOn.price : 0) : 0;
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -51,7 +61,7 @@ const TrainingSignup = () => {
       name: form.name.trim(),
       email: form.email.trim(),
       phone: form.phone.trim() || null,
-      message: `Training seat request: ${course.name} | Timing: ${form.timing} | Experience: ${form.experience || "Not specified"}`,
+      message: `Training seat request: ${course.name}${withAddOn && course.addOn ? ` + ${course.addOn.name} (+${money(course.addOn.price)})` : ""} | Total: ${money(total)} | Timing: ${form.timing} | Experience: ${form.experience || "Not specified"}`,
       form_type: "training",
     });
     setLoading(false);
@@ -124,7 +134,6 @@ const TrainingSignup = () => {
                           <span className="block text-sm text-muted-ink">
                             {c.schedule}
                           </span>
-                          {c.comingSoon && <span className="block text-sm font-semibold text-electric">Coming soon</span>}
                         </span>
                       </span>
                       <span className="text-right">
@@ -134,6 +143,28 @@ const TrainingSignup = () => {
                     </label>
                   ))}
                 </div>
+                {course?.addOn && (
+                  <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-card border border-line bg-surface p-4">
+                    <input
+                      type="checkbox"
+                      checked={addOn}
+                      onChange={(e) => setAddOn(e.target.checked)}
+                      className="mt-1 accent-electric"
+                    />
+                    <span className="flex-1">
+                      <span className="block font-semibold text-ink">
+                        Add the {course.addOn.name} (+{money(course.addOn.price)})
+                      </span>
+                      <span className="block text-sm text-muted-ink">{course.addOn.schedule}</span>
+                    </span>
+                  </label>
+                )}
+                {course && (
+                  <p className="mt-4 flex items-baseline justify-between border-t border-line pt-4 text-sm text-ink-2">
+                    <span>Total</span>
+                    <span className="font-heading text-xl font-semibold tabular-nums text-ink">{money(total)}</span>
+                  </p>
+                )}
                 <dl className="mt-8 space-y-2 text-sm text-ink-2">
                   <div className="flex justify-between border-b border-line pb-2">
                     <dt className="text-muted-ink">Class size</dt>

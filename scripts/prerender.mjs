@@ -44,6 +44,7 @@ const ROUTES = [
   "/gift-cards",
   "/training",
   "/training/signup",
+  "/training/ppf-installation",
   "/blog",
   "/blog/ppf-vs-ceramic-coating-calgary",
   "/calgary-detailing-price-comparison",

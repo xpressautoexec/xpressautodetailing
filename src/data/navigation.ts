@@ -133,6 +133,7 @@ export const MEGA_NAV: NavGroup[] = [
         href: "/training",
         links: [
           { label: "Training courses", href: "/training" },
+          { label: "PPF installation course", href: "/training/ppf-installation" },
           { label: "Pricing", href: "/detailing#packages" },
           { label: "Calgary price comparison", href: "/calgary-detailing-price-comparison" },
           { label: "Blog", href: "/blog" },

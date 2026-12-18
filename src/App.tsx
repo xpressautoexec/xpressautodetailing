@@ -62,6 +62,7 @@ const TermsOfService = lazyPage(() => import("./pages/TermsOfService"));
 const PrivacyPolicy = lazyPage(() => import("./pages/PrivacyPolicy"));
 const Training = lazyPage(() => import("./pages/Training"));
 const TrainingSignup = lazyPage(() => import("./pages/TrainingSignup"));
+const PPFTraining = lazyPage(() => import("./pages/PPFTraining"));
 
 const MonthlyPlan = lazyPage(() => import("./pages/MonthlyPlan"));
 const MarineDetailing = lazyPage(() => import("./pages/MarineDetailing"));
@@ -193,6 +194,7 @@ export const AnimatedRoutes = () => {
           />
           <Route path="/training" element={<Training />} />
           <Route path="/training/signup" element={<TrainingSignup />} />
+          <Route path="/training/ppf-installation" element={<PPFTraining />} />
 
           <Route path="/windshield-ppf" element={<WindshieldPPF />} />
           <Route path="/paint-protection-film" element={<CarPPF />} />
@@ -315,6 +317,7 @@ const PRELOAD: [string, { preload: () => Promise<unknown> }][] = [
   ["/privacy-policy", PrivacyPolicy],
   ["/training", Training],
   ["/training/signup", TrainingSignup],
+  ["/training/ppf-installation", PPFTraining],
   ["/windshield-ppf", WindshieldPPF],
   ["/paint-protection-film", CarPPF],
   ["/paint-protection-film/suntek", SunTekPPF],

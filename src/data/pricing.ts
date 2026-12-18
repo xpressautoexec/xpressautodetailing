@@ -889,22 +889,36 @@ export const TRAINING = [
     id: "ppf-installation",
     name: "PPF Installation",
     price: 1950,
-    /** Not bookable yet: card shows "Coming soon" and the CTA goes to the seat request form. */
-    comingSoon: true,
-    book: null,
+    /**
+     * Live since Dec 18 2026. No Fieldd service yet, so CTAs go to the seat request form
+     * (/training/signup?course=ppf-installation). Put the Fieldd booking link here once it
+     * exists and every CTA switches to it, like the other courses.
+     */
+    book: null as string | null,
+    /** Full course page. */
+    page: "/training/ppf-installation",
     duration: "3 days",
     schedule: "3 days, 6–8 hours each day",
     level: "Advanced",
     prerequisite: "Detailing experience; correction experience helps",
     forWho: "Detailers ready to add paint protection film, one of the highest-ticket services in detailing.",
     includes: [
-      "Film types, finishes and warranties",
-      "Surface prep and decontamination for film",
-      "Pattern software and plotter cutting",
+      "SunTek film types, finishes and warranties",
+      "Paint inspection, decontamination and prep for film",
+      "DigiCut pattern software and plotter cutting",
       "Slip and tack solutions, squeegee technique",
-      "Stretching, edges, corners and wrapped edges",
-      "Inspection, aftercare and client handover",
+      "Bumpers, hoods, fenders, headlights and mirror caps",
+      "Stretching, corners, relief cuts and wrapped edges",
+      "Fixing lift lines, fingers and contamination",
+      "Quoting PPF jobs and client handover",
     ],
+    /** Optional add-on, owner-approved Dec 18 2026. Not part of The Pro Path bundle price. */
+    addOn: {
+      id: "windshield-film",
+      name: "Windshield Film Module",
+      price: 800,
+      schedule: "Adds 1 extra day, 4–6 hours",
+    },
   },
 ];
 

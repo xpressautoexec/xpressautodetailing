@@ -20,6 +20,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "headlight-restoration": "Headlight Restoration",
   "reviews": "Reviews & Why Xpress",
   "training/signup": "Request a Seat",
+  "training/ppf-installation": "PPF Installation Course",
   "/": "Home",
   "detailing": "Car Detailing",
 

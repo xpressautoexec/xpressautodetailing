@@ -107,7 +107,7 @@ const trainingFAQs = [
   },
   {
     q: "How do I book?",
-    a: `Book online and pick your date. For the two-day courses, you book Day 1 and Day 2 runs the next day; we confirm both by email. ${ppf.name} is coming soon: request a seat and we will email you when dates open. If none of the open dates work, request a different date and we will find one.`,
+    a: `Book online and pick your date. For the two-day courses, you book Day 1 and Day 2 runs the next day; we confirm both by email. For ${ppf.name}, reserve your seat and we will email you dates to choose from. If none of the open dates work, request a different date and we will find one.`,
   },
   {
     q: "Can I change my date?",
@@ -129,11 +129,6 @@ const CourseCard = ({ c, index }: { c: Course; index: number }) => {
           <span className="rounded-full bg-canvas/95 px-3 py-1 text-xs font-semibold uppercase tracking-label text-ink">
             {c.level}
           </span>
-          {c.comingSoon && (
-            <span className="rounded-full bg-electric px-3 py-1 text-xs font-semibold uppercase tracking-label text-primary-foreground">
-              Coming soon
-            </span>
-          )}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -170,6 +165,11 @@ const CourseCard = ({ c, index }: { c: Course; index: number }) => {
             </li>
           ))}
         </ul>
+        {"addOn" in c && c.addOn && (
+          <p className="mt-5 text-sm text-ink-2">
+            Optional: <span className="font-semibold text-ink">{c.addOn.name}</span> +{money(c.addOn.price)}
+          </p>
+        )}
         <p className="mt-5 flex items-center gap-2 rounded-md bg-tint px-3 py-2.5 text-sm font-medium text-ink">
           <Award className="h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
           Includes the {TRAINING_CERTIFICATION}
@@ -179,8 +179,14 @@ const CourseCard = ({ c, index }: { c: Course; index: number }) => {
             Book online
           </BookLink>
         ) : (
-          <Link to={`/training/signup?course=${c.id}`} className={`${btnSecondary} mt-5 w-full`}>
-            Request a seat
+          <Link to={`/training/signup?course=${c.id}`} className={`${btnPrimary} mt-5 w-full`}>
+            Reserve your seat
+          </Link>
+        )}
+        {"page" in c && c.page && (
+          <Link to={c.page} className={`${textLink} mt-4 inline-flex items-center justify-center gap-1.5 text-sm`}>
+            View the full course
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         )}
       </div>
@@ -263,7 +269,6 @@ const Training = () => (
                   <p className="mt-1 font-semibold leading-snug text-primary-foreground">{c.name}</p>
                   <p className="mt-0.5 text-sm text-primary-foreground/60">
                     {c.duration} · {money(c.compareAt ?? c.price)}
-                    {c.comingSoon && " · coming soon"}
                   </p>
                 </li>
               ))}
@@ -327,7 +332,6 @@ const Training = () => (
                     <span>
                       {c.compareAt && <s className="block text-sm text-muted-ink">{money(c.compareAt)}</s>}
                       <span className="num text-2xl text-ink">{money(c.price)}</span>
-                      {c.comingSoon && <span className="mt-1 block text-sm text-muted-ink">Coming soon</span>}
                     </span>
                   ),
                 },
