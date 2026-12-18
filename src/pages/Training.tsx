@@ -107,7 +107,7 @@ const trainingFAQs = [
   },
   {
     q: "How do I book?",
-    a: `Book online and pick your date. For the two-day courses, you book Day 1 and Day 2 runs the next day; we confirm both by email. For ${ppf.name}, reserve your seat and we will email you dates to choose from. If none of the open dates work, request a different date and we will find one.`,
+    a: `Book online and pick your date. For the two-day courses, you book Day 1 and Day 2 runs the next day; we confirm both by email. For ${ppf.name}, you book Day 1 and Days 2 and 3 run the following days. If none of the open dates work, request a different date and we will find one.`,
   },
   {
     q: "Can I change my date?",

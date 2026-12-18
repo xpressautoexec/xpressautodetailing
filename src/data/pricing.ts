@@ -890,11 +890,10 @@ export const TRAINING = [
     name: "PPF Installation",
     price: 1950,
     /**
-     * Live since Dec 18 2026. No Fieldd service yet, so CTAs go to the seat request form
-     * (/training/signup?course=ppf-installation). Put the Fieldd booking link here once it
-     * exists and every CTA switches to it, like the other courses.
+     * Fieldd > Training Courses (1-on-1) > "PPF Installation Course (3 days)" (QR "Website - PPF Installation Course").
+     * Books Day 1; Days 2 and 3 are confirmed by us. Windshield Film Module is a Fieldd add-on at checkout.
      */
-    book: null as string | null,
+    book: "https://fieldd.me/q/msgfa" as string | null,
     /** Full course page. */
     page: "/training/ppf-installation",
     duration: "3 days",

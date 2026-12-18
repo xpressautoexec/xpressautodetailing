@@ -10,7 +10,7 @@ import SEO, { buildFAQJsonLd } from "@/components/SEO";
 import { Section, SectionHeading, btnPrimary, btnSecondary, btnSecondaryDark, cardClass, textLink } from "@/components/site/Section";
 import BookLink from "@/components/site/BookLink";
 import heroImg from "@/assets/ppf-hero.jpg";
-import windshieldImg from "@/assets/windshield-ppf-hero.jpg";
+import windshieldImg from "@/assets/jobs/windshield-rock-chip-training.webp";
 import { TRAINING, TRAINING_PRO, TRAINING_PROMO, TRAINING_TERMS, money } from "@/data/pricing";
 import { NAP, SHOP, TRAINING_CERTIFICATION } from "@/data/copy";
 
@@ -105,11 +105,11 @@ const faqs = [
   },
   {
     q: "When are classes?",
-    a: `On demand. Courses are booked around your schedule and run 9 AM to 5 PM. Reserve your seat and we email you dates to choose from within one business day.`,
+    a: `On demand. Courses are booked around your schedule and run 9 AM to 5 PM. Book Day 1 online; Days 2 and 3 run the following days and we confirm all dates with you.`,
   },
   {
     q: "Can I add the windshield module later?",
-    a: `Yes. Add the ${addOn.name} when you reserve, or book it after your course for ${money(addOn.price)}.`,
+    a: `Yes. Add the ${addOn.name} at checkout when you book, or add it after your course for ${money(addOn.price)}.`,
   },
   {
     q: "Can I change my dates?",
@@ -136,7 +136,7 @@ const courseJsonLd = {
   },
 };
 
-const ReserveCta = ({ className = "", label = "Reserve your seat" }: { className?: string; label?: string }) =>
+const ReserveCta = ({ className = "", label = course.book ? "Book online" : "Reserve your seat" }: { className?: string; label?: string }) =>
   course.book ? (
     <BookLink href={course.book} className={`${btnPrimary} ${className}`}>
       {label}
@@ -166,8 +166,8 @@ const PPFTraining = () => (
         image={heroImg}
         imageAlt="Squeegee setting paint protection film on a hood"
         ctaType="call"
-        quoteHref={course.book ?? signupHref}
-        quoteLabel="Reserve your seat"
+        quoteHref={course.book ? "#pricing" : signupHref}
+        quoteLabel={course.book ? "Book online" : "Reserve your seat"}
         bookHref="#curriculum"
         bookLabel="See the curriculum"
       />
@@ -245,7 +245,7 @@ const PPFTraining = () => (
         <div className="grid overflow-hidden rounded-card border border-line bg-surface lg:grid-cols-2">
           <img
             src={windshieldImg}
-            alt="Windshield protection film being installed on a vehicle"
+            alt="Rock chip in a customer windshield, the damage windshield film is installed to prevent"
             loading="lazy"
             className="aspect-[16/10] h-full w-full object-cover"
           />
@@ -264,15 +264,22 @@ const PPFTraining = () => (
                 </li>
               ))}
             </ul>
-            <Link to={`${signupHref}&addon=${addOn.id}`} className={`${btnSecondary} mt-7 self-start`}>
-              Reserve with the windshield module
-            </Link>
+            {course.book ? (
+              <BookLink href={course.book} className={`${btnSecondary} mt-7 self-start`}>
+                Book with the windshield module
+              </BookLink>
+            ) : (
+              <Link to={`${signupHref}&addon=${addOn.id}`} className={`${btnSecondary} mt-7 self-start`}>
+                Reserve with the windshield module
+              </Link>
+            )}
+            {course.book && <p className="mt-2 text-sm text-muted-ink">Add it at checkout.</p>}
           </div>
         </div>
       </Section>
 
       {/* Pricing + included */}
-      <Section tone="surface">
+      <Section id="pricing" tone="surface">
         <SectionHeading eyebrow="Pricing" title="What it costs" />
         <div className="grid gap-5 lg:grid-cols-[1fr_1fr_1.1fr]">
           <div className={`${cardClass} flex flex-col p-6 sm:p-7`}>
@@ -287,9 +294,15 @@ const PPFTraining = () => (
               {course.duration} plus 1 extra day
             </p>
             <p className="num mt-5 text-5xl leading-none text-ink">{money(course.price + addOn.price)}</p>
-            <Link to={`${signupHref}&addon=${addOn.id}`} className={`${btnSecondary} mt-6 w-full`}>
-              Reserve with the module
-            </Link>
+            {course.book ? (
+              <BookLink href={course.book} className={`${btnSecondary} mt-6 w-full`}>
+                Book, then add the module at checkout
+              </BookLink>
+            ) : (
+              <Link to={`${signupHref}&addon=${addOn.id}`} className={`${btnSecondary} mt-6 w-full`}>
+                Reserve with the module
+              </Link>
+            )}
           </div>
           <div className="rounded-card bg-tint p-6 sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-label text-muted-ink">Included</p>
@@ -352,7 +365,7 @@ const PPFTraining = () => (
               Reserve your seat
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/70">
-              Tell us when you'd like to start and we email you dates within one business day. Or call {NAP.phone} and talk
+              Book Day 1 online and we confirm the rest of your dates. Or call {NAP.phone} and talk
               to the people who teach the course.
             </p>
           </div>
