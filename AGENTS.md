@@ -31,7 +31,7 @@ Build: `npm run build` = client build + SSR build of `src/entry-server.tsx` +
    One primary CTA per section: `<QuoteLink />` ("Get a quote"); text/call/book are outlined or links.
    Leads: `<QuoteForm />` (in `<QuoteSection />`, above the FAQ on service/landing pages, on / and /quote)
    writes `quote_requests` + photos in the private `quote-photos` bucket; trigger -> `notify-quote` emails
-   support@. Fieldd "Book online" only on pricing cards and the quote confirmation.
+   support@. "Book online" (hub popup) on pricing cards; general booking links open the hub sidebar.
    Job receipts: `jobs` table (seed copy in src/data/jobs.ts), photos = asset path or https URL.
    "Next openings" strip under service heroes reads `next_openings` (hidden when none upcoming).
    Shared pieces: <WalkaroundGuarantee />, <CrewSection /> (CREW in data/season.ts), <Lightbox />, <ScrollRail />.
@@ -68,6 +68,14 @@ Cochrane, Okotoks, Rocky View County.
 
 ## Booking
 
-Standard booking → fieldd.co.
-- Xpress Hub links: HUB_BOOKING_ORIGIN in src/data/pricing.ts (null = Fieldd). Hub deep links carry size, service, promo (WEB5) and pass. Do not set it to a staging URL.
-- Enabled Hub wizard links open through the single HubBookingProvider modal with embed=1; accept only the configured origin and active frame's messages, and record Ads bookings on confirmation to avoid click conversions.
+Standard booking → Xpress Hub (HUB_BOOKING_ORIGIN in src/data/pricing.ts; null sends every link back to its Fieldd key).
+- The hub embed kit loads once in index.html (sidebar default, floating "Book now"; hidden on /lp via LpShell).
+- Booking links: `bookingHref("<group>:<id>", fielddKey, { source, size, promo })` + `<BookLink mode>` or
+  `bookLinkProps(href, mode)` (src/lib/bookLink.ts). Real `<a href>` to hub /book as the no-JS fallback, plus
+  data-xpress-book="popup|sidebar" and data-service/size/promo/pass. Popup = package and price cards; sidebar = hero,
+  closing band, nav. Inline frame: `<HubBookingInline />` (/detailing #book).
+- New package → add its hub service to HUB_SERVICE (label slug, or id when two labels slug the same) or to FIELDD_KEEP.
+  src/test/hub-booking.test.ts checks every package against src/test/fixtures/hub-catalog.json (refresh from
+  <hub>/api/public/catalog when the hub catalog changes).
+- Package cards carry packageTrackProps (data-xpress-package, data-package-name, data-package-price).
+- book_click (index.html) on hub buttons; the Ads Book conversion fires once per confirmed booking (xpress:booked event).

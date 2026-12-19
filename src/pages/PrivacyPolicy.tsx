@@ -23,7 +23,7 @@ const PrivacyPolicy = () => (
       <section className="py-14 sm:py-20">
         <div className="shell max-w-3xl">
           <h1 className="font-heading text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl mb-4">Privacy Policy</h1>
-          <p className="text-sm text-muted-ink mb-12">Last updated November 28, 2026</p>
+          <p className="text-sm text-muted-ink mb-12">Last updated December 18, 2026</p>
 
           <div className="space-y-10 text-[15px] leading-relaxed text-ink-2">
             <p>Xpress Auto & RV Detailing ("we", "us") is a mobile detailing business serving Calgary and surrounding communities, operated by Alberta Keystone Solutions Ltd. This policy explains what personal information we collect, why we collect it, and how you can reach us about it. We follow Alberta's Personal Information Protection Act (PIPA).</p>
@@ -67,6 +67,11 @@ const PrivacyPolicy = () => (
             <div>
               <h2 className={h2}>Website tracking</h2>
               <p>Our website uses the Google tag to measure our Google Ads. It records visits and clicks on our Book and phone links. When you send a form on our website, the Google tag also sends Google your email address and phone number in a scrambled (hashed) form, so Google can tell us which ad led to the enquiry. We don't use Google Analytics or the Meta pixel. You can block the Google tag with your browser settings or an ad blocker.</p>
+            </div>
+
+            <div id="booking-tool">
+              <h2 className={h2}>Our online booking tool</h2>
+              <p>Booking on this website runs on Xpress Hub, our own booking system. While you browse, it records anonymous activity: which pages and packages you look at and how far you get through the booking steps. It does this so we can see which services people are interested in and where booking gets confusing. It doesn't collect your name, email, phone number or address until you enter them to book. If your browser sends a Do Not Track or Global Privacy Control signal, the booking tool doesn't record this activity at all.</p>
             </div>
 
             <div id="advertising">
