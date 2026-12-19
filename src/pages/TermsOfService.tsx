@@ -6,7 +6,7 @@ import AutoBreadcrumbs from "@/components/AutoBreadcrumbs";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import PageTransition from "@/components/PageTransition";
-import { NAP, MOBILE_FEE_NOTE } from "@/data/copy";
+import { NAP, MOBILE_FEE_NOTE, XPRESS_DETAIL_COPY } from "@/data/copy";
 
 const TermsOfService = () => (
   <PageTransition>
@@ -63,6 +63,8 @@ const TermsOfService = () => (
                 </Link>
                 .
               </p>
+              <h3 className="mt-6 font-heading text-lg font-semibold text-ink mb-2">3.1 Xpress Detail</h3>
+              <p>{XPRESS_DETAIL_COPY.terms}</p>
             </div>
 
             <div>

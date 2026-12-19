@@ -102,17 +102,13 @@
       gtag('config', 'AW-17894848842', { allow_enhanced_conversions: true });
 
       // Click tracking (event names: book_click, fieldd_click, tel_click, sms_click). book_click = a hub booking
-      // button ([data-xpress-book] or the floating "Book now"); the Ads "Book" conversion for hub bookings fires on a
+      // button ([data-xpress-book]); the Ads "Book" conversion for hub bookings fires on a
       // confirmed booking (src/lib/hubBookingMessages.ts).
       // tel: taps also send the OpenAI Ads custom event phone_call_click.
       // Phone and Fieldd taps also send their existing Google Ads conversion actions so those
       // actions keep reporting. The primary conversion is quote_submit (src/lib/tracking.ts);
       // set "Phone tap" and "Book tap" to Secondary in Google Ads if they are not already.
       document.addEventListener('click', function(e) {
-        if (e.target.closest && e.target.closest('.xpb-float')) {
-          gtag('event', 'book_click', { booking_mode: 'sidebar', cta: 'floating', page_location: window.location.pathname });
-          return;
-        }
         var link = e.target.closest && e.target.closest('a[href]');
         if (!link) return;
         var href = link.getAttribute('href') || '';
@@ -136,14 +132,14 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Xpress Hub booking embed. Opens [data-xpress-book] links on the page (popup or sidebar), mounts
-         [data-xpress-booking-inline] and shows the floating "Book now" button. Origin = HUB_BOOKING_ORIGIN in src/data/pricing.ts. -->
+    <!-- Xpress Hub booking embed. Opens [data-xpress-book] links on the page (popup or sidebar) and mounts
+         [data-xpress-booking-inline]. Its floating "Book now" button is off (data-scroll-trigger="0"): the header
+         and the mobile bar carry the page's one primary action. Origin = HUB_BOOKING_ORIGIN in src/data/pricing.ts. -->
     <script
       src="https://xpresshub-ochre.vercel.app/embed/xpress-booking.js"
       data-hub-origin="https://xpresshub-ochre.vercel.app"
       data-mode="sidebar"
-      data-floating-cta="Book now"
-      data-floating-sub="Live prices and open times"
+      data-scroll-trigger="0"
       data-heading="Book online"
       data-trust="Live prices and open times"
       defer

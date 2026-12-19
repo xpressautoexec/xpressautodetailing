@@ -159,7 +159,7 @@ const PopularPackages = () => (
                   {...bookLinkProps(c.book, "popup")}
                   className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-action px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-ink"
                 >
-                  Book online
+                  Book now
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               ) : (

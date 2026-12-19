@@ -1,5 +1,6 @@
-import BookingAssistant from "@/components/BookingAssistant";
+import TimedOffer from "@/components/TimedOffer";
 import { HubBookingProvider } from "@/lib/hubBooking";
+import { FinderProvider } from "@/lib/finderSheet";
 import WaterRestrictionBanner from "@/components/WaterRestrictionBanner";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -125,6 +126,7 @@ const ScrollToTop = () => {
 export const AnimatedRoutes = () => {
   const location = useLocation();
   return (
+    <FinderProvider>
     <div
       className={
         location.pathname.startsWith("/lp/") ? "legacy-lp" : "main-site"
@@ -280,8 +282,9 @@ export const AnimatedRoutes = () => {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AnimatePresence>
-      {!location.pathname.startsWith("/lp/") && <BookingAssistant />}
+      {!location.pathname.startsWith("/lp/") && <TimedOffer />}
     </div>
+    </FinderProvider>
   );
 };
 

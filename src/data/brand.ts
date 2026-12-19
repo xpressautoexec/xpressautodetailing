@@ -20,7 +20,7 @@ export const SYSTEMS = {
 export const CTA = {
   quote: "Get a quote",
   call: `Call ${PHONE}`,
-  book: "Book online",
+  book: "Book now",
   fleet: "Request a yard walk",
   rv: "Book a free assessment",
 } as const;

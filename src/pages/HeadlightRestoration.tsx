@@ -5,6 +5,7 @@ import { HEADLIGHT_PHOTOS } from "@/data/photos";
 import { Link } from "react-router-dom";
 import { HEADLIGHT_RESTORATION, MOBILE_FEE, bookingHref, money } from "@/data/pricing";
 import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
+import { BookingNotes } from "@/components/site/BookingNotes";
 
 const { standalone, addOn, fogLights, time } = HEADLIGHT_RESTORATION;
 const BOOK_HEADLIGHTS = bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "headlights" })!;
@@ -101,7 +102,7 @@ const HeadlightRestoration = () => (
             A standalone visit, about {time}. Wet sand, polish and 3-year UV-resistant ceramic.
           </p>
           <a {...bookLinkProps(BOOK_HEADLIGHTS, "popup")} className={`${btnPrimary} mt-6 self-start`}>
-            Book online
+            Book now
           </a>
         </div>
         <div className={`${cardClass} flex flex-col p-6`}>
@@ -122,6 +123,7 @@ const HeadlightRestoration = () => (
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-2">
         Pop-up headlight stations in store parking lots around Calgary are on the way. Until then, we come to you.
       </p>
+      <BookingNotes />
     </Section>
 
     <Section>

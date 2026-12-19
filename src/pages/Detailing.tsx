@@ -11,6 +11,7 @@ import AddOnList from "@/components/AddOnList";
 import WorkTruckPackage from "@/components/WorkTruckPackage";
 
 import ServiceFAQ from "@/components/ServiceFAQ";
+import { XPRESS_DETAIL_COPY } from "@/data/copy";
 import GalleryCarousel from "@/components/GalleryCarousel";
 import SEO, { buildServiceJsonLd, buildFAQJsonLd } from "@/components/SEO";
 import GuaranteeStrip from "@/components/site/GuaranteeStrip";
@@ -29,6 +30,7 @@ import { DETAILING_FEATURE } from "@/data/photos";
 const DETAILING_SRCS = DETAILING_FEATURE.map((p) => p.src);
 
 const detailingFAQs = [
+  XPRESS_DETAIL_COPY.faq,
   {
     q: "Do you need my water or power?",
     a: "No. Our vans carry their own water and power, so we can work in a driveway, parkade, storage lot or job site.",

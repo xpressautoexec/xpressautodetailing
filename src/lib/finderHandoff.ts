@@ -38,3 +38,13 @@ export const finderPickFor = (path: string): FinderPick | null => {
     return null;
   }
 };
+
+/** The most recent finder pick on any page, if it is recent (used by the 3-minute offer). */
+export const latestFinderPick = (): FinderPick | null => {
+  try {
+    const p = JSON.parse(localStorage.getItem(KEY) ?? "null") as FinderPick | null;
+    return p && Date.now() - p.at <= MAX_AGE_MS ? p : null;
+  } catch {
+    return null;
+  }
+};

@@ -15,7 +15,7 @@ import PPFCraft from "@/components/ppf/PPFCraft";
 import { ArrowUpRight } from "lucide-react";
 
 const TEL = "tel:+15875004523";
-const BOOK_LABEL = "Book online";
+const BOOK_LABEL = "Book now";
 const from = Math.min(...WINDSHIELD_PPF.map((t) => t.price));
 
 const termsText =

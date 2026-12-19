@@ -43,8 +43,28 @@ export const packageTrackProps = (id: string, name: string, price?: number | str
 export const slugId = (name: string) => name.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 /** The hub embed kit (index.html, https://<hub>/embed/xpress-booking.js). */
+/**
+ * Details sent to the booking window by postMessage once it reports ready. The kit forwards the
+ * whole object; the hub fills name/email/phone today and reads date/preferredDate (YYYY-MM-DD)
+ * to open the schedule on that day once its prefill handler supports them.
+ */
+export type BookingPrefill = {
+  name?: string;
+  email?: string;
+  phone?: string;
+  date?: string;
+  preferredDate?: string;
+};
 type XpressBookingApi = {
-  open: (o: { mode?: HubMode; service?: string; size?: string; promo?: string; pass?: string }) => void;
+  open: (o: {
+    mode?: HubMode;
+    service?: string;
+    size?: string;
+    promo?: string;
+    pass?: string;
+    vehicle?: string;
+    prefill?: BookingPrefill;
+  }) => void;
   mountInline?: (el: Element, o?: Record<string, unknown>) => unknown;
 };
 export const xpressBooking = (): XpressBookingApi | null => {

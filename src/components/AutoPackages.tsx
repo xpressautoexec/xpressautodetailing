@@ -13,7 +13,9 @@ import {
   memberPricesFor,
 } from "@/data/pricing";
 import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
-import { MOBILE_FEE_NOTE } from "@/data/copy";
+import { MOBILE_FEE_NOTE, XPRESS_DETAIL_COPY } from "@/data/copy";
+import { BookingNotes, XpressDetailCallout } from "@/components/site/BookingNotes";
+import { TEL_HREF } from "@/components/site/QuoteLink";
 import { useSizeParam } from "@/hooks/useSizeParam";
 import { useRecommendedPkg } from "@/hooks/useRecommendedPkg";
 import { useSearchParams } from "react-router-dom";
@@ -273,8 +275,13 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
                       : "border border-ink/20 text-ink hover:border-ink"
                 }`}
               >
-                {p.memberOnly ? "See the Xpress Pass" : "Book online"}
+                {p.memberOnly ? "See the Xpress Pass" : "Book now"}
               </a>
+              {!p.memberOnly && (
+                <a href={TEL_HREF} className={`mt-2.5 text-center text-xs leading-snug ${muted} hover:underline hover:underline-offset-4`}>
+                  {XPRESS_DETAIL_COPY.card}
+                </a>
+              )}
             </article>
           );
         })}
@@ -302,15 +309,8 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
         </Link>
       </div>
       <p className={`mt-4 text-xs ${muted}`}>{MOBILE_FEE_NOTE}</p>
-      <p className={`mt-6 text-sm ${sub}`}>
-        Not sure which package fits?{" "}
-        <Link
-          to="/contact"
-          className="font-semibold text-electric hover:underline hover:underline-offset-4"
-        >
-          Ask us a question
-        </Link>
-      </p>
+      <BookingNotes detailing dark={dark} />
+      <XpressDetailCallout dark={dark} />
     </div>
   );
 };

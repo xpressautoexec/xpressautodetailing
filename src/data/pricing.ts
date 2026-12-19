@@ -1129,3 +1129,12 @@ export const HOURS = "Monday–Sunday, 9:00 AM – 5:00 PM";
 /** Money formatter — whole dollars unless cents are meaningful. */
 export const money = (n: number) =>
   `$${n % 1 === 0 ? n.toLocaleString("en-CA") : n.toFixed(2)}`;
+
+/** Online booking opens this many hours ahead (enforced by the hub's availability). */
+export const BOOKING_LEAD_HRS = 24;
+
+/**
+ * Xpress Detail: rush add-on for detailing jobs only. Call to book; a crew arrives within
+ * `windowHrs` of the call for `fee` extra, and the fee is waived if the crew arrives after the window.
+ */
+export const XPRESS_DETAIL = { fee: 50, windowHrs: 3 } as const;

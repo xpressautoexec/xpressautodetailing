@@ -312,6 +312,10 @@
 .main-site .nav-item:hover { color: hsl(var(--action)); }
 .main-site .nav-item-open { outline: 1.5px solid hsl(var(--ink)); outline-offset: -1.5px; }
 .main-site .pill-action { padding-inline: 1.75rem; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+/* Header primary pill: tighter on smaller desktops so it never runs off the bar. */
+.main-site .site-header .nav-cta { padding-inline: 0.85rem; font-size: 12.5px; }
+@media (min-width: 1280px) { .main-site .site-header .nav-cta { padding-inline: 1.1rem; font-size: 13px; } }
+@media (min-width: 1440px) { .main-site .site-header .nav-cta { padding-inline: 1.75rem; font-size: 14px; } }
 .main-site .mega-panel {
   background: linear-gradient(100deg, hsl(0 0% 100%) 0%, hsl(0 0% 99%) 42%, hsl(202 90% 92%) 100%);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9rem), calc(100% - 1.5rem) calc(100% - 7.6rem), 8rem 100%, 0 calc(100% - 4rem));
@@ -360,7 +364,5 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 .water-notice-link { color: hsl(var(--action)); }
 .water-notice-link:hover { color: hsl(var(--ink)); }
 
-/* Xpress Hub booking embed (index.html). Keep the floating "Book now" clear of the mobile quote bar,
-   and off the paid-ad landing pages (one CTA type per page; LpShell sets data-hide-book-float). */
-@media (max-width: 1023px) { .xpb-float { bottom: calc(var(--mobile-bar-h, 72px) + 0.75rem + env(safe-area-inset-bottom)) !important; } }
-body[data-hide-book-float] .xpb-float { display: none !important; }
+/* The hub kit's floating "Book now" is off (index.html data-scroll-trigger="0"); never let it show. */
+.xpb-float { display: none !important; }

@@ -41,6 +41,7 @@ import { IS_3M_CERTIFIED } from "@/config/site";
 import { WHY_PPF } from "@/data/why";
 import ProtectionProductLinks from "@/components/site/ProtectionProductLinks";
 import { packageTrackProps } from "@/lib/bookLink";
+import { BookingNotes } from "@/components/site/BookingNotes";
 
 const TEL = "tel:+15875004523";
 const from = Math.min(...CAR_PPF.map((p) => p.price));
@@ -330,6 +331,7 @@ const CarPPF = () => {
             ))}
           </div>
         )}
+        <BookingNotes />
         <div className="mt-5 grid overflow-hidden rounded-card border border-dashed border-ink/25 sm:grid-cols-[minmax(0,20rem)_1fr]">
           <img
             src={cov.windshield}

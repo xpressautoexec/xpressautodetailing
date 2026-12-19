@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 import { BOOKING_URL, PHONE, hubGeneralBookUrl } from "@/data/pricing";
-import BookLink from "@/components/site/BookLink";
 import QuoteLink, { TEL_HREF } from "@/components/site/QuoteLink";
+import PrimaryCta, { pageCtaKind } from "@/components/site/PrimaryCta";
+import { useLocation } from "react-router-dom";
 import NextOpenings from "@/components/site/NextOpenings";
 
 interface ServicePageHeroProps {
@@ -48,7 +49,8 @@ const secondary =
 /**
  * Hero shared by every page: white copy column on the left, a real job photo running
  * edge-to-edge on the right, and the van-wrap swoosh along the bottom edge.
- * One primary action (Get a quote), one outlined secondary (Call), booking as a text link.
+ * One primary action (the page's: Book now, Find your package, or its quote action), Call outlined,
+ * and "Get a quote" as a quiet text link for visitors who aren't sure yet.
  */
 const ServicePageHero = ({
   eyebrow,
@@ -70,9 +72,12 @@ const ServicePageHero = ({
   openings = true,
 }: ServicePageHeroProps) => {
   const Title = titleAs;
-  // Hub booking opens in the sidebar; a Fieldd fallback stays on pricing cards only.
-  const showBook = !/fieldd\.co/.test(bookHref);
+  const { pathname } = useLocation();
+  // Pages with their own action (RV assessment, fleet yard walk, a forced form) keep it as the primary.
+  const ownPrimary = !!quoteLabel || !!quoteHref || pageCtaKind(pathname) === "quote";
   void ctaType;
+  void bookHref;
+  void bookLabel;
 
   const long = typeof title === "string" && title.length > 26;
 
@@ -100,23 +105,26 @@ const ServicePageHero = ({
             <Title className={`llumar-hero-title ${long ? "is-long" : ""}`}>{title}</Title>
             {subtitle && <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink-2">{subtitle}</p>}
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <QuoteLink href={quoteHref} className={primary}>
-                {quoteLabel}
-              </QuoteLink>
+              {ownPrimary ? (
+                <QuoteLink href={quoteHref} className={primary}>
+                  {quoteLabel}
+                </QuoteLink>
+              ) : (
+                <PrimaryCta cta="hero" className={primary} />
+              )}
               <a href={phoneHref} className={secondary}>
                 <Phone className="h-4 w-4 text-action" aria-hidden="true" />
                 Call {PHONE}
               </a>
             </div>
-            {showBook && (
-              <BookLink
-                href={bookHref}
-                mode="sidebar"
-                className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-action hover:decoration-electric"
-              >
-                {bookLabel}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </BookLink>
+            {!ownPrimary && (
+              <p className="mt-5 text-sm text-ink-2">
+                Not sure which one?{" "}
+                <QuoteLink className="inline-flex items-center gap-1 font-semibold text-ink underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-action hover:decoration-electric">
+                  Get a quote
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </QuoteLink>
+              </p>
             )}
             {children && <div className="mt-10">{children}</div>}
           </div>

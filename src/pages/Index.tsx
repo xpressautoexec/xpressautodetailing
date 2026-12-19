@@ -6,7 +6,6 @@ import PageTransition from "@/components/PageTransition";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO, { localBusinessJsonLd } from "@/components/SEO";
-import ChatWidget from "@/components/ChatWidget";
 import CompanyLogos from "@/components/CompanyLogos";
 import FAQSection from "@/components/FAQSection";
 import HomeHero from "@/components/home/HomeHero";
@@ -142,7 +141,6 @@ const Index = () => (
       <PhotoQuoteBand />
 
       <Footer />
-      <ChatWidget />
     </div>
   </PageTransition>
 );

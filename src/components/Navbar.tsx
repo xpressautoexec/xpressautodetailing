@@ -2,13 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, ChevronRight, ChevronLeft, Search, Phone, ArrowRight } from "lucide-react";
 import { MEGA_NAV, type NavGroup } from "@/data/navigation";
-import { PHONE, hubGeneralBookUrl } from "@/data/pricing";
-import QuoteLink, { TEL_HREF } from "@/components/site/QuoteLink";
-import BookLink from "@/components/site/BookLink";
+import { PHONE } from "@/data/pricing";
+import { TEL_HREF } from "@/components/site/QuoteLink";
+import PrimaryCta from "@/components/site/PrimaryCta";
 import SiteSearch from "@/components/site/SiteSearch";
-
-/** Hub booking in a sidebar; null while the hub switch is off. */
-const NAV_BOOK = hubGeneralBookUrl("nav");
 
 const strip = (href: string) => href.split(/[?#]/)[0];
 const isActive = (pathname: string, href: string) => {
@@ -20,7 +17,8 @@ const groupActive = (pathname: string, g: NavGroup) =>
   g.columns.some((c) => isActive(pathname, c.href) || c.links.some((l) => isActive(pathname, l.href)));
 
 /**
- * LLumar-style header: white bar, uppercase items with chevrons, search, one pill "Get a quote".
+ * LLumar-style header: white bar, uppercase items with chevrons, search, the phone number as a
+ * quiet link and one primary pill (Book now on service pages, Find your package elsewhere).
  * Each item opens a full-width gradient panel whose angled bottom edge slides over the hero.
  */
 const Navbar = () => {
@@ -108,7 +106,7 @@ const Navbar = () => {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex xl:gap-4">
           <button
             type="button"
             aria-label="Search the site"
@@ -117,16 +115,14 @@ const Navbar = () => {
               setOpen(null);
               setSearchOpen((v) => !v);
             }}
-            className="flex h-11 w-11 items-center justify-center text-primary transition-colors hover:text-action"
+            className="hidden h-11 w-11 items-center justify-center text-primary xl:flex transition-colors hover:text-action"
           >
             <Search className="h-6 w-6" aria-hidden="true" />
           </button>
-          {NAV_BOOK && (
-            <BookLink href={NAV_BOOK} mode="sidebar" className="text-[15px] font-semibold text-ink transition-colors hover:text-action">
-              Book online
-            </BookLink>
-          )}
-          <QuoteLink className="pill-action inline-flex items-center gap-2 bg-action px-7 text-primary-foreground transition-colors hover:bg-ink" />
+<a href={TEL_HREF} className="hidden whitespace-nowrap text-[15px] font-semibold text-ink transition-colors hover:text-action min-[1600px]:inline">
+            {PHONE}
+          </a>
+          <PrimaryCta cta="nav" className="pill-action nav-cta inline-flex items-center gap-2 bg-action text-primary-foreground transition-colors hover:bg-ink" />
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
@@ -224,12 +220,9 @@ const Navbar = () => {
                 <div className="mt-8">
                   <SiteSearch onSelect={() => setMobileOpen(false)} />
                 </div>
-                <QuoteLink className="pill-action mt-6 flex w-full items-center justify-center gap-2 bg-action text-primary-foreground" />
-                {NAV_BOOK && (
-                  <BookLink href={NAV_BOOK} mode="sidebar" className="pill-action mt-3 flex w-full items-center justify-center gap-2 border-2 border-ink/15 text-ink">
-                    Book online
-                  </BookLink>
-                )}
+                <div onClickCapture={() => setMobileOpen(false)}>
+                  <PrimaryCta cta="mobile-menu" className="pill-action mt-6 flex w-full items-center justify-center gap-2 bg-action text-primary-foreground" />
+                </div>
               </>
             ) : (
               <>

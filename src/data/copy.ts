@@ -3,7 +3,7 @@
  * Anything not in here that makes a claim about the business must be verified first.
  */
 
-import { PHONE, EMAIL, HOURS, FIVE_STAR_REVIEWS, SEASON_STATS, SERVICE_AREAS, MOBILE_FEE, XPRESS_PASS, PASS_TERM_MONTHS, PASS_EARLY_EXIT_FEE } from "./pricing";
+import { PHONE, EMAIL, HOURS, FIVE_STAR_REVIEWS, SEASON_STATS, SERVICE_AREAS, MOBILE_FEE, XPRESS_PASS, PASS_TERM_MONTHS, PASS_EARLY_EXIT_FEE, BOOKING_LEAD_HRS, XPRESS_DETAIL } from "./pricing";
 
 /** Work truck package as shown at the top of /fleet: one truck, company or personal. */
 export const WORK_TRUCK_FLEET_COPY = {
@@ -473,3 +473,21 @@ export const WATER_RESTRICTION_COPY = {
   /** Banner hides itself after this moment (end of Dec 13, 2026 MT). Extend if the City extends the restrictions. */
   hideAfter: Date.parse("2026-12-14T06:59:59Z"),
 };
+
+/** Shown near Book now on service pages. */
+export const BOOKING_LEAD_NOTE = `Online booking opens ${BOOKING_LEAD_HRS} hours ahead.`;
+
+/** Xpress Detail: the rush option on detailing jobs only (call to book). */
+export const XPRESS_DETAIL_COPY = {
+  name: "Xpress Detail",
+  short: "Need it sooner? Make it an Xpress Detail.",
+  body: `Need it today? Call us and we'll have a crew on your vehicle within ${XPRESS_DETAIL.windowHrs} hours for an extra $${XPRESS_DETAIL.fee}. If we arrive after your window, the $${XPRESS_DETAIL.fee} is waived.`,
+  fine: "Detailing services only. During business hours, subject to crew availability.",
+  card: `Need it within ${XPRESS_DETAIL.windowHrs} hours? Xpress Detail +$${XPRESS_DETAIL.fee}. Call to book.`,
+  cta: "Call for an Xpress Detail",
+  faq: {
+    q: "Can you detail my vehicle today?",
+    a: `Yes, with an Xpress Detail. Online booking opens ${BOOKING_LEAD_HRS} hours ahead, so for anything sooner, call ${PHONE}. We'll have a crew on your vehicle within ${XPRESS_DETAIL.windowHrs} hours of your call for an extra $${XPRESS_DETAIL.fee}, and if we arrive after that window the $${XPRESS_DETAIL.fee} is waived. It applies to detailing services only, during business hours, and depends on crew availability.`,
+  },
+  terms: `Xpress Detail is a rush option for detailing services only, booked by phone. When we accept an Xpress Detail, we commit to starting work within ${XPRESS_DETAIL.windowHrs} hours of the call for an added fee of $${XPRESS_DETAIL.fee}. If our crew arrives after that window, the $${XPRESS_DETAIL.fee} fee is waived. Availability depends on crew schedules and business hours. Online bookings require at least ${BOOKING_LEAD_HRS} hours' notice.`,
+} as const;

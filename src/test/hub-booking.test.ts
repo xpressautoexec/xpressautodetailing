@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { offerFor } from "@/components/BookingAssistant";
+import { offerFor, OFFER_CODE } from "@/lib/offers";
 import { recommend } from "@/data/finder";
 import {
   AUTO_PACKAGES,
@@ -189,8 +189,9 @@ describe("embed attributes", () => {
 });
 
 describe("booking assistant and package finder", () => {
-  it("send detailing and ceramic offers to the hub with the assistant code", () => {
-    const detailing = new URL(offerFor("/detailing", "suv")!.href);
+  it("send detailing and ceramic offers to the hub, with the code only once claimed", () => {
+    expect(new URL(offerFor("/detailing", "suv")!.href).searchParams.get("promo")).toBeNull();
+    const detailing = new URL(offerFor("/detailing", "suv", OFFER_CODE)!.href);
     expect(detailing.origin).toBe(HUB);
     expect(detailing.searchParams.get("service")).toBe("deep-clean-seal");
     expect(detailing.searchParams.get("promo")).toBe("WEB5");

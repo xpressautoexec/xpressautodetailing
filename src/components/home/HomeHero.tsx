@@ -1,5 +1,6 @@
 import { ArrowRight, Phone } from "lucide-react";
 import QuoteLink, { TEL_HREF } from "@/components/site/QuoteLink";
+import PrimaryCta from "@/components/site/PrimaryCta";
 import { NAP } from "@/data/copy";
 import heroImg from "@/assets/jobs/exterior-bmw-m340i-front-xpress-studio.webp";
 
@@ -33,10 +34,10 @@ const HomeHero = () => (
           us come to you in Calgary, Airdrie and surrounding areas.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <QuoteLink className="pill-action min-h-[56px] gap-2 rounded-full bg-action px-9 text-[15px] text-primary-foreground transition-colors hover:bg-ink">
-            Get a quote
+          <PrimaryCta cta="home-hero" className="pill-action min-h-[56px] gap-2 rounded-full bg-action px-9 text-[15px] text-primary-foreground transition-colors hover:bg-ink">
+            Find your package
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </QuoteLink>
+          </PrimaryCta>
           <a
             href={TEL_HREF}
             className="pill-action min-h-[56px] gap-2 rounded-full border-2 border-ink/15 text-[15px] text-ink transition-colors hover:border-ink"
@@ -45,13 +46,13 @@ const HomeHero = () => (
             Call {NAP.phone}
           </a>
         </div>
-        <a
-          href="#price"
-          className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-action hover:decoration-electric"
-        >
-          See your price
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
+        <p className="mt-5 text-sm text-ink-2">
+          Not sure what you need?{" "}
+          <QuoteLink className="inline-flex items-center gap-1 font-semibold text-ink underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-action hover:decoration-electric">
+            Get a quote
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </QuoteLink>
+        </p>
       </div>
     </div>
   </section>

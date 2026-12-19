@@ -28,7 +28,13 @@ Build: `npm run build` = client build + SSR build of `src/entry-server.tsx` +
    Heroes = `<ServicePageHero />` (shaped `slanted-photo`); mega menu data in `src/data/navigation.ts`;
    `<WhyBand />` (data in `src/data/why.ts`) on service hubs; brand pages via `<BrandProductPage />` +
    `src/data/brand-pages.tsx`. Authorized installer: SunTek, CARPRO (System X dropped; Gtechniq and LLumar hidden for now; /…/llumar routes redirect to SunTek).
-   One primary CTA per section: `<QuoteLink />` ("Get a quote"); text/call/book are outlined or links.
+   CTA hierarchy (Dec 2026 funnel): each page has ONE primary action from `<PrimaryCta />`
+   (src/components/site/PrimaryCta.tsx): "Book now" on bookable service pages, "Find your package"
+   (finder sheet, `useFinder()` in src/lib/finderSheet.tsx; scrolls to #price on /) on general pages, and the
+   page's quote action on quoted pages (fleet, RV, marine, lease return, training, contact/quote).
+   Call is the outlined secondary; "Get a quote" is a quiet text link. Package cards lead with "Book now"
+   (hub popup with service + size preselected). The finder never opens booking: it sends the visitor to
+   the highlighted package (?size=&pkg=#pkg-id) to review first.
    Leads: `<QuoteForm />` (in `<QuoteSection />`, above the FAQ on service/landing pages, on / and /quote)
    writes `quote_requests` + photos in the private `quote-photos` bucket; trigger -> `notify-quote` emails
    support@. "Book online" (hub popup) on pricing cards; general booking links open the hub sidebar.
@@ -41,8 +47,13 @@ Build: `npm run build` = client build + SSR build of `src/entry-server.tsx` +
    Xpress Process 01-06, warranty/care text, B2B testimonials) and src/config/site.ts
    (IS_3M_CERTIFIED gates every 3M certification/warranty claim; SEASON). CTA wording is fixed:
    Get a quote / Call 587-500-4523 / Book online / Request a yard walk / Book a free assessment.
-   Quote forms carry `data-quote-form`; the mobile bar (mounted by `Footer`, portaled to <body>) stays locked to the bottom at all times.
-8. Keep it uncluttered: no new popups/toasts/floating widgets without asking.
+   Quote forms carry `data-quote-form`; the mobile bar (mounted by `Footer`, portaled to <body>): icon-only call +
+   the page's primary action; hidden while the booking window, finder sheet or 3-minute offer is open.
+8. Keep it uncluttered: no new popups/toasts/floating widgets without asking. The only timed prompt is
+   `<TimedOffer />` (3 minutes of active time, then timing -> first name -> WEB5 booking with prefill);
+   one overlay at a time (src/lib/visit.ts). The hub kit's floating button is off (data-scroll-trigger="0").
+   Online booking needs 24 hours (hub). Xpress Detail = phone-only rush option for detailing packages only
+   (XPRESS_DETAIL in pricing.ts, copy in XPRESS_DETAIL_COPY): +$50, crew within 3 hours, waived if late.
    Mobile-first.
 
 ## Blog
@@ -60,7 +71,7 @@ invented stats, testimonials or case studies in posts; link to the service page 
 `src/components/`: `HeroSection`, `ConcernFinder` (booking card), `AutoBreadcrumbs`,
 `AutoPackages`/`AddOnList`, `SEO.tsx` (meta + JSON-LD).
 Nav order: Car Detailing, Ceramic & PPF, RV & Trailer, Fleet, Reviews, More (Xpress Pass, Headlights,
-Windshield Film, Marine, Gallery, Training, Gift Cards, Blog). Header: phone + one "Get a quote".
+Windshield Film, Marine, Gallery, Training, Gift Cards, Blog). Header: phone (wide screens) + one primary pill (`<PrimaryCta />`).
 Window tint lives at `/window-tint` (+ `/llumar`, `/suntek`).
 
 Phone 587-500-4523 · support@xpressautodetail.ca · Calgary, Airdrie, Chestermere,
@@ -69,7 +80,7 @@ Cochrane, Okotoks, Rocky View County.
 ## Booking
 
 Standard booking → Xpress Hub (HUB_BOOKING_ORIGIN in src/data/pricing.ts; null sends every link back to its Fieldd key).
-- The hub embed kit loads once in index.html (sidebar default, floating "Book now"; hidden on /lp via LpShell).
+- The hub embed kit loads once in index.html (sidebar default; its floating button is turned off).
 - Booking links: `bookingHref("<group>:<id>", fielddKey, { source, size, promo })` + `<BookLink mode>` or
   `bookLinkProps(href, mode)` (src/lib/bookLink.ts). Real `<a href>` to hub /book as the no-JS fallback, plus
   data-xpress-book="popup|sidebar" and data-service/size/promo/pass. Popup = package and price cards; sidebar = hero,

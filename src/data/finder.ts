@@ -249,8 +249,8 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       page: pageUrl("/detailing", params, `pkg-${id}`),
       path: "/detailing",
       book: io
-        ? bookingHref(`auto:${p.id}:interior`, io.book[size], { source: "package-finder", size, promo: "WEB5" })!
-        : bookingHref(`auto:${p.id}`, p.book[size], { source: "package-finder", size, promo: "WEB5" })!,
+        ? bookingHref(`auto:${p.id}:interior`, io.book[size], { source: "package-finder", size })!
+        : bookingHref(`auto:${p.id}`, p.book[size], { source: "package-finder", size })!,
       need: "Full detail",
     };
   }
@@ -288,7 +288,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       extras,
       page: pageUrl("/ceramic-coating", { size, pkg: id }, `pkg-${id}`),
       path: "/ceramic-coating",
-      book: bookingHref(`ceramic:${id}`, pkg.book?.[size], { source: "package-finder", size, promo: "WEB5" })!,
+      book: bookingHref(`ceramic:${id}`, pkg.book?.[size], { source: "package-finder", size })!,
       need: "Paint correction/ceramic",
     };
   }
@@ -307,7 +307,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       extras: [],
       page: pageUrl("/paint-protection-film", { ppf: ppfSize, pkg: id }, `pkg-${id}`),
       path: "/paint-protection-film",
-      book: bookingHref(`ppf:${id}`, p.book[ppfSize], { source: "package-finder", size: ppfSize, promo: "WEB5" })!,
+      book: bookingHref(`ppf:${id}`, p.book[ppfSize], { source: "package-finder", size: ppfSize })!,
       need: "PPF/windshield film",
     };
   }
@@ -326,7 +326,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       extras: [],
       page: pageUrl("/windshield-ppf", { pkg: id }, "pricing"),
       path: "/windshield-ppf",
-      book: bookingHref("windshield:gt3", t.book, { source: "package-finder", size: WINDSHIELD_HUB_SIZE[id], promo: "WEB5" })!,
+      book: bookingHref("windshield:gt3", t.book, { source: "package-finder", size: WINDSHIELD_HUB_SIZE[id] })!,
       need: "PPF/windshield film",
     };
   }
@@ -342,7 +342,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       extras: [],
       page: "/headlight-restoration#pricing",
       path: "/headlight-restoration",
-      book: bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "package-finder", size, promo: "WEB5" })!,
+      book: bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "package-finder", size })!,
       need: "Not sure",
     };
   }
@@ -364,9 +364,9 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       ...(SEASON === "winter" ? ["RV work runs April to October. Book a spring date now to hold your spot."] : []),
     ],
     extras: [],
-    page: "/trailer-rv#packages",
-    path: "/trailer-rv",
-    book: bookingHref(`rvbundle:${id}`, b.book, { source: "package-finder", size: "rv", promo: "WEB5" })!,
+    page: "/rv-trailer#packages",
+    path: "/rv-trailer",
+    book: bookingHref(`rvbundle:${id}`, b.book, { source: "package-finder", size: "rv" })!,
     need: "RV wash & seal",
   };
 };

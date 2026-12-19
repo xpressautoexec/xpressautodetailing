@@ -3,6 +3,8 @@ import { Check, CircleCheck } from "lucide-react";
 import { WORK_TRUCK_PACKAGE, money, bookingHref } from "@/data/pricing";
 import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import { WORK_TRUCK_PHOTOS } from "@/data/photos";
+import { XPRESS_DETAIL_COPY } from "@/data/copy";
+import { TEL_HREF } from "@/components/site/QuoteLink";
 import {
   Section,
   SectionHeading,
@@ -122,6 +124,9 @@ const WorkTruckPackage = ({
             className={`${tier.popular ? btnPrimary : btnSecondary} mt-7`}
           >
             Book {tier.name}
+          </a>
+          <a href={TEL_HREF} className="mt-2.5 text-center text-xs leading-snug text-muted-ink hover:underline hover:underline-offset-4">
+            {XPRESS_DETAIL_COPY.card}
           </a>
         </article>
       ))}

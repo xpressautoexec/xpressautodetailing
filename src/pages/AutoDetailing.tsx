@@ -4,11 +4,12 @@ import { Section } from "@/components/site/Section";
 import heroImg from "@/assets/jobs/hero-auto-detailing.webp";
 import { PHOTOS } from "@/data/photos";
 import { AUTO_PACKAGES, money } from "@/data/pricing";
-import { SERVICE_AREA_SENTENCE, WATER_LINE } from "@/data/copy";
+import { SERVICE_AREA_SENTENCE, WATER_LINE, XPRESS_DETAIL_COPY } from "@/data/copy";
 
 const from = Math.min(...AUTO_PACKAGES.filter((p) => !p.memberOnly).map((p) => p.price.sedan));
 
 const faqs = [
+  XPRESS_DETAIL_COPY.faq,
   {
     q: "What's the difference between a car wash and auto detailing?",
     a: "A car wash removes loose surface dirt. Detailing is a full decontamination and reset: bonded contaminants are removed, interiors are extracted and steam cleaned, and paint is protected with a sealant or coating that lasts months rather than days.",

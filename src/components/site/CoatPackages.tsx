@@ -21,6 +21,7 @@ import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import { CTA } from "@/data/brand";
 import { useSizeParam } from "@/hooks/useSizeParam";
 import { useRecommendedPkg } from "@/hooks/useRecommendedPkg";
+import { BookingNotes } from "@/components/site/BookingNotes";
 
 const TIME: Record<CoatingTierId, string> = {
   essential: "1 day",
@@ -358,6 +359,7 @@ const CoatPackages = ({ id = "packages" }: { id?: string }) => {
         more. Booking holds your spot; we confirm the price after a quick look
         at the paint.
       </p>
+      <BookingNotes />
     </Section>
   );
 };
