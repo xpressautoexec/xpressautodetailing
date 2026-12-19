@@ -15,12 +15,12 @@ import {
   PHONE,
   RV_BUNDLES,
   TRAINING,
-  TRAINING_PROMO,
   WINDSHIELD_HUB_SIZE,
   WINDSHIELD_PPF,
   bookingHref,
   carPpfPrice,
   isHubBookUrl,
+  isHubCourseUrl,
   trainingBookUrl,
   money,
 } from "@/data/pricing";
@@ -46,8 +46,8 @@ type Offer = {
   price: string;
   href: string;
   need: string;
-  /** Fieldd promo code shown with this offer (defaults to WEB5, 5%). */
-  code?: string;
+  /** Promo code shown with this offer (defaults to WEB5, 5%). null = no code: courses carry no discount. */
+  code?: string | null;
   pct?: number;
   /** Training offers skip the vehicle question and file leads as training requests. */
   training?: boolean;
@@ -62,10 +62,9 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     return {
       name: c.name,
       price: money(c.price),
-      href: trainingBookUrl(c)!,
+      href: trainingBookUrl(c, { source: "booking-assistant" })!,
       need: "Training",
-      code: TRAINING_PROMO.code,
-      pct: TRAINING_PROMO.percent,
+      code: null,
       training: true,
     };
   }
@@ -246,10 +245,13 @@ const BookingAssistant = () => {
     : saved.vehicle || isTrainingPath(pathname)
       ? offerFor(pathname, saved.vehicle ?? "sedan")
       : null;
-  const code = offer?.code ?? ASSIST_CODE;
+  const code = offer?.code === null ? null : (offer?.code ?? ASSIST_CODE);
   /** The hub link already carries the code, so the customer doesn't type it. */
   const applied = !!offer && isHubBookUrl(offer.href) && new URL(offer.href).searchParams.get("promo") === code;
   const pct = offer?.pct ?? 5;
+  const offered = code ? ` · Offered ${code} ${pct}% off` : "";
+  /** Opens in this tab: the hub booking opens on the page, the hub course page is a plain link. */
+  const sameTab = !!offer && (isHubBookUrl(offer.href) || isHubCourseUrl(offer.href));
 
   const submitLead = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -260,7 +262,7 @@ const BookingAssistant = () => {
     )
       return;
     if (offer.training) {
-      const message = `Booking assistant: ${offer.name} (${offer.price}) · Start: ${saved.timing} · Offered ${code} ${pct}% off`;
+      const message = `Booking assistant: ${offer.name} (${offer.price}) · Start: ${saved.timing}${offered}`;
       await supabase.from("contact_submissions").insert({
         name: lead.name.trim().slice(0, 120),
         email: "not-provided@xpressautodetail.ca",
@@ -272,7 +274,7 @@ const BookingAssistant = () => {
       trackEvent("assistant_lead", { path: pathname, offer: offer.name });
       return;
     }
-    const notes = `Booking assistant: ${offer.name} (${offer.price}) · Vehicle: ${vehicleLabel} · Timing: ${saved.timing} · Offered ${code} ${pct}% off`;
+    const notes = `Booking assistant: ${offer.name} (${offer.price}) · Vehicle: ${vehicleLabel} · Timing: ${saved.timing}${offered}`;
     const row = {
       vehicle_type:
         saved.vehicle === "rv"
@@ -380,30 +382,34 @@ const BookingAssistant = () => {
               ? `${offer.name}, 1-on-1: ${offer.price}`
               : `${offer.name} for your ${VEHICLES.find((v) => v.id === saved.vehicle)?.short}: ${offer.price}`}
           </p>
-          <p className="mt-2 text-sm text-ink-2">
-            Book now and take {pct}% off{applied ? ". Code " : " with code "}
-            <button
-              type="button"
-              onClick={() => {
-                navigator.clipboard
-                  ?.writeText(code)
-                  .catch(() => undefined);
-                setCopied(true);
-              }}
-              className="inline-flex items-center gap-1 rounded bg-electric/10 px-1.5 py-0.5 font-mono font-semibold text-electric"
-            >
-              {code}
-              {copied ? (
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>{" "}
-            {applied ? "is applied for you." : "at checkout."}
-          </p>
+          {code ? (
+            <p className="mt-2 text-sm text-ink-2">
+              Book now and take {pct}% off{applied ? ". Code " : " with code "}
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard
+                    ?.writeText(code)
+                    .catch(() => undefined);
+                  setCopied(true);
+                }}
+                className="inline-flex items-center gap-1 rounded bg-electric/10 px-1.5 py-0.5 font-mono font-semibold text-electric"
+              >
+                {code}
+                {copied ? (
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>{" "}
+              {applied ? "is applied for you." : "at checkout."}
+            </p>
+          ) : (
+            <p className="mt-2 text-sm text-ink-2">Book online and pick your start date.</p>
+          )}
           <a
             href={offer.href}
-            target={isHubBookUrl(offer.href) ? undefined : "_blank"}
+            target={sameTab ? undefined : "_blank"}
             rel="noopener noreferrer"
             onClick={(event) => {
               if (isHubBookUrl(offer.href) && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
@@ -411,9 +417,7 @@ const BookingAssistant = () => {
                 openHubBooking(offer.href);
                 setOpen(false);
               }
-              navigator.clipboard
-                ?.writeText(code)
-                .catch(() => undefined);
+              if (code) navigator.clipboard?.writeText(code).catch(() => undefined);
               update({ booked: true, bookedAt: Date.now() });
               trackEvent("assistant_book", {
                 path: pathname,
@@ -422,7 +426,7 @@ const BookingAssistant = () => {
             }}
             className="mt-4 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-action px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-ink"
           >
-            Book now and save {pct}%
+            {code ? `Book now and save ${pct}%` : "Book now"}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
 
@@ -437,7 +441,7 @@ const BookingAssistant = () => {
               className="mt-4 border-t border-line pt-4"
             >
               <p className="text-xs font-semibold text-ink-2">
-                Rather we text you a time? We&apos;ll hold the {pct}%.
+                Rather we text you a time?{code ? ` We'll hold the ${pct}%.` : ""}
               </p>
               <div className="mt-2 flex gap-2">
                 <input

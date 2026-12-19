@@ -28,7 +28,7 @@ import shopImg from "@/assets/jobs/hero-paint-ceramics-xpress-studio.webp";
 import ppfImg from "@/assets/jobs/ppf-defender-door-install.webp";
 import { PHOTOS } from "@/data/photos";
 import WorkShowcase from "@/components/site/WorkShowcase";
-import { TRAINING, TRAINING_PRO, TRAINING_PROMO, TRAINING_TERMS, money, trainingBookUrl } from "@/data/pricing";
+import { TRAINING, TRAINING_PRO, TRAINING_TERMS, money, trainingBookUrl } from "@/data/pricing";
 import { packageTrackProps } from "@/lib/bookLink";
 import BookLink from "@/components/site/BookLink";
 import { CERAMIC_CERTIFICATIONS, NAP, SHOP, TRAINING_CERTIFICATION } from "@/data/copy";
@@ -100,7 +100,7 @@ const trainingFAQs = [
   },
   {
     q: "What is the Pro Path?",
-    a: `All three core courses, taken in order: ${TRAINING_PRO.courses.map((c) => c.name).join(", then ")}. ${TRAINING_PRO.duration} of 1-on-1 training for ${money(TRAINING_PRO.price)}, saving ${money(TRAINING_PRO.savings)} on the separate prices. Call or request your dates and we will schedule all three.`,
+    a: `All three core courses, taken in order: ${TRAINING_PRO.courses.map((c) => c.name).join(", then ")}. ${TRAINING_PRO.duration} of 1-on-1 training for ${money(TRAINING_PRO.price)}, saving ${money(TRAINING_PRO.savings)} on the separate prices. Book it online, or call and we will schedule all three.`,
   },
   {
     q: "Do I get certified?",
@@ -116,7 +116,7 @@ const trainingFAQs = [
   },
   {
     q: "Is there a discount?",
-    a: `Yes. ${correctionCeramic.name} is ${money(correctionCeramic.price)}, down from ${money(correctionCeramic.compareAt!)}. ${TRAINING_PRO.name} covers ${TRAINING_PRO.courses.map((c) => c.name).join(", ")} for ${money(TRAINING_PRO.price)}, down from ${money(TRAINING_PRO.compareAt)}. Booking a single course online? Enter ${TRAINING_PROMO.code} at checkout for ${TRAINING_PROMO.percent}% off, one use per student.`,
+    a: `Yes. ${correctionCeramic.name} is ${money(correctionCeramic.price)}, down from ${money(correctionCeramic.compareAt!)}. ${TRAINING_PRO.name} covers ${TRAINING_PRO.courses.map((c) => c.name).join(", ")} for ${money(TRAINING_PRO.price)}, down from ${money(TRAINING_PRO.compareAt)}.`,
   },
 ];
 
@@ -175,7 +175,7 @@ const CourseCard = ({ c, index }: { c: Course; index: number }) => {
           <Award className="h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
           Includes the {TRAINING_CERTIFICATION}
         </p>
-        {c.book ? (
+        {trainingBookUrl(c) ? (
           <BookLink href={trainingBookUrl(c)!} className={`${btnPrimary} mt-5 w-full`}>
             Book online
           </BookLink>
@@ -281,9 +281,15 @@ const Training = () => (
               <span className="font-semibold text-primary-foreground">Save {money(TRAINING_PRO.savings)}</span>
             </p>
             <p className="num text-5xl leading-none text-primary-foreground">{money(TRAINING_PRO.price)}</p>
-            <Link to={`/training/signup?course=${TRAINING_PRO.id}`} className={`${btnPrimary} mt-2 w-full`}>
-              Request your dates
-            </Link>
+            {trainingBookUrl(TRAINING_PRO) ? (
+              <BookLink href={trainingBookUrl(TRAINING_PRO)!} className={`${btnPrimary} mt-2 w-full`}>
+                Book online
+              </BookLink>
+            ) : (
+              <Link to={`/training/signup?course=${TRAINING_PRO.id}`} className={`${btnPrimary} mt-2 w-full`}>
+                Request your dates
+              </Link>
+            )}
             <a href={NAP.phoneHref} className={`${btnSecondaryDark} w-full`}>
               <Phone className="h-4 w-4" aria-hidden="true" />
               Call {NAP.phone}
@@ -292,10 +298,7 @@ const Training = () => (
         </div>
 
         <p className="mt-5 flex flex-col gap-1 rounded-card border border-electric bg-electric-soft px-5 py-4 text-[15px] text-ink sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            Booking online? Use code <strong className="font-semibold tracking-wide">{TRAINING_PROMO.code}</strong> for{" "}
-            {TRAINING_PROMO.percent}% off your course. One use per student.
-          </span>
+          <span>Book any course online and pick your start date.</span>
           <Link to="/training/signup" className={`${textLink} text-sm`}>
             None of the dates work? Request one
           </Link>

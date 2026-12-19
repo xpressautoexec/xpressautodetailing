@@ -11,7 +11,7 @@ import { Section, SectionHeading, btnPrimary, btnSecondary, btnSecondaryDark, ca
 import BookLink from "@/components/site/BookLink";
 import heroImg from "@/assets/jobs/ppf-defender-door-install.webp";
 import windshieldImg from "@/assets/jobs/windshield-rock-chip-training.webp";
-import { TRAINING, TRAINING_PRO, TRAINING_PROMO, TRAINING_TERMS, money } from "@/data/pricing";
+import { HUB_COURSE_WINDSHIELD_OPTION, TRAINING, TRAINING_PRO, TRAINING_TERMS, money, trainingBookUrl } from "@/data/pricing";
 import { NAP, SHOP, TRAINING_CERTIFICATION } from "@/data/copy";
 
 const course = TRAINING.find((c) => c.id === "ppf-installation")!;
@@ -109,7 +109,7 @@ const faqs = [
   },
   {
     q: "Can I add the windshield module later?",
-    a: `Yes. Add the ${addOn.name} at checkout when you book, or add it after your course for ${money(addOn.price)}.`,
+    a: `Yes. Add the ${addOn.name} when you book, or add it after your course for ${money(addOn.price)}.`,
   },
   {
     q: "Can I change my dates?",
@@ -136,9 +136,13 @@ const courseJsonLd = {
   },
 };
 
-const ReserveCta = ({ className = "", label = course.book ? "Book online" : "Reserve your seat" }: { className?: string; label?: string }) =>
-  course.book ? (
-    <BookLink href={course.book} className={`${btnPrimary} ${className}`}>
+/** Hub course page with this course chosen; the second link also ticks the windshield module. */
+const bookUrl = trainingBookUrl(course, { source: "training-ppf" });
+const bookWithModuleUrl = trainingBookUrl(course, { source: "training-ppf", option: HUB_COURSE_WINDSHIELD_OPTION });
+
+const ReserveCta = ({ className = "", label = bookUrl ? "Book online" : "Reserve your seat" }: { className?: string; label?: string }) =>
+  bookUrl ? (
+    <BookLink href={bookUrl} className={`${btnPrimary} ${className}`}>
       {label}
     </BookLink>
   ) : (
@@ -166,8 +170,8 @@ const PPFTraining = () => (
         image={heroImg}
         imageAlt="Paint protection film being installed on the door of a black Land Rover Defender"
         ctaType="call"
-        quoteHref={course.book ? "#pricing" : signupHref}
-        quoteLabel={course.book ? "Book online" : "Reserve your seat"}
+        quoteHref={bookUrl ? "#pricing" : signupHref}
+        quoteLabel={bookUrl ? "Book online" : "Reserve your seat"}
         bookHref="#curriculum"
         bookLabel="See the curriculum"
       />
@@ -264,8 +268,8 @@ const PPFTraining = () => (
                 </li>
               ))}
             </ul>
-            {course.book ? (
-              <BookLink href={course.book} className={`${btnSecondary} mt-7 self-start`}>
+            {bookWithModuleUrl ? (
+              <BookLink href={bookWithModuleUrl} className={`${btnSecondary} mt-7 self-start`}>
                 Book with the windshield module
               </BookLink>
             ) : (
@@ -273,7 +277,7 @@ const PPFTraining = () => (
                 Reserve with the windshield module
               </Link>
             )}
-            {course.book && <p className="mt-2 text-sm text-muted-ink">Add it at checkout.</p>}
+            {bookWithModuleUrl && <p className="mt-2 text-sm text-muted-ink">You can add or remove it when you book.</p>}
           </div>
         </div>
       </Section>
@@ -294,9 +298,9 @@ const PPFTraining = () => (
               {course.duration} plus 1 extra day
             </p>
             <p className="num mt-5 text-5xl leading-none text-ink">{money(course.price + addOn.price)}</p>
-            {course.book ? (
-              <BookLink href={course.book} className={`${btnSecondary} mt-6 w-full`}>
-                Book, then add the module at checkout
+            {bookWithModuleUrl ? (
+              <BookLink href={bookWithModuleUrl} className={`${btnSecondary} mt-6 w-full`}>
+                Book with the windshield module
               </BookLink>
             ) : (
               <Link to={`${signupHref}&addon=${addOn.id}`} className={`${btnSecondary} mt-6 w-full`}>
@@ -317,10 +321,7 @@ const PPFTraining = () => (
           </div>
         </div>
         <p className="mt-5 flex flex-col gap-1 rounded-card border border-electric bg-electric-soft px-5 py-4 text-[15px] text-ink sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            Use code <strong className="font-semibold tracking-wide">{TRAINING_PROMO.code}</strong> for {TRAINING_PROMO.percent}% off
-            your course. One use per student.
-          </span>
+          <span>Book online and pick your start date. Days 2 and 3 run the following days.</span>
           <Link to="/training#courses" className={`${textLink} text-sm`}>
             Learning it all? See {TRAINING_PRO.name}, {money(TRAINING_PRO.price)}
           </Link>

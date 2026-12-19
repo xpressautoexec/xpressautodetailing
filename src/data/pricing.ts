@@ -63,6 +63,20 @@ export const toHubSize = (size?: string): HubSize | undefined => (size ? HUB_SIZ
 /** How a booking button opens the hub: popup for package/price cards, sidebar for general CTAs. */
 export type HubMode = "popup" | "sidebar";
 
+/**
+ * Hub course booking links (/book/course). The hub does not let other sites frame that page,
+ * so these open as a normal link in the same tab and never go through the embed kit.
+ */
+export const isHubCourseUrl = (href: string, origin: string | null = HUB_ORIGIN_NORMALIZED): boolean => {
+  if (!origin) return false;
+  try {
+    const url = new URL(href);
+    return url.origin === origin.replace(/\/$/, "") && url.pathname === "/book/course";
+  } catch {
+    return false;
+  }
+};
+
 /** Only hub wizard links on the enabled origin get the on-page booking treatment. */
 export const isHubBookUrl = (href: string, origin: string | null = HUB_ORIGIN_NORMALIZED): boolean => {
   if (!origin) return false;
@@ -123,26 +137,13 @@ export const HUB_SERVICE: Record<string, string> = {
   "rvbundle:storageprep": "rv-storage-prep",
   "rvbundle:oxiseal": "rv-oxidation-sealant",
   "rvbundle:fullrestore": "rv-full-restoration",
-  // Training (TRAINING)
-  "training:detailing-fundamentals": "detailing-fundamentals-course",
-  "training:paint-correction": "paint-correction-mastery-course",
-  "training:correction-ceramic": "paint-correction-mastery-ceramic-coating-course",
 };
 
 /**
  * Bookings the hub catalog doesn't sell yet. These keep their Fieldd link on purpose.
  * Move an entry into HUB_SERVICE once the hub lists the service.
  */
-export const FIELDD_KEEP: Record<string, string> = {
-  "training:ppf-installation": "PPF Installation Course (and its Windshield Film Module add-on) is not in the hub catalog",
-};
-
-/** Hub sizes a course or flat-price service is booked under when the page has no size picker. */
-export const HUB_DEFAULT_SIZE: Partial<Record<string, HubSize>> = {
-  "training:detailing-fundamentals": "sedan",
-  "training:paint-correction": "sedan",
-  "training:correction-ceramic": "sedan",
-};
+export const FIELDD_KEEP: Record<string, string> = {};
 
 /** ExoShield GT3+ tiers (WINDSHIELD_PPF ids) to the hub size that carries the same price. */
 export const WINDSHIELD_HUB_SIZE: Record<string, HubSize> = { compact: "sedan", midsize: "suv", fullsize: "truck_van" };
@@ -635,7 +636,7 @@ export const bookingHref = (
   o: { source: string; size?: string; promo?: string },
 ): string | null => {
   const service = HUB_SERVICE[key];
-  const hub = service ? hubBookUrl({ ...o, service, size: o.size ?? HUB_DEFAULT_SIZE[key] }) : null;
+  const hub = service ? hubBookUrl({ ...o, service }) : null;
   return hub ?? (fieldd ? fielddUrl(fieldd) : null);
 };
 
@@ -926,10 +927,13 @@ export const WINDSHIELD_FILMS = [
 /**
  * Course list for /training and /training/signup. Claims here must be true:
  * Every graduate is certified by Xpress (TRAINING_CERTIFICATION in copy.ts).
+ * `hubCourse` is the course id in the hub catalog (booked at /book/course); `book` is the old
+ * Fieldd link, used only while HUB_BOOKING_ORIGIN is null.
  */
 export const TRAINING = [
   {
     id: "detailing-fundamentals",
+    hubCourse: "course-fundamentals",
     name: "Detailing Fundamentals",
     price: 449,
     /** Fieldd > Training Courses (1-on-1). Books 9 AM to 5 PM at the Airdrie shop. */
@@ -950,6 +954,7 @@ export const TRAINING = [
   },
   {
     id: "paint-correction",
+    hubCourse: "course-correction",
     name: "Paint Correction Mastery",
     price: 899,
     /** Books Day 1 (9 AM to 5 PM); Day 2 runs the next day and is confirmed by us. */
@@ -970,9 +975,10 @@ export const TRAINING = [
   },
   {
     id: "correction-ceramic",
+    hubCourse: "course-correction-ceramic",
     name: "Paint Correction Mastery + Ceramic",
     price: 1250,
-    /** Struck-through anchor: Paint Correction Mastery + the old standalone Ceramic Coating course. */
+    /** Struck-through anchor: the two halves priced separately. */
     compareAt: 1498,
     /** Fieldd > Training Courses: correction + ceramic combo. Day 2 runs the next day and is confirmed by us. */
     book: "https://fieldd.me/q/QW5E2",
@@ -992,11 +998,12 @@ export const TRAINING = [
   },
   {
     id: "ppf-installation",
+    hubCourse: "course-ppf",
     name: "PPF Installation",
     price: 1950,
     /**
      * Fieldd > Training Courses (1-on-1) > "PPF Installation Course (3 days)" (QR "Website - PPF Installation Course").
-     * Books Day 1; Days 2 and 3 are confirmed by us. Windshield Film Module is a Fieldd add-on at checkout.
+     * Books Day 1; Days 2 and 3 are confirmed by us. The Windshield Film Module is an option on the hub course page.
      */
     book: "https://fieldd.me/q/msgfa" as string | null,
     /** Full course page. */
@@ -1034,6 +1041,9 @@ export const TRAINING_PRO = (() => {
   const price = 3100;
   return {
     id: "pro-path",
+    hubCourse: "course-pro-bundle",
+    /** No Fieldd service: without the hub this falls back to the seat request form. */
+    book: null as string | null,
     name: "The Pro Path",
     courses,
     price,
@@ -1044,15 +1054,30 @@ export const TRAINING_PRO = (() => {
   };
 })();
 
-/**
- * Training promo code. Fieldd > Discounts > TRAINING10: 10% off, training courses only,
- * one use per customer. Customer enters it at Fieldd checkout.
- */
-export const TRAINING_PROMO = { code: "TRAINING10", percent: 10 };
+/** Option on the hub's PPF Installation course (TRAINING addOn "windshield-film"). */
+export const HUB_COURSE_WINDSHIELD_OPTION = "windshield-module";
 
-/** Course booking link: the hub when it sells the course, else its Fieldd link (FIELDD_KEEP). */
-export const trainingBookUrl = (c: { id: string; book: string | null }): string | null =>
-  bookingHref(`training:${c.id}`, c.book, { source: "training" });
+/**
+ * Pure hub course link: /book/course?course=<hub course id>&option=&utm_source=website&utm_campaign=<source>.
+ * A plain page link. Never put names, emails or phone numbers here.
+ */
+export const buildHubCourseUrl = (origin: string, o: { course: string; source: string; option?: string }): string => {
+  const q = new URLSearchParams();
+  q.set("course", o.course);
+  if (o.option) q.set("option", o.option);
+  q.set("utm_source", "website");
+  q.set("utm_campaign", o.source);
+  return `${origin.replace(/\/$/, "")}/book/course?${q.toString()}`;
+};
+
+/** Course booking link: the hub course page with the course chosen, else the Fieldd link while the hub is off. */
+export const trainingBookUrl = (
+  c: { hubCourse: string; book: string | null },
+  o: { source?: string; option?: string } = {},
+): string | null =>
+  HUB_BOOKING_ORIGIN
+    ? buildHubCourseUrl(HUB_BOOKING_ORIGIN, { course: c.hubCourse, source: o.source ?? "training", option: o.option })
+    : c.book ? fielddUrl(c.book) : null;
 
 /** Training seat terms. Shown on /training/signup and in Terms of Service section 12. */
 export const TRAINING_TERMS = {

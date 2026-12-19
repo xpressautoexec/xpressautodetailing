@@ -10,23 +10,27 @@ import {
   HEADLIGHT_RESTORATION,
   HEAVY_DUTY_ULTRA,
   HUB_BOOKING_ORIGIN,
-  HUB_DEFAULT_SIZE,
+  HUB_COURSE_WINDSHIELD_OPTION,
   HUB_SERVICE,
   HUB_SIZES,
   RV_BUNDLES,
   RV_SERVICES,
   RV_WINDSHIELD_ULTRA,
   TRAINING,
+  TRAINING_PRO,
   VEHICLE_SIZES,
   WINDSHIELD_HUB_SIZE,
   WINDSHIELD_PPF,
   WORK_TRUCK_PACKAGE,
   bookingHref,
   buildHubBookUrl,
+  buildHubCourseUrl,
   fielddUrl,
   hubGeneralBookUrl,
   isHubBookUrl,
+  isHubCourseUrl,
   toHubSize,
+  trainingBookUrl,
 } from "@/data/pricing";
 import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import { cleanBookingNumber, trackHubBooked } from "@/lib/hubBookingMessages";
@@ -65,7 +69,6 @@ const targets = (): Target[] => {
   t.push({ key: "headlights", fieldd: HEADLIGHT_RESTORATION.book, label: "Headlights" });
   for (const s of RV_SERVICES) t.push({ key: `rv:${s.id}`, fieldd: s.book, size: "rv", label: `RV ${s.name}` });
   for (const b of RV_BUNDLES) t.push({ key: `rvbundle:${b.id}`, fieldd: b.book, size: "rv", label: `RV ${b.name}` });
-  for (const c of TRAINING) if (c.book) t.push({ key: `training:${c.id}`, fieldd: c.book, size: HUB_DEFAULT_SIZE[`training:${c.id}`], label: c.name });
   return t;
 };
 
@@ -154,6 +157,55 @@ describe("fallback links", () => {
     expect(isHubBookUrl(url, "https://other.test")).toBe(false);
     expect(isHubBookUrl("https://hub.test/gift", "https://hub.test")).toBe(false);
     expect(isHubBookUrl("not a URL", "https://hub.test")).toBe(false);
+  });
+});
+
+/** The hub's course lineup (hub src/lib/catalog/catalog.ts, CATALOG_COURSES): id, price, struck-through price. */
+const HUB_COURSES: Record<string, { price: number; compareAt?: number }> = {
+  "course-fundamentals": { price: 449 },
+  "course-correction": { price: 899 },
+  "course-correction-ceramic": { price: 1250, compareAt: 1498 },
+  "course-ppf": { price: 1950 },
+  "course-pro-bundle": { price: 3100, compareAt: 3897 },
+};
+
+describe("training course links", () => {
+  const courses = [...TRAINING, TRAINING_PRO];
+
+  it("the site sells the hub's course lineup at the hub's prices", () => {
+    expect(courses.map((c) => c.hubCourse).sort()).toEqual(Object.keys(HUB_COURSES).sort());
+    for (const c of courses) {
+      expect(c.price, c.name).toBe(HUB_COURSES[c.hubCourse].price);
+      expect("compareAt" in c ? c.compareAt : undefined, c.name).toBe(HUB_COURSES[c.hubCourse].compareAt);
+    }
+    expect(TRAINING.find((c) => c.id === "ppf-installation")!.addOn!.price).toBe(800);
+    expect(courses.some((c) => /^ceramic coating/i.test(c.name))).toBe(false);
+  });
+
+  it.each(courses.map((c) => [c.name, c] as const))("%s books on the hub course page with the course chosen", (_name, c) => {
+    const url = new URL(trainingBookUrl(c)!);
+    expect(url.origin).toBe(HUB);
+    expect(url.pathname).toBe("/book/course");
+    expect(url.searchParams.get("course")).toBe(c.hubCourse);
+    expect(url.searchParams.get("utm_source")).toBe("website");
+    expect(url.searchParams.has("promo")).toBe(false);
+    expect(url.searchParams.has("size")).toBe(false);
+    for (const key of url.searchParams.keys()) expect(["course", "option", "utm_source", "utm_campaign"]).toContain(key);
+    expect(url.search).not.toMatch(PII);
+  });
+
+  it("can ask for the windshield module on the PPF course", () => {
+    expect(buildHubCourseUrl("https://hub.test/", { course: "course-ppf", source: "training-ppf", option: HUB_COURSE_WINDSHIELD_OPTION }))
+      .toBe("https://hub.test/book/course?course=course-ppf&option=windshield-module&utm_source=website&utm_campaign=training-ppf");
+  });
+
+  it("is a plain same-tab link: the hub does not allow /book/course in a frame", () => {
+    const href = trainingBookUrl(TRAINING[0])!;
+    expect(isHubCourseUrl(href)).toBe(true);
+    expect(isHubBookUrl(href)).toBe(false);
+    expect(bookLinkProps(href)).toEqual({ href, "data-xpress-course": "course-fundamentals" });
+    expect(isHubCourseUrl("https://other.test/book/course?course=course-ppf")).toBe(false);
+    expect(isHubCourseUrl(hubGeneralBookUrl("nav")!)).toBe(false);
   });
 });
 
