@@ -7,7 +7,7 @@ import ServiceFAQ from "@/components/ServiceFAQ";
 import SEO from "@/components/SEO";
 import { Section, SectionHeading, cardClass } from "@/components/site/Section";
 import giftcardHero from "@/assets/jobs/hero-gift-cards.webp";
-import { AUTO_PACKAGES, CERAMIC_PACKAGES, GIFT_CARD_BONUS, GIFT_CARD_TIERS, money } from "@/data/pricing";
+import { AUTO_PACKAGES, CERAMIC_PACKAGES, FIELDD_GIFT_URL, GIFT_CARD_BONUS, GIFT_CARD_TIERS, HUB_GIFT_URL, money } from "@/data/pricing";
 import { GIFT_CARD_BONUS_COPY, NAP } from "@/data/copy";
 import { useGiftCardBonus } from "@/hooks/useGiftCardBonus";
 
@@ -128,7 +128,8 @@ const GiftCards = () => (
             </p>
           </div>
           <iframe
-            src="https://xpressauto.fieldd.co/gift-cards/purchase"
+            src={HUB_GIFT_URL ?? FIELDD_GIFT_URL}
+            allow="payment"
             title="Buy an Xpress Auto & RV Detailing gift card"
             loading="lazy"
             className={`${cardClass} block w-full`}

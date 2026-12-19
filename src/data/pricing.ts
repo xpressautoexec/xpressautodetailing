@@ -35,37 +35,117 @@ export type FielddKey = string;
 /** Either a shortlink key, or a full Fieldd booking link (fieldd.me/q/..., created per service in Fieldd). */
 export const fielddUrl = (key: FielddKey) => (key.startsWith("http") ? key : `${BOOKING_URL}service/${key}`);
 
-// ---------- XPRESS HUB BOOKING (off until the hub launches) ----------
+// ---------- XPRESS HUB BOOKING (live: owner approved the switch Dec 2026) ----------
 /**
- * Origin of the Xpress Hub booking app, e.g. "https://book.xpressautodetail.ca".
- * null = keep every link on Fieldd. Set only when the owner approves the hub launch.
- * Never point this at a staging or preview URL: bookings there are not real.
+ * Origin of the Xpress Hub booking app. The embed kit (index.html) loads from here and opens
+ * the hub wizard on the page as a popup or sidebar.
+ * null = every link falls back to its Fieldd key. Never point this at a staging or preview URL.
  */
-export const HUB_BOOKING_ORIGIN: string | null = null;
+export const HUB_BOOKING_ORIGIN: string | null = "https://xpresshub-ochre.vercel.app";
 export const HUB_ORIGIN_NORMALIZED = HUB_BOOKING_ORIGIN?.replace(/\/$/, "") ?? null;
 
-/** Only intercept wizard links belonging to the enabled Hub origin. */
+/** Hub vehicle sizes (Hub > Services pricing columns). */
+export type HubSize = "sedan" | "suv" | "three_row" | "truck_van" | "rv";
+export const HUB_SIZES: readonly HubSize[] = ["sedan", "suv", "three_row", "truck_van", "rv"];
+/** Site size ids (and the PPF page's car/truck) to hub sizes. */
+export const HUB_SIZE: Record<string, HubSize> = {
+  sedan: "sedan",
+  car: "sedan",
+  suv: "suv",
+  minivan: "three_row",
+  truck: "truck_van",
+  rv: "rv",
+  three_row: "three_row",
+  truck_van: "truck_van",
+};
+export const toHubSize = (size?: string): HubSize | undefined => (size ? HUB_SIZE[size] : undefined);
+
+/** How a booking button opens the hub: popup for package/price cards, sidebar for general CTAs. */
+export type HubMode = "popup" | "sidebar";
+
+/** Only hub wizard links on the enabled origin get the on-page booking treatment. */
 export const isHubBookUrl = (href: string, origin: string | null = HUB_ORIGIN_NORMALIZED): boolean => {
   if (!origin) return false;
   try {
     const url = new URL(href);
     return url.origin === origin.replace(/\/$/, "") && url.pathname === "/book" &&
-      url.searchParams.get("embed") === "1" && url.searchParams.get("utm_source") === "website";
+      url.searchParams.get("utm_source") === "website";
   } catch {
     return false;
   }
 };
 
-/** Hub service slugs for packages the hub sells. Anything not listed stays on Fieldd. */
+/**
+ * Hub service per site package. Value = the hub's label slug ("Deep Clean & Seal" -> "deep-clean-seal"),
+ * or the service id where two labels slug the same ("PPF: Full Front" and "PPF: Full Front +" both slug
+ * to "ppf-full-front", so both use ids).
+ * Keys are "<group>:<site id>". Anything not listed here or in FIELDD_KEEP has no booking link.
+ */
 export const HUB_SERVICE: Record<string, string> = {
-  maintain: "upkeep",
-  refresh: "inside-out",
-  showroom: "deep-clean-seal",
-  restore: "correct-coat",
-  essential: "essential-ceramic",
-  signature: "signature-ceramic",
-  elite: "elite-ceramic",
+  // Auto detailing (AUTO_PACKAGES, interior-only versions as ":interior")
+  "auto:maintain": "upkeep",
+  "auto:refresh": "inside-out",
+  "auto:refresh:interior": "interior-detail",
+  "auto:showroom": "deep-clean-seal",
+  "auto:showroom:interior": "interior-deep-clean",
+  "auto:restore": "correct-coat",
+  // Ceramic (CERAMIC_PACKAGES, GLOSS_PACKAGE)
+  "ceramic:essential": "coat-2-year",
+  "ceramic:signature": "coat-3-year",
+  "ceramic:elite": "coat-dquartz",
+  "ceramic:gloss": "gloss-enhancement",
+  // Car PPF (CAR_PPF)
+  "ppf:partial-front": "ppf-partial-front",
+  "ppf:full-front": "e99213ee-51e3-4d49-b637-85e167856ffb",
+  "ppf:track-pack": "fa9f4310-cd0e-4ba4-ade3-92fb3986cab4",
+  "ppf:full-vehicle": "ppf-full-coverage",
+  // Windshield film (WINDSHIELD_PPF, RV_WINDSHIELD_ULTRA, HEAVY_DUTY_ULTRA)
+  "windshield:gt3": "exoshield-gt3-windshield-film",
+  "ultra:van": "exoshield-ultra-class-b-class-c-work-vans",
+  "ultra:class-a": "exoshield-ultra-class-a-two-piece-windshield",
+  "ultra:hd-pickup": "exoshield-ultra-hd-pickup",
+  "ultra:equipment": "exoshield-ultra-one-piece-class-a-super-c-semi-or-equipment",
+  "ultra:semi": "exoshield-ultra-one-piece-class-a-super-c-semi-or-equipment",
+  // Work truck (WORK_TRUCK_PACKAGE.tiers)
+  "worktruck:interior": "work-truck-interior-only",
+  "worktruck:full": "work-truck-interior-exterior",
+  // Headlights
+  headlights: "headlight-restoration-pair",
+  // RV (RV_SERVICES, RV_BUNDLES)
+  "rv:wash": "rv-exterior-wash",
+  "rv:sealant": "rv-ceramic-sealant",
+  "rv:uv": "rv-uv-protectant",
+  "rv:polish": "rv-polish-gloss-restoration",
+  "rv:oxidation": "rv-oxidation-removal-gelcoat-restoration",
+  "rv:interior": "rv-interior-detail",
+  "rv:decal": "rv-decal-removal-replacement",
+  "rvbundle:washseal": "rv-wash-seal",
+  "rvbundle:storageprep": "rv-storage-prep",
+  "rvbundle:oxiseal": "rv-oxidation-sealant",
+  "rvbundle:fullrestore": "rv-full-restoration",
+  // Training (TRAINING)
+  "training:detailing-fundamentals": "detailing-fundamentals-course",
+  "training:paint-correction": "paint-correction-mastery-course",
+  "training:correction-ceramic": "paint-correction-mastery-ceramic-coating-course",
 };
+
+/**
+ * Bookings the hub catalog doesn't sell yet. These keep their Fieldd link on purpose.
+ * Move an entry into HUB_SERVICE once the hub lists the service.
+ */
+export const FIELDD_KEEP: Record<string, string> = {
+  "training:ppf-installation": "PPF Installation Course (and its Windshield Film Module add-on) is not in the hub catalog",
+};
+
+/** Hub sizes a course or flat-price service is booked under when the page has no size picker. */
+export const HUB_DEFAULT_SIZE: Partial<Record<string, HubSize>> = {
+  "training:detailing-fundamentals": "sedan",
+  "training:paint-correction": "sedan",
+  "training:correction-ceramic": "sedan",
+};
+
+/** ExoShield GT3+ tiers (WINDSHIELD_PPF ids) to the hub size that carries the same price. */
+export const WINDSHIELD_HUB_SIZE: Record<string, HubSize> = { compact: "sedan", midsize: "suv", fullsize: "truck_van" };
 
 // ---------- AUTO PACKAGES ----------
 export interface AutoPackage {
@@ -512,17 +592,22 @@ export type PassItemId = "insideOut" | "deepClean" | "upkeep" | "headlights" | "
 
 export type HubBookOptions = {
   source: string;
-  size?: VehicleSizeId;
+  /** Site size id (sedan, suv, minivan, truck, car) or a hub size; sent as the hub size. */
+  size?: string;
   service?: string;
   promo?: string;
   pass?: PassTierId;
 };
 
-/** Pure hub URL builder, exported separately so its launch-time format is unit-testable while the hub is off. */
+/**
+ * Pure hub URL builder: /book?size=&service=&promo=&pass=&utm_source=website&utm_campaign=<source>.
+ * This is the plain page link (no-JS and failed-script fallback). The embed kit adds embed=1
+ * itself when it opens the same booking on our page. Never put names, emails or phone numbers here.
+ */
 export const buildHubBookUrl = (origin: string, o: HubBookOptions): string => {
   const q = new URLSearchParams();
-  q.set("embed", "1");
-  if (o.size) q.set("size", o.size);
+  const size = toHubSize(o.size);
+  if (size) q.set("size", size);
   if (o.service) q.set("service", o.service);
   if (o.promo) q.set("promo", o.promo);
   if (o.pass) q.set("pass", o.pass);
@@ -532,14 +617,34 @@ export const buildHubBookUrl = (origin: string, o: HubBookOptions): string => {
 };
 
 /**
- * Embedded hub wizard: /book?embed=1&size=&service=&promo=&pass=&utm_source=website&utm_campaign=<source>.
- * The hub accepts our size ids (sedan, suv, minivan, truck), validates the promo code itself and ignores anything it cannot match.
- * Returns null while HUB_BOOKING_ORIGIN is null, so callers fall back to their Fieldd link.
+ * Hub booking link, or null while HUB_BOOKING_ORIGIN is null (callers then fall back to Fieldd).
+ * The hub validates the promo code itself and ignores anything it cannot match.
  */
 export const hubBookUrl = (o: HubBookOptions): string | null => {
   if (!HUB_BOOKING_ORIGIN) return null;
   return buildHubBookUrl(HUB_BOOKING_ORIGIN, o);
 };
+
+/**
+ * The booking link for one site package: the hub when it sells it, else the Fieldd link.
+ * `key` is a HUB_SERVICE key ("auto:showroom"); `fieldd` the package's Fieldd key or URL.
+ */
+export const bookingHref = (
+  key: string,
+  fieldd: FielddKey | null | undefined,
+  o: { source: string; size?: string; promo?: string },
+): string | null => {
+  const service = HUB_SERVICE[key];
+  const hub = service ? hubBookUrl({ ...o, service, size: o.size ?? HUB_DEFAULT_SIZE[key] }) : null;
+  return hub ?? (fieldd ? fielddUrl(fieldd) : null);
+};
+
+/** Plain hub booking (no package): general "Book online" CTAs. */
+export const hubGeneralBookUrl = (source: string): string | null => hubBookUrl({ source });
+
+/** Hub gift card shop, framed on /gift-cards. Null = keep the Fieldd purchase page. */
+export const HUB_GIFT_URL: string | null = HUB_ORIGIN_NORMALIZED ? `${HUB_ORIGIN_NORMALIZED}/gift?embed=1` : null;
+export const FIELDD_GIFT_URL = `${BOOKING_URL}gift-cards/purchase`;
 
 export const PASS_TERM_MONTHS = 12;
 export const PASS_EARLY_EXIT_FEE = 99;
@@ -945,6 +1050,10 @@ export const TRAINING_PRO = (() => {
  */
 export const TRAINING_PROMO = { code: "TRAINING10", percent: 10 };
 
+/** Course booking link: the hub when it sells the course, else its Fieldd link (FIELDD_KEEP). */
+export const trainingBookUrl = (c: { id: string; book: string | null }): string | null =>
+  bookingHref(`training:${c.id}`, c.book, { source: "training" });
+
 /** Training seat terms. Shown on /training/signup and in Terms of Service section 12. */
 export const TRAINING_TERMS = {
   /** No deposit: a card on file holds the seat. */
@@ -953,8 +1062,8 @@ export const TRAINING_TERMS = {
 };
 
 // ---------- GIFT CARDS ----------
-/** Preset amounts on the Fieldd purchase page (custom amounts are also allowed there). */
-export const GIFT_CARD_TIERS = [100, 150, 200, 300];
+/** Preset amounts on the hub gift card page (Hub > Settings, Dec 2026). Custom amounts are also allowed there. */
+export const GIFT_CARD_TIERS = [100, 150, 250, 500];
 
 /**
  * Holiday bonus card: buy a card at or above `min`, get a separate bonus card worth `bonus`,

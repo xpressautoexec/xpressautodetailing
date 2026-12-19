@@ -18,6 +18,7 @@ import { XPRESS_PASS, PASS_SIZES, PASS_TERM_MONTHS, MOBILE_FEE, hubBookUrl, pass
 import { NAP, PASS_COPY } from "@/data/copy";
 import QualityProducts from "@/components/site/QualityProducts";
 import { useHubBooking } from "@/lib/hubBooking";
+import { packageTrackProps } from "@/lib/bookLink";
 
 const [SILVER, GOLD] = XPRESS_PASS;
 const monthlyFAQs = [
@@ -138,6 +139,7 @@ const MonthlyPlan = () => {
                 <article
                   key={plan.id}
                   data-tier={plan.id}
+                  {...packageTrackProps(`pass-${plan.id}`, `Xpress Pass ${plan.name}`, plan.monthly[size])}
                   className={`pass-card flex flex-col overflow-hidden rounded-card border bg-canvas ${plan.popular ? "pass-card-popular border-electric" : "border-line"}`}
                 >
                   <div className="pass-tier-stripe h-2" aria-hidden="true" />

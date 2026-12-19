@@ -359,3 +359,8 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 .water-notice-icon { color: hsl(var(--primary)); }
 .water-notice-link { color: hsl(var(--action)); }
 .water-notice-link:hover { color: hsl(var(--ink)); }
+
+/* Xpress Hub booking embed (index.html). Keep the floating "Book now" clear of the mobile quote bar,
+   and off the paid-ad landing pages (one CTA type per page; LpShell sets data-hide-book-float). */
+@media (max-width: 1023px) { .xpb-float { bottom: calc(var(--mobile-bar-h, 72px) + 0.75rem + env(safe-area-inset-bottom)) !important; } }
+body[data-hide-book-float] .xpb-float { display: none !important; }

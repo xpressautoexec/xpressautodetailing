@@ -9,13 +9,12 @@ import {
   CERAMIC_PACKAGES,
   GLOSS_PACKAGE,
   HEADLIGHT_RESTORATION,
-  HUB_SERVICE,
   PET_HAIR_TIERS,
   RV_BUNDLES,
+  WINDSHIELD_HUB_SIZE,
   WINDSHIELD_PPF,
+  bookingHref,
   carPpfPrice,
-  fielddUrl,
-  hubBookUrl,
   money,
   type CarPpfSizeId,
   type VehicleSizeId,
@@ -250,8 +249,8 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       page: pageUrl("/detailing", params, `pkg-${id}`),
       path: "/detailing",
       book: io
-        ? fielddUrl(io.book[size])
-        : hubBookUrl({ source: "package-finder", size, service: HUB_SERVICE[p.id], promo: "WEB5" }) ?? fielddUrl(p.book[size]),
+        ? bookingHref(`auto:${p.id}:interior`, io.book[size], { source: "package-finder", size, promo: "WEB5" })!
+        : bookingHref(`auto:${p.id}`, p.book[size], { source: "package-finder", size, promo: "WEB5" })!,
       need: "Full detail",
     };
   }
@@ -289,9 +288,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       extras,
       page: pageUrl("/ceramic-coating", { size, pkg: id }, `pkg-${id}`),
       path: "/ceramic-coating",
-      book: id === "gloss"
-        ? fielddUrl(pkg.book![size])
-        : hubBookUrl({ source: "package-finder", size, service: HUB_SERVICE[id], promo: "WEB5" }) ?? fielddUrl(pkg.book![size]),
+      book: bookingHref(`ceramic:${id}`, pkg.book?.[size], { source: "package-finder", size, promo: "WEB5" })!,
       need: "Paint correction/ceramic",
     };
   }
@@ -310,7 +307,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       extras: [],
       page: pageUrl("/paint-protection-film", { ppf: ppfSize, pkg: id }, `pkg-${id}`),
       path: "/paint-protection-film",
-      book: fielddUrl(p.book[ppfSize]),
+      book: bookingHref(`ppf:${id}`, p.book[ppfSize], { source: "package-finder", size: ppfSize, promo: "WEB5" })!,
       need: "PPF/windshield film",
     };
   }
@@ -329,7 +326,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       extras: [],
       page: pageUrl("/windshield-ppf", { pkg: id }, "pricing"),
       path: "/windshield-ppf",
-      book: fielddUrl(t.book),
+      book: bookingHref("windshield:gt3", t.book, { source: "package-finder", size: WINDSHIELD_HUB_SIZE[id], promo: "WEB5" })!,
       need: "PPF/windshield film",
     };
   }
@@ -345,7 +342,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       extras: [],
       page: "/headlight-restoration#pricing",
       path: "/headlight-restoration",
-      book: fielddUrl(HEADLIGHT_RESTORATION.book),
+      book: bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "package-finder", size, promo: "WEB5" })!,
       need: "Not sure",
     };
   }
@@ -369,7 +366,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
     extras: [],
     page: "/trailer-rv#packages",
     path: "/trailer-rv",
-    book: fielddUrl(b.book),
+    book: bookingHref(`rvbundle:${id}`, b.book, { source: "package-finder", size: "rv", promo: "WEB5" })!,
     need: "RV wash & seal",
   };
 };

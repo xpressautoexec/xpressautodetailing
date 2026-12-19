@@ -3,10 +3,11 @@ import { Section, SectionHeading, btnPrimary, btnSecondary, cardClass } from "@/
 import heroImg from "@/assets/jobs/headlight-mercedes-white.webp";
 import { HEADLIGHT_PHOTOS } from "@/data/photos";
 import { Link } from "react-router-dom";
-import { HEADLIGHT_RESTORATION, MOBILE_FEE, fielddUrl, money } from "@/data/pricing";
+import { HEADLIGHT_RESTORATION, MOBILE_FEE, bookingHref, money } from "@/data/pricing";
+import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 
 const { standalone, addOn, fogLights, time } = HEADLIGHT_RESTORATION;
-const BOOK_HEADLIGHTS = fielddUrl(HEADLIGHT_RESTORATION.book);
+const BOOK_HEADLIGHTS = bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "headlights" })!;
 
 const SIGNS = [
   "Yellow or amber tint across the lens",
@@ -93,13 +94,13 @@ const HeadlightRestoration = () => (
     <Section tone="surface" id="pricing">
       <SectionHeading title="Pricing" intro="Per pair of headlights. Same process either way." />
       <div className="grid gap-5 md:grid-cols-2">
-        <div className={`${cardClass} flex flex-col p-6`}>
+        <div {...packageTrackProps("headlights", "Headlight restoration", standalone)} className={`${cardClass} flex flex-col p-6`}>
           <h3 className="font-heading text-lg font-semibold text-ink">On its own</h3>
           <p className="mt-2 font-heading text-4xl font-semibold tabular-nums text-ink">{money(standalone)}</p>
           <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-2">
             A standalone visit, about {time}. Wet sand, polish and 3-year UV-resistant ceramic.
           </p>
-          <a href={BOOK_HEADLIGHTS} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-6 self-start`}>
+          <a {...bookLinkProps(BOOK_HEADLIGHTS, "popup")} className={`${btnPrimary} mt-6 self-start`}>
             Book online
           </a>
         </div>

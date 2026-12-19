@@ -43,9 +43,13 @@ import {
   SEASON_STATS,
   money,
   monthlyPayment,
-  fielddUrl,
+  bookingHref,
 } from "@/data/pricing";
 import { WATER_LINE, MOBILE_FEE_NOTE } from "@/data/copy";
+import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
+
+/** RV booking link: the hub (size rv, priced per foot there) or the Fieldd key. */
+const rvBook = (key: string, fieldd: string) => bookingHref(key, fieldd, { source: "rv-trailer", size: "rv" })!;
 
 /** Maps each bundle's included services to calculator ids so the estimator never double counts. */
 const ESTIMATOR_BUNDLES = RV_BUNDLES.map((b) => ({
@@ -182,7 +186,7 @@ const THEN_WHAT: {
         included: "Included in Storage Prep and Full Restoration",
         action: {
           label: "Book UV protectant",
-          href: fielddUrl(svc("uv").book),
+          href: rvBook("rv:uv", svc("uv").book),
           external: true,
         },
       },
@@ -204,7 +208,7 @@ const THEN_WHAT: {
         included: "Included in every package",
         action: {
           label: "Book ceramic sealant",
-          href: fielddUrl(svc("sealant").book),
+          href: rvBook("rv:sealant", svc("sealant").book),
           external: true,
         },
       },
@@ -297,13 +301,14 @@ const FinancingCTA = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
 
 /**
  * Booking action for a bundle or single service. Restoration work leads with the free assessment
- * form; everything else books straight into Fieldd.
+ * form; everything else opens online booking on the page.
  */
 const BookAction = ({
   book,
   assessment,
   name,
 }: {
+  /** Booking URL from rvBook(). */
   book: string;
   assessment?: boolean;
   name: string;
@@ -319,9 +324,7 @@ const BookAction = ({
         Book a free assessment
       </a>
       <a
-        href={fielddUrl(book)}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...bookLinkProps(book, "popup")}
         aria-label={`Book a free on-site assessment for ${name} online`}
         className="text-center text-xs text-muted-ink hover:text-ink hover:underline hover:underline-offset-4"
       >
@@ -330,9 +333,7 @@ const BookAction = ({
     </div>
   ) : (
     <a
-      href={fielddUrl(book)}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...bookLinkProps(book, "popup")}
       aria-label={`Book ${name}`}
       className={`${primary} border-2 border-ink/15 text-ink hover:border-ink`}
     >
@@ -494,6 +495,7 @@ const TrailerRV = () => (
               return (
                 <li
                   key={b.id}
+                  {...packageTrackProps(`rv-${b.id}`, `RV ${b.name}`, b.price)}
                   className={`relative flex flex-col rounded-card border bg-surface p-6 ${
                     b.popular
                       ? "border-2 border-electric shadow-[var(--shadow-card)]"
@@ -569,7 +571,7 @@ const TrailerRV = () => (
                   )}
                   <div className="mt-5">
                     <BookAction
-                      book={b.book}
+                      book={rvBook(`rvbundle:${b.id}`, b.book)}
                       assessment={b.assessment}
                       name={b.name}
                     />
@@ -698,9 +700,7 @@ const TrailerRV = () => (
                           <div>
                             {f.action.external ? (
                               <a
-                                href={f.action.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                {...bookLinkProps(f.action.href, "popup")}
                                 className={btn}
                               >
                                 {f.action.label}
@@ -810,6 +810,7 @@ const TrailerRV = () => (
             {RV_SERVICES.map((svc) => (
               <li
                 key={svc.id}
+                {...packageTrackProps(`rv-${svc.id}`, `RV ${svc.name}`, svc.quote ? null : svc.price)}
                 className="flex items-center justify-between gap-4 px-5 py-4"
               >
                 <div>
@@ -821,7 +822,7 @@ const TrailerRV = () => (
                   </p>
                 </div>
                 <BookAction
-                  book={svc.book}
+                  book={rvBook(`rv:${svc.id}`, svc.book)}
                   assessment={svc.assessment}
                   name={svc.name}
                 />

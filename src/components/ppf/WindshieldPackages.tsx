@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Phone } from "lucide-react";
-import { WINDSHIELD_PPF, WINDSHIELD_FILMS, RV_WINDSHIELD_ULTRA, fielddUrl, money, MOBILE_FEE } from "@/data/pricing";
+import { WINDSHIELD_PPF, WINDSHIELD_FILMS, RV_WINDSHIELD_ULTRA, WINDSHIELD_HUB_SIZE, bookingHref, money, MOBILE_FEE } from "@/data/pricing";
+import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import gt3Logo from "@/assets/exoshield-gt3plus-red.svg";
 import ultraLogo from "@/assets/exoshield-ultra-white.svg";
 
@@ -47,7 +48,7 @@ const WindshieldPackages = () => {
       </p>
 
       <div className="mt-8 grid gap-5 md:grid-cols-[1.35fr_1fr]">
-        <article className="relative flex flex-col rounded-card border-2 border-electric bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8">
+        <article {...packageTrackProps(`gt3-${tier.id}`, `${GT3.name} ${tier.label}`, tier.price)} className="relative flex flex-col rounded-card border-2 border-electric bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8">
           <div className="flex items-center justify-between gap-4">
             <h3>
               <span className="sr-only">{GT3.name}</span>
@@ -73,9 +74,7 @@ const WindshieldPackages = () => {
           </ul>
 
           <a
-            href={fielddUrl(tier.book)}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...bookLinkProps(bookingHref("windshield:gt3", tier.book, { source: "windshield-packages", size: WINDSHIELD_HUB_SIZE[tier.id] })!, "popup")}
             className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-action px-6 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-ink"
           >
             Book GT3+ · {money(tier.price)}

@@ -28,6 +28,7 @@
     <!-- Preconnect to external origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://xpresshub-ochre.vercel.app" />
     <link rel="dns-prefetch" href="https://xpressauto.fieldd.co" />
     <link rel="preconnect" href="https://ifdkpmtnybzmxhtbzeae.supabase.co" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Sofia+Sans:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" />
@@ -100,16 +101,25 @@
       gtag('js', new Date());
       gtag('config', 'AW-17894848842', { allow_enhanced_conversions: true });
 
-      // Click tracking (event names: fieldd_click, tel_click, sms_click). tel: taps also send the OpenAI Ads custom event phone_call_click. Hub bookings track confirmation in the booking modal.
+      // Click tracking (event names: book_click, fieldd_click, tel_click, sms_click). book_click = a hub booking
+      // button ([data-xpress-book] or the floating "Book now"); the Ads "Book" conversion for hub bookings fires on a
+      // confirmed booking (src/lib/hubBookingMessages.ts).
+      // tel: taps also send the OpenAI Ads custom event phone_call_click.
       // Phone and Fieldd taps also send their existing Google Ads conversion actions so those
       // actions keep reporting. The primary conversion is quote_submit (src/lib/tracking.ts);
       // set "Phone tap" and "Book tap" to Secondary in Google Ads if they are not already.
       document.addEventListener('click', function(e) {
+        if (e.target.closest && e.target.closest('.xpb-float')) {
+          gtag('event', 'book_click', { booking_mode: 'sidebar', cta: 'floating', page_location: window.location.pathname });
+          return;
+        }
         var link = e.target.closest && e.target.closest('a[href]');
         if (!link) return;
         var href = link.getAttribute('href') || '';
         var where = { page_location: window.location.pathname };
-        if (href.indexOf('fieldd') !== -1) {
+        if (link.hasAttribute('data-xpress-book')) {
+          gtag('event', 'book_click', { link_url: link.href, booking_mode: link.getAttribute('data-xpress-book'), service: link.getAttribute('data-service') || undefined, page_location: where.page_location });
+        } else if (href.indexOf('fieldd') !== -1) {
           gtag('event', 'fieldd_click', { link_url: link.href, page_location: where.page_location });
           gtag('event', 'conversion', { send_to: 'AW-17894848842/saGECKSR0rEdEMry9tRC' });
         } else if (href.indexOf('tel:') === 0) {
@@ -126,5 +136,17 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Xpress Hub booking embed. Opens [data-xpress-book] links on the page (popup or sidebar), mounts
+         [data-xpress-booking-inline] and shows the floating "Book now" button. Origin = HUB_BOOKING_ORIGIN in src/data/pricing.ts. -->
+    <script
+      src="https://xpresshub-ochre.vercel.app/embed/xpress-booking.js"
+      data-hub-origin="https://xpresshub-ochre.vercel.app"
+      data-mode="sidebar"
+      data-floating-cta="Book now"
+      data-floating-sub="Live prices and open times"
+      data-heading="Book online"
+      data-trust="Live prices and open times"
+      defer
+    ></script>
   </body>
 </html>

@@ -9,9 +9,10 @@ import {
   PASS_MIN_DETAIL_DISCOUNT,
   PASS_MAX_DETAIL_DISCOUNT,
   money,
-  fielddUrl,
+  bookingHref,
   memberPricesFor,
 } from "@/data/pricing";
+import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import { MOBILE_FEE_NOTE } from "@/data/copy";
 import { useSizeParam } from "@/hooks/useSizeParam";
 import { useRecommendedPkg } from "@/hooks/useRecommendedPkg";
@@ -129,11 +130,12 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
           const includes = io ? io.includes : p.includes;
           const bookHref = p.memberOnly
             ? "/xpress-pass"
-            : fielddUrl(io ? io.book[size] : p.book[size]);
+            : bookingHref(io ? `auto:${p.id}:interior` : `auto:${p.id}`, io ? io.book[size] : p.book[size], { source: "auto-packages", size })!;
           return (
             <article
               key={p.id}
               id={`pkg-${p.id}`}
+              {...packageTrackProps(io ? `${p.id}-interior` : p.id, io ? io.name : p.name, price)}
               className={`relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-card border p-6 ${
                 recommended === p.id ? "ring-2 ring-electric ring-offset-2 ring-offset-canvas" : ""
               } ${
@@ -262,11 +264,7 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
               </ul>
 
               <a
-                href={bookHref}
-                {...(!p.memberOnly && {
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                })}
+                {...(p.memberOnly ? { href: bookHref } : bookLinkProps(bookHref, "popup"))}
                 className={`mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md px-5 text-sm font-semibold transition-colors ${
                   p.popular
                     ? "bg-electric text-primary-foreground hover:bg-electric-2"

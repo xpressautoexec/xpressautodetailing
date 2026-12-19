@@ -1,5 +1,5 @@
 import { ArrowRight, Phone } from "lucide-react";
-import { BOOKING_URL } from "@/data/pricing";
+import { BOOKING_URL, hubGeneralBookUrl } from "@/data/pricing";
 import { NAP, SERVICE_AREA_SENTENCE } from "@/data/copy";
 import { btnPrimary, btnSecondaryDark } from "@/components/site/Section";
 import BookLink from "@/components/site/BookLink";
@@ -20,7 +20,7 @@ const ClosingCTA = ({
   quoteLabel,
   bookLabel = "Book online",
   phoneHref = NAP.phoneHref,
-  bookHref = BOOKING_URL,
+  bookHref = hubGeneralBookUrl("closing-cta") ?? BOOKING_URL,
   primaryLabel,
 }: {
   title?: string;
@@ -31,14 +31,14 @@ const ClosingCTA = ({
   quoteLabel?: string;
   bookLabel?: string;
   phoneHref?: string;
-  /** Where the booking link points: this page's Fieldd service, an on-page anchor or a route. */
+  /** Where the booking link points: the hub (sidebar, default), an on-page anchor or a route. */
   bookHref?: string;
   /** Primary button text (default "Get a quote"); fleet and RV pages use their own CTA. */
   primaryLabel?: string;
 }) => {
   // A quote form anchor becomes the primary target; any other destination is offered as a link.
   const quoteIsForm = !!quoteHref && /^#(assessment|quote)$/.test(quoteHref);
-  // Online booking (Fieldd) lives on pricing cards and the quote confirmation only.
+  // Hub booking opens in the sidebar; a Fieldd fallback stays on pricing cards and the quote confirmation only.
   const link =
     mode === "book"
       ? /fieldd\.co/.test(bookHref)
@@ -60,6 +60,7 @@ const ClosingCTA = ({
         {link && (
           <BookLink
             href={link.href}
+            mode="sidebar"
             className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-foreground/80 underline decoration-primary-foreground/25 decoration-2 underline-offset-[6px] hover:text-primary-foreground hover:decoration-electric"
           >
             {link.label}

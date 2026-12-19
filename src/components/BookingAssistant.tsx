@@ -12,20 +12,20 @@ import {
   CAR_PPF,
   CERAMIC_PACKAGES,
   HEADLIGHT_RESTORATION,
-  HUB_SERVICE,
   PHONE,
   RV_BUNDLES,
   TRAINING,
   TRAINING_PROMO,
+  WINDSHIELD_HUB_SIZE,
   WINDSHIELD_PPF,
+  bookingHref,
   carPpfPrice,
-  fielddUrl,
-  hubBookUrl,
   isHubBookUrl,
+  trainingBookUrl,
   money,
 } from "@/data/pricing";
 
-/** Fieldd promo code: 5% off, one use per customer (Fieldd > Discounts > WEB5). */
+/** Promo code: 5% off, one use per customer (WEB5 in the hub and in Fieldd > Discounts). */
 export const ASSIST_CODE = "WEB5";
 const STORE = "xp_assist_v1";
 const SNOOZE_DAYS = 7;
@@ -51,8 +51,6 @@ type Offer = {
   pct?: number;
   /** Training offers skip the vehicle question and file leads as training requests. */
   training?: boolean;
-  /** True when this offer deep-links into Xpress Hub and applies the promo automatically. */
-  hub?: boolean;
 };
 
 const isTrainingPath = (path: string) => path === "/training";
@@ -64,7 +62,7 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     return {
       name: c.name,
       price: money(c.price),
-      href: c.book,
+      href: trainingBookUrl(c)!,
       need: "Training",
       code: TRAINING_PROMO.code,
       pct: TRAINING_PROMO.percent,
@@ -77,7 +75,7 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     return {
       name: `RV ${b.name}`,
       price: `${money(b.price)}/ft`,
-      href: fielddUrl(b.book),
+      href: bookingHref("rvbundle:washseal", b.book, { source: "booking-assistant", size: "rv", promo: ASSIST_CODE })!,
       need: "RV wash & seal",
     };
   }
@@ -87,24 +85,22 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     path === "/"
   ) {
     const p = AUTO_PACKAGES.find((x) => x.id === "showroom")!;
-    const hubHref = hubBookUrl({ source: "booking-assistant", size, service: HUB_SERVICE[p.id], promo: ASSIST_CODE });
+    const href = bookingHref(`auto:${p.id}`, p.book[size], { source: "booking-assistant", size, promo: ASSIST_CODE })!;
     return {
       name: p.name,
       price: money(p.price[size]),
-      href: hubHref ?? fielddUrl(p.book[size]),
+      href,
       need: "Full detail",
-      hub: hubHref !== null,
     };
   }
   if (path.startsWith("/ceramic") || path.startsWith("/paint-correction")) {
     const p = CERAMIC_PACKAGES.find((x) => x.id === "signature")!;
-    const hubHref = hubBookUrl({ source: "booking-assistant", size, service: HUB_SERVICE[p.id], promo: ASSIST_CODE });
+    const href = bookingHref(`ceramic:${p.id}`, p.book[size], { source: "booking-assistant", size, promo: ASSIST_CODE })!;
     return {
       name: "Coat 3-Year ceramic",
       price: money(p.prices[size]),
-      href: hubHref ?? fielddUrl(p.book[size]),
+      href,
       need: "Paint correction/ceramic",
-      hub: hubHref !== null,
     };
   }
   if (path.startsWith("/paint-protection-film")) {
@@ -113,7 +109,7 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     return {
       name: "Full Front PPF",
       price: money(carPpfPrice(p.price, s)),
-      href: fielddUrl(p.book[s]),
+      href: bookingHref("ppf:full-front", p.book[s], { source: "booking-assistant", size: s, promo: ASSIST_CODE })!,
       need: "PPF/windshield film",
     };
   }
@@ -124,7 +120,7 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     return {
       name: "ExoShield GT3+ windshield film",
       price: money(t.price),
-      href: fielddUrl(t.book),
+      href: bookingHref("windshield:gt3", t.book, { source: "booking-assistant", size: WINDSHIELD_HUB_SIZE[id], promo: ASSIST_CODE })!,
       need: "PPF/windshield film",
     };
   }
@@ -132,7 +128,7 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     return {
       name: "Headlight restoration",
       price: money(HEADLIGHT_RESTORATION.standalone),
-      href: fielddUrl(HEADLIGHT_RESTORATION.book),
+      href: bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "booking-assistant", size, promo: ASSIST_CODE })!,
       need: "Not sure",
     };
   }
@@ -246,12 +242,13 @@ const BookingAssistant = () => {
         price: pick.rec.price,
         href: pick.rec.book,
         need: pick.rec.need,
-        hub: isHubBookUrl(pick.rec.book),
       }
     : saved.vehicle || isTrainingPath(pathname)
       ? offerFor(pathname, saved.vehicle ?? "sedan")
       : null;
   const code = offer?.code ?? ASSIST_CODE;
+  /** The hub link already carries the code, so the customer doesn't type it. */
+  const applied = !!offer && isHubBookUrl(offer.href) && new URL(offer.href).searchParams.get("promo") === code;
   const pct = offer?.pct ?? 5;
 
   const submitLead = async (e: React.FormEvent) => {
@@ -384,7 +381,7 @@ const BookingAssistant = () => {
               : `${offer.name} for your ${VEHICLES.find((v) => v.id === saved.vehicle)?.short}: ${offer.price}`}
           </p>
           <p className="mt-2 text-sm text-ink-2">
-            Book now and take {pct}% off{offer.hub ? ". Code " : " with code "}
+            Book now and take {pct}% off{applied ? ". Code " : " with code "}
             <button
               type="button"
               onClick={() => {
@@ -402,7 +399,7 @@ const BookingAssistant = () => {
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
             </button>{" "}
-            {offer.hub ? "is applied for you." : "at checkout."}
+            {applied ? "is applied for you." : "at checkout."}
           </p>
           <a
             href={offer.href}

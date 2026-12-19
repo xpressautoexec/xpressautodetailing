@@ -4,11 +4,12 @@ import {
   RV_WINDSHIELD_ULTRA,
   RV_WINDSHIELD_REPLACEMENT_COSTS,
   HEAVY_DUTY_ULTRA,
-  fielddUrl,
+  bookingHref,
   money,
 } from "@/data/pricing";
 import { MANUFACTURER_WARRANTIES } from "@/data/brand";
 import { TEL_HREF } from "@/components/site/QuoteLink";
+import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import ultraRed from "@/assets/exoshield-ultra-red.svg";
 import ultraWhite from "@/assets/exoshield-ultra-white.svg";
 import motorhomeFront from "@/assets/jobs/rv-newmar-front-bay.webp";
@@ -122,16 +123,14 @@ const RvWindshieldUltra = ({
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {HEAVY_DUTY_ULTRA.map((t) => (
-              <article key={t.id} className="flex flex-col rounded-card bg-surface p-6">
+              <article key={t.id} {...packageTrackProps(`ultra-${t.id}`, `ExoShield ULTRA ${t.label}`, t.price)} className="flex flex-col rounded-card bg-surface p-6">
                 <h3 className="font-heading text-xl font-bold text-ink">{t.label}</h3>
                 <p className="mt-1 text-sm text-ink-2">{t.examples}</p>
                 <div className="flex-1">
                   <Price price={t.price} from={t.from} unit={t.price ? t.unit : undefined} />
                 </div>
                 <a
-                  href={fielddUrl(t.book)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...bookLinkProps(bookingHref(`ultra:${t.id}`, t.book, { source: "fleet-ultra", size: "truck_van" })!, "popup")}
                   className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-ink/15 px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
                 >
                   {t.cta}
@@ -189,6 +188,7 @@ const RvWindshieldUltra = ({
             return (
               <article
                 key={t.id}
+                {...packageTrackProps(`ultra-rv-${t.id}`, `ExoShield ULTRA ${t.label}`, t.price)}
                 className={`flex flex-col rounded-card bg-surface p-6 sm:p-8 ${
                   featured ? "border-2 border-electric shadow-[var(--shadow-card)]" : "border border-line"
                 }`}
@@ -201,9 +201,7 @@ const RvWindshieldUltra = ({
                 </p>
                 {t.book ? (
                   <a
-                    href={fielddUrl(t.book)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...bookLinkProps(bookingHref(`ultra:${t.id}`, t.book, { source: "rv-ultra", size: "rv" })!, "popup")}
                     className={`mt-8 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors ${
                       featured
                         ? "bg-action text-primary-foreground hover:bg-ink"

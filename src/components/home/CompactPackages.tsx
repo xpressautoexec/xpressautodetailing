@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { AUTO_PACKAGES, VEHICLE_SIZES, fielddUrl, memberPricesFor, money } from "@/data/pricing";
+import { AUTO_PACKAGES, VEHICLE_SIZES, bookingHref, memberPricesFor, money } from "@/data/pricing";
+import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import { MOBILE_FEE_NOTE } from "@/data/copy";
 import { useSizeParam } from "@/hooks/useSizeParam";
 
@@ -49,7 +50,7 @@ const CompactPackages = () => {
               if (price === undefined) return null;
               const members = memberPricesFor(p, size);
               return (
-                <tr key={p.id} className="border-b border-line last:border-b-0">
+                <tr key={p.id} {...packageTrackProps(p.id, p.name, price)} className="border-b border-line last:border-b-0">
                   <th scope="row" className="px-4 py-5 align-top font-normal sm:px-6">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="font-heading text-xl font-bold text-ink">{p.name}</span>
@@ -77,9 +78,7 @@ const CompactPackages = () => {
                       </Link>
                     ) : (
                       <a
-                        href={fielddUrl(p.book[size])}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        {...bookLinkProps(bookingHref(`auto:${p.id}`, p.book[size], { source: "home-compact", size })!, "popup")}
                         aria-label={`Book ${p.name} online`}
                         className="text-sm font-semibold text-electric hover:underline hover:underline-offset-4"
                       >

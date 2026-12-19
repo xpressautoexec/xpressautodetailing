@@ -12,6 +12,6 @@ describe("holiday gift-card bonus", () => {
 
   it("preserves the deadline and preset amounts", () => {
     expect(GIFT_CARD_BONUS.deadline).toBe(Date.parse("2026-12-25T06:59:59Z"));
-    expect(GIFT_CARD_TIERS).toEqual([100, 150, 200, 300]);
+    expect(GIFT_CARD_TIERS).toEqual([100, 150, 250, 500]);
   });
 });

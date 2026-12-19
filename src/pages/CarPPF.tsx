@@ -31,7 +31,7 @@ import {
   PPF_UPCHARGE,
   WINDSHIELD_PPF,
   carPpfPrice,
-  fielddUrl,
+  bookingHref,
   money,
   type CarPpfSizeId,
 } from "@/data/pricing";
@@ -40,6 +40,7 @@ import { FILM, SYSTEMS } from "@/data/brand";
 import { IS_3M_CERTIFIED } from "@/config/site";
 import { WHY_PPF } from "@/data/why";
 import ProtectionProductLinks from "@/components/site/ProtectionProductLinks";
+import { packageTrackProps } from "@/lib/bookLink";
 
 const TEL = "tel:+15875004523";
 const from = Math.min(...CAR_PPF.map((p) => p.price));
@@ -300,6 +301,7 @@ const CarPPF = () => {
               <div
                 key={p.id}
                 id={`pkg-${p.id}`}
+                {...packageTrackProps(`ppf-${p.id}`, `PPF ${p.name}`, carPpfPrice(p.price, size))}
                 className={`scroll-mt-28 rounded-card ${recommended === p.id ? "ring-2 ring-electric ring-offset-2 ring-offset-canvas" : ""}`}
               >
               <PackageCard
@@ -310,7 +312,7 @@ const CarPPF = () => {
                 price={`From ${money(carPpfPrice(p.price, size))}`}
                 priceNote={SIZE_LABEL[size]}
                 mostChosen={p.popular}
-                bookHref={fielddUrl(p.book[size])}
+                bookHref={bookingHref(`ppf:${p.id}`, p.book[size as keyof typeof p.book], { source: "car-ppf", size }) ?? undefined}
                 bookLabel={`Book ${p.name} · ${money(carPpfPrice(p.price, size))}`}
                 warrantyLink
                 visual={

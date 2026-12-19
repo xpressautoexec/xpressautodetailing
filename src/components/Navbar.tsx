@@ -2,9 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, ChevronRight, ChevronLeft, Search, Phone, ArrowRight } from "lucide-react";
 import { MEGA_NAV, type NavGroup } from "@/data/navigation";
-import { PHONE } from "@/data/pricing";
+import { PHONE, hubGeneralBookUrl } from "@/data/pricing";
 import QuoteLink, { TEL_HREF } from "@/components/site/QuoteLink";
+import BookLink from "@/components/site/BookLink";
 import SiteSearch from "@/components/site/SiteSearch";
+
+/** Hub booking in a sidebar; null while the hub switch is off. */
+const NAV_BOOK = hubGeneralBookUrl("nav");
 
 const strip = (href: string) => href.split(/[?#]/)[0];
 const isActive = (pathname: string, href: string) => {
@@ -117,6 +121,11 @@ const Navbar = () => {
           >
             <Search className="h-6 w-6" aria-hidden="true" />
           </button>
+          {NAV_BOOK && (
+            <BookLink href={NAV_BOOK} mode="sidebar" className="text-[15px] font-semibold text-ink transition-colors hover:text-action">
+              Book online
+            </BookLink>
+          )}
           <QuoteLink className="pill-action inline-flex items-center gap-2 bg-action px-7 text-primary-foreground transition-colors hover:bg-ink" />
         </div>
 
@@ -216,6 +225,11 @@ const Navbar = () => {
                   <SiteSearch onSelect={() => setMobileOpen(false)} />
                 </div>
                 <QuoteLink className="pill-action mt-6 flex w-full items-center justify-center gap-2 bg-action text-primary-foreground" />
+                {NAV_BOOK && (
+                  <BookLink href={NAV_BOOK} mode="sidebar" className="pill-action mt-3 flex w-full items-center justify-center gap-2 border-2 border-ink/15 text-ink">
+                    Book online
+                  </BookLink>
+                )}
               </>
             ) : (
               <>

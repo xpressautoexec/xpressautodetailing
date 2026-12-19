@@ -8,9 +8,10 @@ import {
   HEADLIGHT_RESTORATION,
   RV_BUNDLES,
   WINDSHIELD_PPF,
-  fielddUrl,
+  bookingHref,
   money,
 } from "@/data/pricing";
+import { bookLinkProps, packageTrackProps, slugId } from "@/lib/bookLink";
 import interiorPhoto from "@/assets/jobs/interior-bmw-red-front-seats.webp";
 import deepCleanPhoto from "@/assets/jobs/interior-f150-cabin.webp";
 import ceramicPhoto from "@/assets/jobs/card-ceramic-bmw-m340i.webp";
@@ -88,7 +89,7 @@ const CARDS: Card[] = [
     photo: headlightPhoto,
     pos: "50% 45%",
     href: "/headlight-restoration",
-    book: fielddUrl(HEADLIGHT_RESTORATION.book),
+    book: bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "home-popular" })!,
   },
   {
     name: "RV wash & gelcoat",
@@ -123,7 +124,7 @@ const PopularPackages = () => (
     <ul className="shell mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
       {CARDS.map((c) => (
         <li key={c.name} className="w-[78%] shrink-0 snap-start sm:w-auto">
-          <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-[var(--shadow-card)]">
+          <article {...packageTrackProps(slugId(c.name), c.name, c.price)} className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-[var(--shadow-card)]">
             <Link
               to={c.href}
               className="relative block aspect-[4/3] overflow-hidden bg-tint"
@@ -155,9 +156,7 @@ const PopularPackages = () => (
               <p className="num mt-4 text-2xl text-ink">{c.price}</p>
               {c.book ? (
                 <a
-                  href={c.book}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...bookLinkProps(c.book, "popup")}
                   className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-action px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-ink"
                 >
                   Book online
