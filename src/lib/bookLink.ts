@@ -1,7 +1,8 @@
-import { isHubBookUrl, type HubMode } from "@/data/pricing";
+import { isHubBookUrl, isHubCourseUrl, type HubMode } from "@/data/pricing";
 
 export type BookLinkProps = {
   href: string;
+  "data-xpress-course"?: string;
   target?: string;
   rel?: string;
   "data-xpress-book"?: HubMode;
@@ -15,8 +16,10 @@ export type BookLinkProps = {
  * Attributes for an external booking link. A hub /book link keeps its real href (the fallback
  * when the embed kit hasn't loaded) and carries data-xpress-book plus the booking hints, so the
  * kit opens it on the page as a popup or sidebar. Fieldd links open in a new tab as before.
+ * A hub course link (/book/course) cannot be framed, so it is a plain link in the same tab.
  */
 export const bookLinkProps = (href: string, mode: HubMode = "popup"): BookLinkProps => {
+  if (isHubCourseUrl(href)) return { href, "data-xpress-course": new URL(href).searchParams.get("course") ?? "" };
   const props: BookLinkProps = { href, target: "_blank", rel: "noopener noreferrer" };
   if (!isHubBookUrl(href)) return props;
   const q = new URL(href).searchParams;
