@@ -28,7 +28,8 @@ import shopImg from "@/assets/jobs/hero-paint-ceramics-xpress-studio.webp";
 import ppfImg from "@/assets/jobs/ppf-defender-door-install.webp";
 import { PHOTOS } from "@/data/photos";
 import WorkShowcase from "@/components/site/WorkShowcase";
-import { TRAINING, TRAINING_PRO, TRAINING_PROMO, TRAINING_TERMS, money } from "@/data/pricing";
+import { TRAINING, TRAINING_PRO, TRAINING_PROMO, TRAINING_TERMS, money, trainingBookUrl } from "@/data/pricing";
+import { packageTrackProps } from "@/lib/bookLink";
 import BookLink from "@/components/site/BookLink";
 import { CERAMIC_CERTIFICATIONS, NAP, SHOP, TRAINING_CERTIFICATION } from "@/data/copy";
 import QualityProducts from "@/components/site/QualityProducts";
@@ -122,7 +123,7 @@ const trainingFAQs = [
 const CourseCard = ({ c, index }: { c: Course; index: number }) => {
   const img = COURSE_IMAGES[c.id];
   return (
-    <article className={`${cardClass} flex flex-col overflow-hidden`}>
+    <article {...packageTrackProps(`training-${c.id}`, c.name, c.price)} className={`${cardClass} flex flex-col overflow-hidden`}>
       <div className="relative">
         <img src={img.src} alt={img.alt} loading="lazy" className="aspect-[16/10] w-full object-cover" />
         <div className="absolute left-4 top-4 flex gap-2">
@@ -175,7 +176,7 @@ const CourseCard = ({ c, index }: { c: Course; index: number }) => {
           Includes the {TRAINING_CERTIFICATION}
         </p>
         {c.book ? (
-          <BookLink href={c.book} className={`${btnPrimary} mt-5 w-full`}>
+          <BookLink href={trainingBookUrl(c)!} className={`${btnPrimary} mt-5 w-full`}>
             Book online
           </BookLink>
         ) : (
@@ -374,7 +375,7 @@ const Training = () => (
                   <dd className="text-ink-2">{p.then}</dd>
                 </div>
               </dl>
-              <BookLink href={p.start.book} className={`${btnSecondary} mt-6`}>
+              <BookLink href={trainingBookUrl(p.start)!} className={`${btnSecondary} mt-6`}>
                 Book {p.start.name}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </BookLink>

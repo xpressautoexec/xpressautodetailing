@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Check, CircleCheck } from "lucide-react";
-import { WORK_TRUCK_PACKAGE, money, fielddUrl } from "@/data/pricing";
+import { WORK_TRUCK_PACKAGE, money, bookingHref } from "@/data/pricing";
+import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import { WORK_TRUCK_PHOTOS } from "@/data/photos";
 import {
   Section,
@@ -80,6 +81,7 @@ const WorkTruckPackage = ({
       {WORK_TRUCK_PACKAGE.tiers.map((tier) => (
         <article
           key={tier.id}
+          {...packageTrackProps(`work-truck-${tier.id}`, `Work Truck ${tier.name}`, tier.price)}
           className={`${cardClass} relative flex flex-col overflow-hidden p-6 sm:p-8 ${tier.popular ? "border-electric" : ""}`}
         >
           {tier.popular && (
@@ -116,9 +118,7 @@ const WorkTruckPackage = ({
             ))}
           </ul>
           <a
-            href={fielddUrl(tier.book)}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...bookLinkProps(bookingHref(`worktruck:${tier.id}`, tier.book, { source: "work-truck", size: "truck_van" })!, "popup")}
             className={`${tier.popular ? btnPrimary : btnSecondary} mt-7`}
           >
             Book {tier.name}

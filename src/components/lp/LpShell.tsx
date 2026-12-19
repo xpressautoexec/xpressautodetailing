@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import MobileQuoteBar from "@/components/MobileQuoteBar";
 import { NAP, SHOP } from "@/data/copy";
 import { TEL_HREF } from "@/components/site/QuoteLink";
+import { useHideBookFloat } from "@/hooks/useHideBookFloat";
 
 /**
  * Paid-ad landing page frame: logo + phone only, no site navigation, noindex,
@@ -22,7 +23,9 @@ const LpShell = ({
   /** Label for the mobile bar's primary button, matching the page's one CTA. */
   quoteLabel?: string;
   children: ReactNode;
-}) => (
+}) => {
+  useHideBookFloat();
+  return (
   <div className="min-h-screen bg-canvas">
     <SEO title={title} description={description} canonical={canonical} noindex />
     <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur">
@@ -54,6 +57,7 @@ const LpShell = ({
     </footer>
     <MobileQuoteBar quoteLabel={quoteLabel} />
   </div>
-);
+  );
+};
 
 export default LpShell;

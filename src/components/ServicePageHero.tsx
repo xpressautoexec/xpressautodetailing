@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Phone } from "lucide-react";
-import { BOOKING_URL, PHONE } from "@/data/pricing";
+import { BOOKING_URL, PHONE, hubGeneralBookUrl } from "@/data/pricing";
 import BookLink from "@/components/site/BookLink";
 import QuoteLink, { TEL_HREF } from "@/components/site/QuoteLink";
 import NextOpenings from "@/components/site/NextOpenings";
@@ -61,7 +61,7 @@ const ServicePageHero = ({
   imagePosition,
   bookLabel = "Book online",
   phoneHref = TEL_HREF,
-  bookHref = BOOKING_URL,
+  bookHref = hubGeneralBookUrl("hero") ?? BOOKING_URL,
   quoteHref,
   quoteLabel,
   children,
@@ -70,7 +70,7 @@ const ServicePageHero = ({
   openings = true,
 }: ServicePageHeroProps) => {
   const Title = titleAs;
-  // Online booking (Fieldd) lives on pricing cards only; in-page links (#packages) still show.
+  // Hub booking opens in the sidebar; a Fieldd fallback stays on pricing cards only.
   const showBook = !/fieldd\.co/.test(bookHref);
   void ctaType;
 
@@ -111,6 +111,7 @@ const ServicePageHero = ({
             {showBook && (
               <BookLink
                 href={bookHref}
+                mode="sidebar"
                 className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-action hover:decoration-electric"
               >
                 {bookLabel}

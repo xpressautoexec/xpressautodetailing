@@ -1,0 +1,430 @@
+{
+  "source": "GET https://xpresshub-ochre.vercel.app/api/public/catalog, 2026-12-18",
+  "services": [
+    {
+      "id": "7eccabe6-2c5c-479e-b9e0-24402db0dc35",
+      "label": "Upkeep",
+      "slug": "upkeep",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "3ed46b6f-e468-4362-b6ed-cfeb6317758c",
+      "label": "Inside & Out",
+      "slug": "inside-out",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "3384a69e-1f73-4e73-b613-eaf7ce84af55",
+      "label": "Deep Clean & Seal",
+      "slug": "deep-clean-seal",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "531ff528-b3a5-4759-b605-7a71095ffbbc",
+      "label": "Correct & Coat",
+      "slug": "correct-coat",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "ae3e6af4-dd12-4f3a-956e-a8e49d4157e8",
+      "label": "Interior Detail",
+      "slug": "interior-detail",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "ed014808-fa8e-497d-aad2-dcc0abc36323",
+      "label": "Interior Deep Clean",
+      "slug": "interior-deep-clean",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "11554c68-627e-46db-beff-d4bdd2e1f447",
+      "label": "Gloss Enhancement",
+      "slug": "gloss-enhancement",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "753d33f5-f4a2-4a95-ae24-8ad30f5187ad",
+      "label": "Coat 2-Year",
+      "slug": "coat-2-year",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "0c7fd68e-a765-40f4-97b0-2352a3d0e5e2",
+      "label": "Coat 3-Year",
+      "slug": "coat-3-year",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "4915d485-3d52-483a-9f47-671dbbe60261",
+      "label": "Coat DQUARTZ",
+      "slug": "coat-dquartz",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "3f8f2a0a-d7d2-4fd3-a0eb-e19122eabef6",
+      "label": "PPF: Partial Front",
+      "slug": "ppf-partial-front",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "e99213ee-51e3-4d49-b637-85e167856ffb",
+      "label": "PPF: Full Front",
+      "slug": "ppf-full-front",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "fa9f4310-cd0e-4ba4-ade3-92fb3986cab4",
+      "label": "PPF: Full Front +",
+      "slug": "ppf-full-front",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "896e75da-222d-4df8-b09d-88174689f240",
+      "label": "PPF: Full Coverage",
+      "slug": "ppf-full-coverage",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "23a73a18-f95c-4652-97ec-5277e01a1108",
+      "label": "PPF: Exotic",
+      "slug": "ppf-exotic",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": true
+    },
+    {
+      "id": "39654e2b-3f9b-427e-9bc5-b90259363271",
+      "label": "ExoShield GT3+ Windshield Film",
+      "slug": "exoshield-gt3-windshield-film",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "32b689a0-7bdb-4033-80ca-6b14ea322702",
+      "label": "Headlight Restoration (pair)",
+      "slug": "headlight-restoration-pair",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "8ee97021-196e-4e00-ac94-ab7cc838ebf3",
+      "label": "Work Truck: Interior Only",
+      "slug": "work-truck-interior-only",
+      "sizes": [
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "9a9b3c3a-9ca6-4e64-a9d8-f7d7cc26d75e",
+      "label": "Work Truck: Interior + Exterior",
+      "slug": "work-truck-interior-exterior",
+      "sizes": [
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "1477e717-d4f3-4c62-afc8-c1fed581f421",
+      "label": "RV Exterior Wash",
+      "slug": "rv-exterior-wash",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "ec673777-7012-46ff-bc7e-3c099be35692",
+      "label": "RV UV Protectant",
+      "slug": "rv-uv-protectant",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "cae50006-4f8b-4cc4-90ce-15aa5f580adb",
+      "label": "RV Ceramic Sealant",
+      "slug": "rv-ceramic-sealant",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "00975199-f9e7-432f-a370-270383a9c33b",
+      "label": "RV Interior Detail",
+      "slug": "rv-interior-detail",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": true
+    },
+    {
+      "id": "cc804f51-8070-4f56-ba58-3b7757f248b8",
+      "label": "RV Paint Correction: 1-Step",
+      "slug": "rv-paint-correction-1-step",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "545111e2-129d-478f-b506-b8b9721bffaf",
+      "label": "RV Paint Correction: 2-Step + Wet Sanding",
+      "slug": "rv-paint-correction-2-step-wet-sanding",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "18a5b6eb-fb19-4baf-be9e-21d1586f032a",
+      "label": "RV Oxidation Removal / Gelcoat Restoration",
+      "slug": "rv-oxidation-removal-gelcoat-restoration",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": true
+    },
+    {
+      "id": "b9483f4a-938d-4022-933e-b972d788da65",
+      "label": "RV Polish / Gloss Restoration",
+      "slug": "rv-polish-gloss-restoration",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": true
+    },
+    {
+      "id": "c1a27d1e-66bf-4c3c-9725-0685a83032e2",
+      "label": "RV Decal Removal / Replacement",
+      "slug": "rv-decal-removal-replacement",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": true
+    },
+    {
+      "id": "9b911287-7b67-45cc-9f5b-d243030e78a7",
+      "label": "RV Wash & Seal",
+      "slug": "rv-wash-seal",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "ae33e706-3851-4c0a-9221-b38ce9eb3383",
+      "label": "RV Storage Prep",
+      "slug": "rv-storage-prep",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "99aaa012-e5b3-4f00-9350-ccbfc1b86ce0",
+      "label": "RV Oxidation + Sealant",
+      "slug": "rv-oxidation-sealant",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": true
+    },
+    {
+      "id": "b603d2f6-27b5-4a41-b62f-caa49b8743a9",
+      "label": "RV Full Restoration",
+      "slug": "rv-full-restoration",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": true
+    },
+    {
+      "id": "6df00567-18c4-4cfc-a5aa-247a93dfd468",
+      "label": "ExoShield ULTRA: HD Pickup",
+      "slug": "exoshield-ultra-hd-pickup",
+      "sizes": [
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "f9912e1f-86f5-46a0-90a6-7eb9d7ddd417",
+      "label": "ExoShield ULTRA: Class B, Class C & Work Vans",
+      "slug": "exoshield-ultra-class-b-class-c-work-vans",
+      "sizes": [
+        "rv",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "34c06590-6989-4451-9be0-0e32466328be",
+      "label": "ExoShield ULTRA: Class A Two-Piece Windshield",
+      "slug": "exoshield-ultra-class-a-two-piece-windshield",
+      "sizes": [
+        "rv"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "bb9132f3-8bf5-43bd-9ebd-1602727eb259",
+      "label": "ExoShield ULTRA: One-Piece Class A, Super C, Semi or Equipment",
+      "slug": "exoshield-ultra-one-piece-class-a-super-c-semi-or-equipment",
+      "sizes": [
+        "rv",
+        "truck_van"
+      ],
+      "requiresQuote": true
+    },
+    {
+      "id": "f1f0d9c6-273a-49f9-b1e7-aeb520a551f2",
+      "label": "Detailing Fundamentals Course",
+      "slug": "detailing-fundamentals-course",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "2444cf04-d5d6-456f-80df-94baaceb59cd",
+      "label": "Ceramic Coating Course",
+      "slug": "ceramic-coating-course",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "ad43f60f-f6fa-4400-9cb1-b07bd7a0322e",
+      "label": "Paint Correction Mastery Course",
+      "slug": "paint-correction-mastery-course",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    },
+    {
+      "id": "39592cc5-0363-4701-ad55-1c2396465ef4",
+      "label": "Paint Correction Mastery + Ceramic Coating Course",
+      "slug": "paint-correction-mastery-ceramic-coating-course",
+      "sizes": [
+        "suv",
+        "sedan",
+        "three_row",
+        "truck_van"
+      ],
+      "requiresQuote": false
+    }
+  ]
+}

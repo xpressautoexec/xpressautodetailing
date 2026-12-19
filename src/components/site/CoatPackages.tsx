@@ -13,10 +13,11 @@ import {
   CERAMIC_UPCHARGE,
   GLOSS_PACKAGE,
   VEHICLE_SIZES,
-  fielddUrl,
+  bookingHref,
   money,
   type SizePrice,
 } from "@/data/pricing";
+import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import { CTA } from "@/data/brand";
 import { useSizeParam } from "@/hooks/useSizeParam";
 import { useRecommendedPkg } from "@/hooks/useRecommendedPkg";
@@ -206,11 +207,12 @@ const CoatPackages = ({ id = "packages" }: { id?: string }) => {
                     : [i],
               )
             : pkg.includes;
-          const book = pkg.book?.[size];
+          const book = bookingHref(`ceramic:${r.key}`, pkg.book?.[size], { source: "coat-packages", size });
           return (
             <article
               key={r.key}
               id={`pkg-${r.key}`}
+              {...packageTrackProps(r.key, r.title, pkg.prices[size])}
               className={`relative grid scroll-mt-28 overflow-hidden rounded-card border bg-surface ${pick ? "lg:grid-cols-[1fr_24rem] lg:grid-rows-[auto_1fr]" : ""} ${
                 pkg.popular || recommended === r.key ? "border-electric" : "border-line"
               } ${recommended === r.key ? "ring-2 ring-electric ring-offset-2 ring-offset-canvas" : ""}`}
@@ -324,10 +326,7 @@ const CoatPackages = ({ id = "packages" }: { id?: string }) => {
                   </p>
                   <div className="flex flex-col items-stretch gap-2 sm:items-end">
                     <a
-                      href={book ? fielddUrl(book) : TEL_HREF}
-                      {...(book
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
+                      {...(book ? bookLinkProps(book, "popup") : { href: TEL_HREF })}
                       className="pill-action min-h-[52px] w-full gap-2 rounded-full bg-action px-9 text-[15px] text-primary-foreground transition-colors hover:bg-ink sm:w-auto"
                     >
                       {book ? CTA.book : "Call to book"} ·{" "}

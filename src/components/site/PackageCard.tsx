@@ -4,6 +4,7 @@ import { ArrowRight, Check, Phone } from "lucide-react";
 import QuoteLink from "@/components/site/QuoteLink";
 import { CTA } from "@/data/brand";
 import { PHONE } from "@/data/pricing";
+import { bookLinkProps } from "@/lib/bookLink";
 
 const TEL = `tel:+1${PHONE.replace(/-/g, "")}`;
 
@@ -92,9 +93,7 @@ const PackageCard = ({
       {bookHref ? (
         <>
           <a
-            href={bookHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...bookLinkProps(bookHref, "popup")}
             className={`mt-5 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors ${
               mostChosen || selected
                 ? "bg-action text-primary-foreground hover:bg-ink"

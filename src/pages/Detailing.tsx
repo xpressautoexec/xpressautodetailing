@@ -17,7 +17,8 @@ import GuaranteeStrip from "@/components/site/GuaranteeStrip";
 import PackageCompare from "@/components/site/PackageCompare";
 import XpressProcess from "@/components/site/XpressProcess";
 import ClosingCTA from "@/components/site/ClosingCTA";
-import { Section } from "@/components/site/Section";
+import { Section, SectionHeading } from "@/components/site/Section";
+import HubBookingInline from "@/components/site/HubBookingInline";
 import completeHero from "@/assets/jobs/hero-detailing.webp";
 import WorkShowcase from "@/components/site/WorkShowcase";
 import { AUTO_PACKAGES, MOBILE_FEE, PASS_MIN_DETAIL_DISCOUNT, PASS_MAX_DETAIL_DISCOUNT } from "@/data/pricing";
@@ -129,6 +130,15 @@ const Detailing = () => {
           </div>
           <AddOnList />
         </div>
+      </Section>
+
+      <Section id="book" tone="surface">
+        <SectionHeading
+          eyebrow="Book online"
+          title="Pick a package and a time."
+          intro="Choose your vehicle, package and add-ons, then an open time. You see the full price before you confirm."
+        />
+        <HubBookingInline source="detailing-inline" />
       </Section>
 
       <QuoteSection source="detailing" defaultVehicle="Car/SUV" title="Not sure which package?" intro="Tell us the vehicle and what it needs. Photos of the seats and carpets get you an exact price by text." />
