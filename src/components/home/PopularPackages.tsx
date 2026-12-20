@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import {
   AUTO_PACKAGES,
   CAR_PPF,
   CERAMIC_PACKAGES,
+  GLOSS_PACKAGE,
   HEADLIGHT_RESTORATION,
   RV_BUNDLES,
   WINDSHIELD_PPF,
@@ -13,7 +13,7 @@ import {
 } from "@/data/pricing";
 import { bookLinkProps, packageTrackProps, slugId } from "@/lib/bookLink";
 import interiorPhoto from "@/assets/jobs/interior-bmw-red-front-seats.webp";
-import deepCleanPhoto from "@/assets/jobs/exterior-porsche-macan-front.webp";
+import polishPhoto from "@/assets/jobs/exterior-porsche-macan-front.webp";
 import ceramicPhoto from "@/assets/jobs/exterior-bmw-m340i-front-xpress-studio.webp";
 import ppfPhoto from "@/assets/jobs/ppf-defender-door-install.webp";
 import windshieldPhoto from "@/assets/windshield-ppf-hero.jpg";
@@ -53,20 +53,19 @@ const CATEGORIES: Category[] = [
     all: { label: "All detailing packages", href: "/detailing#packages" },
     cards: [
       {
-        name: "Deep Clean & Seal",
-        line: "Extraction, salt stains out, ceramic sealant on the paint",
-        price: `From ${money(pkg("showroom").price.sedan)}`,
-        photo: deepCleanPhoto,
-        pos: "50% 40%",
-        href: "/detailing#packages",
-        badge: "Most booked",
-      },
-      {
         name: "Inside & Out",
         line: "Full interior shampoo and a hand wash, at your driveway",
         price: `From ${money(pkg("refresh").price.sedan)}`,
         photo: interiorPhoto,
         href: "/detailing#packages",
+      },
+      {
+        name: "Gloss Enhancement",
+        line: "1-step polish plus a 1-year ceramic sealant",
+        price: `From ${money(GLOSS_PACKAGE.price)}`,
+        photo: polishPhoto,
+        pos: "50% 40%",
+        href: "/ceramic-coating#packages",
       },
       {
         name: "Headlight restoration",
@@ -75,7 +74,9 @@ const CATEGORIES: Category[] = [
         photo: headlightPhoto,
         pos: "50% 50%",
         href: "/headlight-restoration",
-        book: bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "home-popular" })!,
+        book: bookingHref("headlights", HEADLIGHT_RESTORATION.book, {
+          source: "home-popular",
+        })!,
       },
     ],
   },
@@ -144,7 +145,10 @@ const CATEGORIES: Category[] = [
 ];
 
 const PackageCard = ({ c }: { c: Card }) => (
-  <article {...packageTrackProps(slugId(c.name), c.name, c.price)} className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-[var(--shadow-card)]">
+  <article
+    {...packageTrackProps(slugId(c.name), c.name, c.price)}
+    className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-[var(--shadow-card)]"
+  >
     <Link
       to={c.href}
       className="relative block aspect-[4/3] overflow-hidden bg-tint"
@@ -165,11 +169,11 @@ const PackageCard = ({ c }: { c: Card }) => (
       )}
     </Link>
     <div className="flex flex-1 flex-col p-5">
-      <h3 className="font-heading text-xl font-bold leading-tight text-ink">
+      <h4 className="font-heading text-xl font-bold leading-tight text-ink">
         <Link to={c.href} className="hover:text-electric">
           {c.name}
         </Link>
-      </h3>
+      </h4>
       <p className="mt-1.5 flex-1 text-sm leading-snug text-ink-2">{c.line}</p>
       <p className="num mt-4 text-2xl text-ink">{c.price}</p>
       {c.book ? (
@@ -193,89 +197,59 @@ const PackageCard = ({ c }: { c: Card }) => (
   </article>
 );
 
-/**
- * Homepage quick-pick, right under the hero: three categories, three packages each.
- * Every panel is rendered (inactive ones are `hidden`) so prerendered HTML keeps all links.
- */
-const PopularPackages = () => {
-  const [active, setActive] = useState(CATEGORIES[0].id);
-
-  return (
-    <section className="section-y bg-canvas" aria-labelledby="popular-title">
-      <div className="shell">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="eyebrow mb-3">Packages and prices</p>
-            <h2
-              id="popular-title"
-              className="font-heading text-4xl font-extrabold leading-[1.0] tracking-display text-ink sm:text-5xl"
-            >
-              Pick a service. See your price.
-            </h2>
-          </div>
-          <p className="max-w-sm text-[15px] text-ink-2">
-            Every package is priced by vehicle size and bookable online in under
-            two minutes.
-          </p>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div
-            role="tablist"
-            aria-label="Service category"
-            className="flex w-full gap-1 rounded-full border border-line bg-surface p-1 sm:w-fit"
+/** Homepage quick-pick, right under the hero: three categories, three packages each. */
+const PopularPackages = () => (
+  <section className="section-y bg-canvas" aria-labelledby="popular-title">
+    <div className="shell">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="eyebrow mb-3">Packages and prices</p>
+          <h2
+            id="popular-title"
+            className="font-heading text-4xl font-extrabold leading-[1.0] tracking-display text-ink sm:text-5xl"
           >
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                id={`popular-tab-${cat.id}`}
-                aria-controls={`popular-panel-${cat.id}`}
-                aria-selected={active === cat.id}
-                onClick={() => setActive(cat.id)}
-                className={`min-h-[40px] flex-1 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-colors sm:flex-none sm:px-5 sm:text-sm ${
-                  active === cat.id ? "bg-electric text-primary-foreground" : "text-ink-2 hover:text-ink"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-          {CATEGORIES.map((cat) => (
-            <div key={cat.id} hidden={active !== cat.id}>
-              <Link
-                to={cat.all.href}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-action hover:text-ink"
-              >
-                {cat.all.label}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          ))}
+            Pick a service. See your price.
+          </h2>
         </div>
+        <p className="max-w-sm text-[15px] text-ink-2">
+          Every package is priced by vehicle size and bookable online in under
+          two minutes.
+        </p>
       </div>
+    </div>
 
-      {CATEGORIES.map((cat) => (
-        <div
-          key={cat.id}
-          role="tabpanel"
-          id={`popular-panel-${cat.id}`}
-          aria-labelledby={`popular-tab-${cat.id}`}
-          hidden={active !== cat.id}
-        >
-          <ul className="shell mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
-        >
-            {cat.cards.map((c) => (
-              <li key={c.name} className="w-[78%] shrink-0 snap-start sm:w-auto">
-                <PackageCard c={c} />
-              </li>
-            ))}
-          </ul>
+    {CATEGORIES.map((cat) => (
+      <div key={cat.id} className="mt-12">
+        <div className="shell">
+          <div className="flex items-end justify-between gap-4 border-b border-line pb-3">
+            <h3
+              id={`popular-${cat.id}`}
+              className="font-heading text-2xl font-bold leading-tight text-ink"
+            >
+              {cat.label}
+            </h3>
+            <Link
+              to={cat.all.href}
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-action hover:text-ink"
+            >
+              {cat.all.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-      ))}
-    </section>
-  );
-};
+        <ul
+          aria-labelledby={`popular-${cat.id}`}
+          className="shell mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+        >
+          {cat.cards.map((c) => (
+            <li key={c.name} className="w-[78%] shrink-0 snap-start sm:w-auto">
+              <PackageCard c={c} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+);
 
 export default PopularPackages;
