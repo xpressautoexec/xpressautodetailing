@@ -13,14 +13,14 @@ import {
 } from "@/data/pricing";
 import { bookLinkProps, packageTrackProps, slugId } from "@/lib/bookLink";
 import interiorPhoto from "@/assets/jobs/interior-bmw-red-front-seats.webp";
-import deepCleanPhoto from "@/assets/jobs/interior-f150-cabin.webp";
-import ceramicPhoto from "@/assets/jobs/card-ceramic-bmw-m340i.webp";
-import ppfPhoto from "@/assets/ppf/coverage-full-front.webp";
+import deepCleanPhoto from "@/assets/jobs/exterior-porsche-macan-front.webp";
+import ceramicPhoto from "@/assets/jobs/exterior-bmw-m340i-front-xpress-studio.webp";
+import ppfPhoto from "@/assets/jobs/ppf-defender-door-install.webp";
 import windshieldPhoto from "@/assets/windshield-ppf-hero.jpg";
-import headlightPhoto from "@/assets/jobs/headlight-mercedes-silver.webp";
-import rvRestorePhoto from "@/assets/jobs/card-rv-kodiak.webp";
+import headlightPhoto from "@/assets/jobs/ceramic-bmw-2-headlight.webp";
+import rvRestorePhoto from "@/assets/jobs/rv-newmar-front-bay.webp";
 import rvWashPhoto from "@/assets/jobs/rv-class-a-wash.webp";
-import rvOxidationPhoto from "@/assets/jobs/rv-newmar-front-bay.webp";
+import rvOxidationPhoto from "@/assets/gallery-rv-surveyor-front.jpg";
 
 const pkg = (id: string) => AUTO_PACKAGES.find((p) => p.id === id)!;
 const minOf = (xs: number[]) => Math.min(...xs);
@@ -57,6 +57,7 @@ const CATEGORIES: Category[] = [
         line: "Extraction, salt stains out, ceramic sealant on the paint",
         price: `From ${money(pkg("showroom").price.sedan)}`,
         photo: deepCleanPhoto,
+        pos: "50% 40%",
         href: "/detailing#packages",
         badge: "Most booked",
       },
@@ -72,7 +73,7 @@ const CATEGORIES: Category[] = [
         line: "Clear, UV-sealed lenses in about 45 minutes",
         price: `${money(HEADLIGHT_RESTORATION.standalone)} a pair`,
         photo: headlightPhoto,
-        pos: "50% 45%",
+        pos: "50% 50%",
         href: "/headlight-restoration",
         book: bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "home-popular" })!,
       },
@@ -88,6 +89,7 @@ const CATEGORIES: Category[] = [
         line: "CARPRO, Gyeon or 3M, with machine correction included",
         price: `From ${money(minOf(CERAMIC_PACKAGES.map((p) => p.price)))}`,
         photo: ceramicPhoto,
+        pos: "50% 70%",
         href: "/ceramic-coating#packages",
       },
       {
@@ -95,7 +97,7 @@ const CATEGORIES: Category[] = [
         line: "SunTek film, partial front to full coverage",
         price: `From ${money(minOf(CAR_PPF.map((p) => p.price)))}`,
         photo: ppfPhoto,
-        pos: "50% 60%",
+        pos: "50% 50%",
         href: "/paint-protection-film#pricing",
       },
       {
@@ -125,7 +127,7 @@ const CATEGORIES: Category[] = [
         line: "Machine cut and polish for chalky gelcoat, roof included",
         price: `${money(rv("oxiseal").price)}/ft`,
         photo: rvOxidationPhoto,
-        pos: "50% 45%",
+        pos: "50% 30%",
         href: "/rv-trailer#packages",
       },
       {
@@ -133,7 +135,7 @@ const CATEGORIES: Category[] = [
         line: "Sand-down, polish and UV protection for heavy oxidation",
         price: `${money(rv("fullrestore").price)}/ft`,
         photo: rvRestorePhoto,
-        pos: "50% 65%",
+        pos: "50% 42%",
         href: "/rv-trailer#packages",
         badge: "Most booked",
       },
