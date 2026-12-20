@@ -15,7 +15,7 @@ import {
 import { bookLinkProps, packageTrackProps, slugId } from "@/lib/bookLink";
 import interiorPhoto from "@/assets/jobs/interior-bmw-red-front-seats.webp";
 import polishPhoto from "@/assets/jobs/exterior-porsche-macan-front.webp";
-import ceramicPhoto from "@/assets/jobs/exterior-bmw-m340i-front-xpress-studio.webp";
+import ceramicPhoto from "@/assets/jobs/hero-dquartz-water-beading.webp";
 import ppfPhoto from "@/assets/jobs/ppf-defender-door-install.webp";
 import windshieldPhoto from "@/assets/windshield-ppf-hero.jpg";
 import headlightPhoto from "@/assets/jobs/ceramic-bmw-2-headlight.webp";
@@ -91,7 +91,7 @@ const CATEGORIES: Category[] = [
         line: "CARPRO, Gyeon or 3M, with machine correction included",
         price: `From ${money(minOf(CERAMIC_PACKAGES.map((p) => p.price)))}`,
         photo: ceramicPhoto,
-        pos: "50% 70%",
+        pos: "50% 50%",
         href: "/ceramic-coating#packages",
       },
       {
