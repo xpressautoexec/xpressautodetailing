@@ -1,3 +1,4 @@
+import { useRecommendedPkg } from "@/hooks/useRecommendedPkg";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Phone } from "lucide-react";
@@ -19,7 +20,10 @@ const ultraFrom = Math.min(...RV_WINDSHIELD_ULTRA.flatMap((t) => (t.price ? [t.p
 
 /** Automotive windshield film: GT3+ by vehicle size. RVs, vans and heavy-duty go to ULTRA on the RV page. */
 const WindshieldPackages = () => {
-  const [size, setSize] = useState<SizeId>("compact");
+  const recommended = useRecommendedPkg();
+  const [size, setSize] = useState<SizeId>(() =>
+    WINDSHIELD_PPF.find((tier) => tier.id === recommended)?.id ?? "compact",
+  );
   const tier = WINDSHIELD_PPF.find((t) => t.id === size)!;
 
   return (

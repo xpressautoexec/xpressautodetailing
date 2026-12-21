@@ -473,3 +473,73 @@ export const WATER_RESTRICTION_COPY = {
   /** Banner hides itself after this moment (end of Dec 13, 2026 MT). Extend if the City extends the restrictions. */
   hideAfter: Date.parse("2026-12-14T06:59:59Z"),
 };
+
+/** Reference photos illustrate colour and material only. Unsplash free licence.
+ * Kitchen - Shoham Avisrur (-wRp187duWA), vanity - Ela De Pure (fTcI7Ji5k2Q),
+ * table - Costa Live (PXfUGQXaHNQ), green - Louis Davis (0zgbTbuB5e8),
+ * orange - Jumshanty Production (C1qWX_64wAk), blue - Maxime Renard (dl1MA0OoMGY).
+ */
+const photo = (id: string, width = 960) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&h=${width * 0.75}&q=80`;
+
+export const COLOUR_GUIDE = {
+  title: "Colour PPF in Calgary | Colour Change Paint Protection Film",
+  description: "Change the colour of your car, SUV or truck with coloured paint protection film in Calgary and Airdrie. Explore finishes and request a custom quote.",
+  eyebrow: "Calgary & Airdrie · Paint protection film",
+  intro: "Change the colour of your vehicle while shielding the paint underneath from road grit and light scratches. Start with a full colour change or a single accent panel.",
+  hero: photo("1633865591812-89bc8229a360", 1440),
+  alt: "Deep blue Porsche 911 with reflections across the hood",
+  guide: "Find your colour",
+  prompt: "Pick a reference for your quote, or bring a photo of your own. These images show colour ideas only. We’ll confirm available shades and finishes with you.",
+  options: [
+    { label: "Deep blue", image: photo("1633865591812-89bc8229a360"), alt: "Blue sports car in the shade", detail: "A rich blue that looks darker in the shade. Ask about gloss if you like strong reflections." },
+    { label: "Olive green", image: photo("1786909969229-992ef5d15a87"), alt: "Olive green Porsche taking a bend", detail: "A muted green that works well with dark trim. Compare gloss and satin in daylight." },
+    { label: "Bright orange", image: photo("1765464921119-fff05833ed56"), alt: "Close-up of a vivid orange fender and black vent", detail: "A bold contrast against black wheels and vents. Try a small accent or carry it across the body." },
+  ],
+  stepsTitle: "Planning a colour change",
+  steps: [
+    { title: "Choose the coverage", body: "For a full change, start with the exterior painted panels. For contrast, point out the roof, mirrors or other panels you have in mind." },
+    { title: "Check the paint", body: "Send photos of chips, peeling clear coat or past repairs. We’ll flag areas that need attention before film goes on." },
+    { title: "Agree on the edges", body: "Open a door and you may still see the factory colour. We’ll go over returns, door jambs and visible seams with you before you commit." },
+  ],
+  quoteTitle: "Get a colour PPF quote",
+  quoteHelp: "Tell us what you drive and add a reference photo in step two. Vehicle size, panel shape, paint condition and film choice all affect the price.",
+  faqs: [
+    { q: "How is colour PPF different from a vinyl wrap?", a: "Both can change the look of a car. Colour PPF uses a thicker protective film designed to absorb small road impacts. Vinyl wraps focus on appearance and graphics. A hard hit can still damage the paint." },
+    { q: "What if I like my factory colour?", a: "Choose clear PPF to keep the original colour visible. You can cover only the front end or protect the entire exterior. A matte clear film can also change how the paint reflects light." },
+    { q: "Can I match a colour from a photo?", a: "A photo gives us a starting point. Screens and lighting change how a colour looks, so compare a physical sample against the car before choosing. Availability depends on the film line." },
+    { q: "Will it hide paint damage?", a: "Chips, dents and rough repairs can show through. Tell us which panels have been repainted so we can assess the finish and discuss installation and removal risks." },
+    { q: "How do I care for the film?", a: "Follow the cure time for your film. Use a gentle hand wash, keep high-pressure spray away from edges and avoid polishing satin or matte finishes." },
+  ],
+};
+
+export const HOME_FILM_GUIDE = {
+  title: "Residential PPF Calgary | Countertop Protection Film",
+  description: "Explore clear surface protection film for kitchen countertops, stone islands, bathroom vanities and tables in Calgary and Airdrie. Request a custom quote.",
+  eyebrow: "Calgary & Airdrie · Surface protection",
+  intro: "Keep the stone you picked on show. Clear surface film helps protect kitchen counters, vanities and tabletops from everyday spills and light scratches.",
+  hero: photo("1792541836338-3bda8cdcafb7", 1440),
+  alt: "Bright kitchen with a marble waterfall island and upholstered stools",
+  guide: "Where do you need film?",
+  prompt: "Select the surfaces you’d like us to assess. These examples show the types of projects we can review. We’ll check the material and finish before recommending film.",
+  options: [
+    { label: "Counters & islands", image: photo("1792541836338-3bda8cdcafb7"), alt: "Marble kitchen island with a waterfall edge", detail: "Coffee rings, citrus spills and sliding dishes are common around the sink, prep space and breakfast bar." },
+    { label: "Bathroom vanities", image: photo("1756079664354-34944e001f6d"), alt: "Double vanity with two vessel sinks on a stone counter", detail: "Consider the space around each basin where toiletries, makeup and bottles sit. Include the taps and sink edges in your photos." },
+    { label: "Tables & desks", image: photo("1758977403438-1b8546560d31"), alt: "Dining tabletop and upholstered chairs", detail: "A smooth tabletop can pick up fine marks from plates, keys and laptops. Tell us about any existing finish or coating." },
+  ],
+  stepsTitle: "Measure for a quote",
+  steps: [
+    { title: "Measure each section", body: "Measure length and depth in inches. For an L-shaped counter, use two rectangles and count the corner once." },
+    { title: "Count the cutouts", body: "Leave sinks and cooktops in your measurements. List each opening and any waterfall ends or exposed edges you want covered." },
+    { title: "Check the finish", body: "Tell us if the surface is polished, honed, sealed or repaired. If you’re unsure, send a wide photo and a close-up of the edge." },
+  ],
+  quoteTitle: "Get a surface film quote",
+  quoteHelp: "Rough dimensions are enough to get started. We’ll confirm the surface, layout and edge details before pricing the installation.",
+  faqs: [
+    { q: "Does film work on marble, quartz or granite?", a: "Smooth, sound surfaces are the best starting point. Stone type, texture, sealers and existing repairs all affect adhesion. We’ll check compatibility before recommending film." },
+    { q: "Will I see the film?", a: "Clear film leaves the pattern visible. It can change the sheen slightly, especially on honed finishes. Wide slabs, curves and cutouts may need seams. We’ll discuss where those edges would sit." },
+    { q: "Can I cut on it or put hot pans on it?", a: "Use a cutting board and a trivet. A sharp knife can slice the film and a hot pan can mark it. Wipe up spills promptly, especially along edges and seams." },
+    { q: "How should I clean it?", a: "Use a soft cloth, mild soap and water. Avoid abrasive pads and strong cleaners. Follow the care instructions for the film installed on your surface." },
+    { q: "Can you cover just the island?", a: "Yes. You can request one area or several rooms. Give each section its own measurements so we can price them separately." },
+  ],
+};

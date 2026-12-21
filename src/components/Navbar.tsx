@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, ChevronRight, ChevronLeft, Search, Phone, ArrowRight } from "lucide-react";
-import { MEGA_NAV, type NavGroup } from "@/data/navigation";
+import { MEGA_NAV, RESIDENTIAL_LINK, type NavGroup } from "@/data/navigation";
 import { PHONE, hubGeneralBookUrl } from "@/data/pricing";
 import QuoteLink, { TEL_HREF } from "@/components/site/QuoteLink";
 import BookLink from "@/components/site/BookLink";
@@ -67,11 +67,24 @@ const Navbar = () => {
     };
   }, [mobileOpen]);
 
+  const residential = (mobile: boolean) => (
+    <Link
+      to={RESIDENTIAL_LINK.href}
+      aria-current={pathname === RESIDENTIAL_LINK.href ? "page" : undefined}
+      onClick={() => { setMobileOpen(false); setOpen(null); setSearchOpen(false); }}
+      onMouseEnter={() => setOpen(null)}
+      className={`${mobile ? "mega-col-title flex min-h-[60px] items-center justify-between text-lg" : "nav-item flex h-full items-center px-2 2xl:px-4"} ${pathname === RESIDENTIAL_LINK.href ? "text-action" : "text-ink"}`}
+    >
+      {RESIDENTIAL_LINK.label}
+      {mobile && <ArrowRight className="h-5 w-5 text-primary" aria-hidden="true" />}
+    </Link>
+  );
+
   const active = MEGA_NAV.find((g) => g.label === open);
 
   return (
     <header ref={headerRef} className="site-header sticky top-0 z-50 bg-canvas">
-      <div className="shell flex h-header items-center justify-between gap-4">
+      <div className="shell !max-w-[1440px] flex h-header items-center justify-between gap-4">
         <Link to="/" className="shrink-0" aria-label="Xpress Auto & RV Detailing home">
           <img
             src="/xpress-logo-dark.png"
@@ -82,7 +95,7 @@ const Navbar = () => {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden h-full items-stretch lg:flex">
+        <nav aria-label="Main" className="hidden h-full items-stretch xl:flex">
           {MEGA_NAV.map((g) => {
             const isOpen = open === g.label;
             const current = groupActive(pathname, g);
@@ -97,7 +110,7 @@ const Navbar = () => {
                   setOpen(isOpen ? null : g.label);
                 }}
                 onMouseEnter={() => open && setOpen(g.label)}
-                className={`nav-item relative flex h-full items-center gap-1 px-2.5 xl:gap-1.5 xl:px-4 ${isOpen ? "nav-item-open" : ""} ${
+                className={`nav-item relative flex h-full items-center gap-1 px-2 2xl:gap-1.5 2xl:px-4 ${isOpen ? "nav-item-open" : ""} ${
                   current ? "text-action" : "text-ink"
                 }`}
               >
@@ -106,9 +119,10 @@ const Navbar = () => {
               </button>
             );
           })}
+          {residential(false)}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           <button
             type="button"
             aria-label="Search the site"
@@ -122,14 +136,14 @@ const Navbar = () => {
             <Search className="h-6 w-6" aria-hidden="true" />
           </button>
           {NAV_BOOK && (
-            <BookLink href={NAV_BOOK} mode="sidebar" className="text-[15px] font-semibold text-ink transition-colors hover:text-action">
+            <BookLink href={NAV_BOOK} mode="sidebar" className="whitespace-nowrap text-[15px] font-semibold text-ink transition-colors hover:text-action">
               Book online
             </BookLink>
           )}
           <QuoteLink className="pill-action inline-flex items-center gap-2 bg-action px-7 text-primary-foreground transition-colors hover:bg-ink" />
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
           <a href={TEL_HREF} aria-label={`Call ${PHONE}`} className="flex h-11 w-11 items-center justify-center text-action">
             <Phone className="h-5 w-5" aria-hidden="true" />
           </a>
@@ -146,7 +160,7 @@ const Navbar = () => {
 
       {/* Desktop mega panel */}
       {active && (
-        <div id="mega-panel" className="mega-panel absolute inset-x-0 top-full hidden lg:block" onMouseLeave={() => setOpen(null)}>
+        <div id="mega-panel" className="mega-panel absolute inset-x-0 top-full hidden xl:block" onMouseLeave={() => setOpen(null)}>
           <div className="shell grid grid-cols-[1fr_300px] gap-12 pb-28 pt-12">
             <div>
               <Link to={active.headingHref ?? active.columns[0].href} className="mega-heading inline-block">
@@ -188,7 +202,7 @@ const Navbar = () => {
 
       {/* Desktop search */}
       {searchOpen && (
-        <div className="mega-panel absolute inset-x-0 top-full hidden lg:block">
+        <div className="mega-panel absolute inset-x-0 top-full hidden xl:block">
           <div className="shell pb-24 pt-10">
             <p className="mega-heading">Search</p>
             <div className="mt-6">
@@ -202,7 +216,7 @@ const Navbar = () => {
       {mobileOpen && (
         <nav
           aria-label="Mobile"
-          className="mega-panel-mobile fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 overflow-y-auto lg:hidden"
+          className="mega-panel-mobile fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 overflow-y-auto xl:hidden"
         >
           <div className="shell pb-[calc(var(--mobile-bar-h)+2rem)] pt-4">
             {!mobileGroup ? (
@@ -220,6 +234,7 @@ const Navbar = () => {
                       </button>
                     </li>
                   ))}
+                  <li className="border-b border-line">{residential(true)}</li>
                 </ul>
                 <div className="mt-8">
                   <SiteSearch onSelect={() => setMobileOpen(false)} />
