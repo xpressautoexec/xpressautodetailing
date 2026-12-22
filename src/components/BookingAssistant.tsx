@@ -10,6 +10,7 @@ import { useHubBooking } from "@/lib/hubBooking";
 import {
   AUTO_PACKAGES,
   CAR_PPF,
+  VAULT,
   CERAMIC_PACKAGES,
   HEADLIGHT_RESTORATION,
   PHONE,
@@ -57,7 +58,7 @@ const isTrainingPath = (path: string) => path === "/training";
 
 /** The package each service page leads with, priced for the visitor's vehicle. */
 export const offerFor = (path: string, v: Vehicle): Offer | null => {
-  if (path === "/paint-protection-film/colour") return null;
+  if (path === "/paint-protection-film/colour" || path.replace(/\/$/, "") === VAULT.href) return null;
   if (isTrainingPath(path)) {
     const c = TRAINING[0];
     return {

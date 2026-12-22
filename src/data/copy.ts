@@ -3,7 +3,7 @@
  * Anything not in here that makes a claim about the business must be verified first.
  */
 
-import { PHONE, EMAIL, HOURS, FIVE_STAR_REVIEWS, SEASON_STATS, SERVICE_AREAS, MOBILE_FEE, XPRESS_PASS, PASS_TERM_MONTHS, PASS_EARLY_EXIT_FEE } from "./pricing";
+import { VAULT, money, PHONE, EMAIL, HOURS, FIVE_STAR_REVIEWS, SEASON_STATS, SERVICE_AREAS, MOBILE_FEE, XPRESS_PASS, PASS_TERM_MONTHS, PASS_EARLY_EXIT_FEE } from "./pricing";
 
 /** Work truck package as shown at the top of /fleet: one truck, company or personal. */
 export const WORK_TRUCK_FLEET_COPY = {
@@ -558,5 +558,41 @@ export const HOME_FILM_GUIDE = {
     { q: "Can I cut on it or put hot pans on it?", a: "Use a cutting board and a trivet. A sharp knife can slice the film and a hot pan can mark it. Wipe up spills promptly, especially along edges and seams." },
     { q: "How should I clean it?", a: "Use a soft cloth, mild soap and water. Avoid abrasive pads and strong cleaners. Follow the care instructions for the film installed on your surface." },
     { q: "Can you cover just the island?", a: "Yes. You can request one area or several rooms. Point out the areas you use most and we’ll measure each one during our visit." },
+  ],
+};
+
+const vaultRoll = money(VAULT.rollFrom);
+const vaultDiscount = VAULT.discountPct + "%";
+export const VAULT_COPY = {
+  offer: `Retailers can buy rolls from ${vaultRoll} CAD. Drivers save ${vaultDiscount} on PPF packages.`,
+  savings: `Choose The Vault for any PPF job and save ${vaultDiscount} on the regular package price.`,
+  shop: "For detailing shops & retailers",
+  intro: `Stock your shop with rolls from ${vaultRoll} CAD. Offer your customers gloss, satin, Stealth (matte) or a colour change in over 100 colours.`,
+  tradeLabel: "Get a roll quote",
+  installationLabel: `See installed prices · Save ${vaultDiscount}`,
+  tradeTitle: `Rolls from ${vaultRoll} CAD`,
+  tradeIntro: "Tell us what you plan to install. We’ll confirm the film, roll dimensions, availability and price for your shop.",
+  features: [
+    ["Finish", "Gloss keeps reflections crisp. Satin adds a soft sheen. Stealth gives the paint a matte look."],
+    ["Colour PPF", "Choose from over 100 colours. Include the shade or colour code you need in your request."],
+    ["Application", "Wet-apply and dry-apply films are available. We’ll match the film to your installation method."],
+    ["Warranty", "8-year and 10-year warranty options are available. Ask for the terms for your chosen film."],
+  ],
+  shopForm: "Request roll pricing",
+  received: "We’ve received your roll enquiry. We’ll contact you to confirm the film and pricing.",
+  failed: "We couldn’t send your request. Please try again or email",
+  driver: "Installed by Xpress · Calgary & Airdrie",
+  driverTitle: `Save ${vaultDiscount} on installation packages`,
+  estimate: "Compare starting prices in CAD by vehicle size. We’ll confirm your finish, coverage and final price before installation.",
+  custom: "Custom coverage or help choosing",
+  quoteTitle: "Get an installation quote",
+  title: "The Vault PPF | Wholesale rolls & Calgary installation",
+  description: `The Vault paint protection film for detailing shops from ${vaultRoll} CAD per roll. Save ${vaultDiscount} on installed PPF packages at Xpress. Over 100 colours available.`,
+  faqTitle: "The Vault PPF questions",
+  faqs: [
+    { q: "Can I buy film for my detailing shop?", a: `Yes. Retailer pricing starts at ${vaultRoll} CAD per roll. Send your shop details, finish and quantity for a quote. The installation discount applies to customer packages only.` },
+    { q: "Can I request a specific application method or warranty?", a: "Yes. Let us know whether you prefer wet or dry application and an 8-year or 10-year warranty. We’ll confirm which combinations are available and the terms for your film." },
+    { q: `How do I get ${vaultDiscount} off a PPF package?`, a: `Choose The Vault for any PPF job and request your installation quote here. The Vault prices shown already include the discount. For custom work, tell us which panels you want covered and we’ll include the savings in your quote.` },
+    { q: "Can I change the colour of my vehicle?", a: "Yes. The Vault colour PPF comes in over 100 colours. Tell us which shade you have in mind so we can check availability and confirm the colour with you." },
   ],
 };

@@ -89,6 +89,7 @@ const FleetLp = lazyPage(() => import("./pages/lp/FleetLp"));
 const CancellationPolicyPage = lazyPage(
   () => import("./pages/CancellationPolicyPage"),
 );
+const TheVault = lazyPage(() => import("./pages/brand/TheVault"));
 const SunTekPPF = lazyPage(() => import("./pages/brand/SunTekPPF"));
 const DQuartz = lazyPage(() => import("./pages/brand/DQuartz"));
 
@@ -202,6 +203,7 @@ export const AnimatedRoutes = () => {
           <Route path="/paint-protection-film" element={<CarPPF />} />
           <Route path="/paint-protection-film/colour" element={<ColourPPF />} />
           <Route path="/residential-ppf" element={<ResidentialPPF />} />
+          <Route path="/paint-protection-film/the-vault" element={<TheVault />} />
           <Route path="/paint-protection-film/suntek" element={<SunTekPPF />} />
           <Route
             path="/paint-protection-film/llumar"
@@ -326,6 +328,7 @@ const PRELOAD: [string, { preload: () => Promise<unknown> }][] = [
   ["/paint-protection-film", CarPPF],
   ["/paint-protection-film/colour", ColourPPF],
   ["/residential-ppf", ResidentialPPF],
+  ["/paint-protection-film/the-vault", TheVault],
   ["/paint-protection-film/suntek", SunTekPPF],
   ["/ceramic-coating/carpro-dquartz", DQuartz],
   ["/marine", MarineDetailing],
