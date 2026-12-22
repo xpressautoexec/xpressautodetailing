@@ -1,0 +1,125 @@
+name: Check PPF studio
+on:
+  push:
+    branches: [codex/colour-studio-commercial-ppf]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/preview" playwright-core@1.55.0 --no-audit --no-fund
+      - name: Render on localhost and simulate quote submissions
+        run: |
+          mkdir review
+          python3 -m http.server 4091 -b 127.0.0.1 -d dist >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/preview/node_modules" node <<'JS'
+          const { chromium } = require("playwright-core");
+          const assert = require('node:assert/strict');
+          const host = "http://127.0.0.1:4091";
+          (async () => {
+            const browser = await chromium.launch({channel:"chrome", headless:true});
+            try {
+              for (const width of [1440,390]) {
+                const page = await browser.newPage({viewport:{width,height:width===390?844:960},reducedMotion:"reduce",serviceWorkers:"block"});
+                page.setDefaultTimeout(9000);
+                page.on("pageerror",e=>console.log("Page error",e.message));
+                let upload="",lead;
+                await page.route("**/*",route=>{
+                  const request=route.request(), url=new URL(request.url());
+                  if(request.method()==="OPTIONS")return route.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST,GET,OPTIONS","access-control-allow-headers":"*"}});
+                  if(request.method()==="POST"){
+                    if(url.pathname.includes("storage/v1/object/quote-photos/"))upload=url.pathname;
+                    if(url.pathname.includes("rest/v1/contact_submissions"))lead=request.postDataJSON();
+                    return route.fulfill({status:201,headers:{"access-control-allow-origin":"*"},json:{}});
+                  }
+                  return ["127.0.0.1","images.unsplash.com","fonts.googleapis.com","fonts.gstatic.com"].includes(url.hostname) ? route.continue() : route.abort()
+                });
+                async function shot(name,what=page){
+                  await page.evaluate(async () => {
+                    document.querySelectorAll('img[loading=lazy]').forEach(im=>im.loading='eager');
+                    await document.fonts.ready;
+                    await Promise.all([...document.images].map(im=>im.decode().catch(()=>{})));
+                  });
+                  await page.waitForTimeout(700);
+                  console.log(name,width,await page.evaluate(()=>JSON.stringify({width:document.body.scrollWidth,missing:[...document.images].filter(x=>!x.naturalWidth).map(x=>x.alt)})));
+                  await what.screenshot({path:'review/'+name+'-'+width+'.jpg',quality:90,animations:"disabled",...(what===page?{fullPage:true}:{})});
+                }
+                const file="src/assets/ppf/coverage-full.webp";
+                await page.goto(host+"/paint-protection-film/colour/",{waitUntil:"domcontentloaded"});
+                await page.locator("main #guide").waitFor();
+                await shot("Colour");
+                const studio=page.locator("#designer");
+                await shot("Studio",studio);
+                await studio.locator("select").first().selectOption({label:"Ford F-150"});
+                await studio.getByRole("button",{name:"Satin"}).click();
+                await studio.getByRole("button",{name:"Olive green"}).click();
+                await studio.locator("select").last().selectOption({label:"Accent panels"});
+                await shot("Truck",studio);
+                assert.match(await page.locator("#quote").innerText(),/#646B39.*Satin.*Accent panels/);
+                const canvas=studio.locator("canvas");
+                const before=await canvas.evaluate(el=>el.toDataURL());
+                await studio.locator("[data-colour-wheel]").click({position:{x:75,y:40}});
+                await page.waitForTimeout(260);
+                assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),before);
+                await page.locator("#guide button").filter({hasText:"Bright orange"}).click();
+                await page.waitForTimeout(650);
+                assert.match(await page.locator("#quote").innerText(),/#FA610F/);
+                await studio.locator("input[type=file]").setInputFiles(file);
+                await page.waitForTimeout(500);
+                await canvas.scrollIntoViewIfNeeded();
+                const bb=await canvas.boundingBox();
+                const original=await canvas.evaluate(el=>el.toDataURL());
+                await page.mouse.move(bb.x+bb.width*.2,bb.y+bb.height*.4);
+                await page.mouse.down();
+                await page.mouse.move(bb.x+bb.width*.55,bb.y+bb.height*.4,{steps:15});
+                await page.mouse.up();
+                await page.waitForTimeout(400);
+                assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),original);
+                await studio.getByRole("button",{name:"Undo"}).click();
+                await page.waitForTimeout(300);
+                assert.equal(await canvas.evaluate(el=>el.toDataURL()),original);
+                assert.equal(upload,"");
+                await page.goto(host+"/residential-ppf/",{waitUntil:"domcontentloaded"});
+                await page.locator("main #guide").waitFor();
+                await shot("Residential");
+                for (const text of ["Restaurants & bars","Offices & boardrooms"])await page.locator("#guide button").filter({hasText:text}).click();
+                const form=page.locator("#quote form");
+                await form.locator("input[type=file]").setInputFiles(file);
+                await form.getByRole("button",{name:"Remove photo 1"}).click();
+                await form.locator("input[type=file]").setInputFiles(file);
+                await shot("Photo",page.locator("#quote"));
+                for(const [key,value] of Object.entries({name:"Test",email:"test@example.invalid",city:"Calgary",company:"Example"}))await form.locator("input[name="+key+"]").fill(value);
+                await form.locator("button[type=submit]").click();
+                await page.locator("#quote [role=status]").waitFor();
+                assert.ok(upload.endsWith("/"+lead.id+"/1.jpg"));
+                assert.match(lead.message,/Project photos: 1.jpg/);
+                assert.match(lead.message,/Restaurants & bars, Offices & boardrooms/);
+                assert.ok(!lead.message.includes("Rough size"));
+                console.log("Interaction checks passed",width);
+                await page.close();
+              }
+            } finally {await browser.close()}
+          })().catch(err=>{console.error(err);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Xpress-PPF-Review
+          path: review/
+          retention-days: 2
+      - if: always()
+        run: npm test -- src/test/film-studio.test.ts src/test/finder.test.ts src/test/package-finder-navigation.test.tsx src/test/hub-booking.test.ts
+      - if: always()
+        run: npm run lint
+      - if: always()
+        run: npx tsc --noEmit -p tsconfig.app.json 2>&1 | grep -Ei 'ppf/|residentialppf|colourppf|quotephotos|quoteform|film-studio|templates.ts' || true
