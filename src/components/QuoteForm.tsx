@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Building2, Bus, Camera, Car, CarFront, Caravan, Check, CircleHelp, Gauge, Phone, Ship, Star, Truck, X, type LucideIcon } from "lucide-react";
+import { QuotePhotos, quoteId, shrink, useQuotePhotos } from "@/components/QuotePhotos";
+import { useId, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Building2, Bus, Car, CarFront, Caravan, Check, CircleHelp, Gauge, Phone, Ship, Star, Truck, type LucideIcon } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -120,38 +121,7 @@ export const formatPhone = (raw: string) => {
   return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
 };
 
-const MAX_PHOTOS = 6;
-const MAX_EDGE = 1800;
-const MAX_RAW_BYTES = 15 * 1024 * 1024;
 const db = supabase as unknown as SupabaseClient;
-
-const uuid = () => {
-  try {
-    return crypto.randomUUID();
-  } catch {
-    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-      const r = (Math.random() * 16) | 0;
-      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-    });
-  }
-};
-
-const shrink = async (file: File): Promise<{ blob: Blob; ext: string; type: string }> => {
-  try {
-    const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, MAX_EDGE / Math.max(bmp.width, bmp.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bmp.width * scale);
-    canvas.height = Math.round(bmp.height * scale);
-    canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/jpeg", 0.82));
-    if (blob) return { blob, ext: "jpg", type: "image/jpeg" };
-  } catch {
-    /* e.g. HEIC outside Safari: send the original */
-  }
-  const ext = (file.name.split(".").pop() || "jpg").toLowerCase().slice(0, 5);
-  return { blob: file, ext, type: file.type || "image/jpeg" };
-};
 
 const chip =
   "flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border px-3.5 py-2 text-center text-[14px] font-semibold sm:min-h-[48px] sm:px-4 sm:text-[15px] leading-tight transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-electric/40";
@@ -206,7 +176,8 @@ const QuoteForm = ({
 }: Props) => {
   const { toast } = useToast();
   const uid = useId();
-  const fileRef = useRef<HTMLInputElement>(null);
+  const photoPicker = useQuotePhotos();
+  const { photos } = photoPicker;
   const topRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -220,12 +191,7 @@ const QuoteForm = ({
   const [notes, setNotes] = useState("");
   const [c, setC] = useState({ name: "", phone: "", email: "", heard: "" });
   const pref: ContactPref = "Call";
-  const [photos, setPhotos] = useState<{ file: File; url: string }[]>([]);
   const [sending, setSending] = useState<string | null>(null);
-
-  const photosRef = useRef(photos);
-  photosRef.current = photos;
-  useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.url)), []);
 
   const visible = servicesFor(vehicle);
   const chosen = services.filter((s) => visible.includes(s));
@@ -278,22 +244,6 @@ const QuoteForm = ({
     goTo(2);
   };
 
-  const addPhotos = (list: FileList | null) => {
-    if (!list) return;
-    const room = MAX_PHOTOS - photos.length;
-    const picked = Array.from(list)
-      .filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name))
-      .filter((f) => f.size <= MAX_RAW_BYTES);
-    if (picked.length > room) toast({ title: `Up to ${MAX_PHOTOS} photos. We kept the first ${room}.` });
-    setPhotos((p) => [...p, ...picked.slice(0, room).map((file) => ({ file, url: URL.createObjectURL(file) }))]);
-    if (fileRef.current) fileRef.current.value = "";
-  };
-  const removePhoto = (i: number) =>
-    setPhotos((p) => {
-      URL.revokeObjectURL(p[i].url);
-      return p.filter((_, j) => j !== i);
-    });
-
   const vehicleLine = () => {
     if (!vehicle) return "";
     const ymm = [v.year.trim(), v.make.trim(), v.model.trim()].filter(Boolean).join(" ");
@@ -310,7 +260,7 @@ const QuoteForm = ({
     e.preventDefault();
     if (!validate(2)) return;
     if (!vehicle) return goTo(1);
-    const leadId = uuid();
+    const leadId = quoteId();
     const paths: string[] = [];
     try {
       for (let i = 0; i < photos.length; i++) {
@@ -631,27 +581,7 @@ const QuoteForm = ({
               />
             </label>
 
-            <div>
-              <p className={labelCls}>Photos {opt}</p>
-              <p className="mt-0.5 text-sm text-muted-ink">A few photos help us give an exact price.</p>
-              <input ref={fileRef} id={`${uid}-photos`} type="file" accept="image/*,.heic,.heif" multiple onChange={(e) => addPhotos(e.target.files)} className="sr-only" />
-              <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
-                {photos.map((p, i) => (
-                  <div key={p.url} className="relative aspect-square overflow-hidden rounded-md border border-line bg-tint">
-                    <img src={p.url} alt={`Photo ${i + 1}`} className="h-full w-full object-cover" />
-                    <button type="button" onClick={() => removePhoto(i)} aria-label={`Remove photo ${i + 1}`} className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-charcoal/80 text-primary-foreground">
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                ))}
-                {photos.length < MAX_PHOTOS && (
-                  <label htmlFor={`${uid}-photos`} className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed border-ink/25 bg-tint text-xs font-semibold text-ink-2 hover:border-electric hover:text-electric">
-                    <Camera className="h-5 w-5" aria-hidden="true" />
-                    {photos.length ? "Add more" : "Add photos"}
-                  </label>
-                )}
-              </div>
-            </div>
+            <QuotePhotos picker={photoPicker} disabled={!!sending} />
           </div>
         )}
 

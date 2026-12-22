@@ -512,7 +512,7 @@ export const RV_BUNDLES = [
 /** Custom film projects are priced after confirming surface, coverage and finish. */
 export const CUSTOM_FILM = {
   colour: { name: "Colour PPF", href: "/paint-protection-film/colour" },
-  residential: { name: "Residential PPF", href: "/residential-ppf" },
+  residential: { name: "Residential & Commercial PPF", href: "/residential-ppf" },
 } as const;
 
 // ---------- RV PPF ----------

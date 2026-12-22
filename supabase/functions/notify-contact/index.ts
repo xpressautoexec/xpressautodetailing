@@ -47,7 +47,28 @@ serve(async (req) => {
     const { record } = await req.json();
     if (!record) return json({ success: false, error: "No record" }, 400);
 
-    const staff = contactStaff(record);
+    // Only sign numbered files under this contact's UUID. Never accept arbitrary
+    // paths from the public message or include signed links in the auto-reply.
+    const photos: { url: string }[] = [];
+    if (record.form_type === "quote:residential-ppf" && /^[0-9a-f-]{36}$/i.test(record.id)) {
+      const names = /^Project photos: (.+)/.exec(String(record.message))?.[1].split(", ").slice(0, 6) ?? [];
+      for (const name of names) {
+        if (!/^[1-6]\.(jpg|jpeg|png|webp|heic|heif)$/.test(name)) continue;
+        try {
+          const signed = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/quote-photos/${record.id}/${name}`, {
+            method: "POST",
+            headers: { apikey: SERVICE_ROLE_KEY, Authorization: `Bearer ${SERVICE_ROLE_KEY}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ expiresIn: 60 * 60 * 24 * 30 }),
+          });
+          if (!signed.ok) throw new Error(String(signed.status));
+          const { signedURL } = await signed.json();
+          if (signedURL) photos.push({ url: `${SUPABASE_URL}/storage/v1${signedURL}` });
+        } catch {
+          console.error("Could not sign project photo", record.id, name);
+        }
+      }
+    }
+    const staff = contactStaff(record, photos);
     const res = await sendEmail(RESEND_API_KEY, {
       from: FROM_LEADS,
       to: TO,
