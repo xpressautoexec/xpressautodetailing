@@ -30,6 +30,8 @@ const ROUTES = [
   "/windshield-ppf",
   "/paint-protection-film",
   "/paint-protection-film/suntek",
+  "/paint-protection-film/colour",
+  "/residential-ppf",
   "/ceramic-coating/carpro-dquartz",
   "/gallery",
   "/reviews",

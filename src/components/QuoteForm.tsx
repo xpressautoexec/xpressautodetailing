@@ -171,6 +171,8 @@ const Err = ({ msg }: { msg?: string }) => (msg ? <p className="mt-1.5 text-sm f
 type Props = {
   /** Stored with the lead: which form/page it came from. */
   source?: string;
+  /** Selections from an on-page project guide, kept separate from editable notes. */
+  project?: string;
   title?: string;
   defaultVehicle?: QuoteVehicle;
   defaultNeed?: QuoteNeed;
@@ -192,6 +194,7 @@ const STEPS = ["Your vehicle and service", "How to reach you"];
  */
 const QuoteForm = ({
   source = "quote",
+  project,
   title = "Get a quote",
   defaultVehicle,
   defaultNeed,
@@ -338,7 +341,7 @@ const QuoteForm = ({
         location_pref: location ?? null,
         area: location === "shop" ? null : area || null,
         timing: timing || null,
-        notes: t([vehicle === "Fleet / Commercial" && v.yard.trim() ? `Yard address: ${v.yard.trim().slice(0, 200)}` : "", notes.trim()].filter(Boolean).join("\n\n"), 2000),
+        notes: t([project, vehicle === "Fleet / Commercial" && v.yard.trim() ? `Yard address: ${v.yard.trim().slice(0, 200)}` : "", notes.trim()].filter(Boolean).join("\n\n"), 2000),
         name: c.name.trim().slice(0, 120),
         phone: c.phone.trim().slice(0, 30),
         email: c.email.trim().slice(0, 255),
@@ -355,6 +358,7 @@ const QuoteForm = ({
         // Never lose a lead: fall back to the older contact table (emailed by its own trigger).
         console.error("quote_requests insert failed, using fallback", error);
         const lines = [
+          project,
           `Vehicle: ${vehicleLine()}`,
           `Services: ${chosen.join(", ")}`,
           `Where: ${locLine()}`,
@@ -402,6 +406,7 @@ const QuoteForm = ({
     const first = c.name.trim().split(/\s+/)[0];
     const by = pref === "Call" ? "phone" : pref === "Text" ? "text" : "email";
     const summary: [string, string][] = [
+      ["Project", project ?? ""],
       ["Vehicle", vehicleLine()],
       ["Services", chosen.join(", ")],
       ["Where", locLine()],
@@ -465,6 +470,7 @@ const QuoteForm = ({
 
       <div className="p-5 sm:p-8">
       <p className="font-heading text-xl font-bold text-ink sm:text-2xl">{STEPS[step - 1]}</p>
+      {project && <p className="mt-2 text-sm font-semibold text-action">{project}</p>}
       <div className="mt-1">{callLink}</div>
 
       <form onSubmit={step === 2 ? submit : (e) => (e.preventDefault(), next())} className="mt-4" noValidate>
