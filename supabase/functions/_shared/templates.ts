@@ -242,7 +242,10 @@ export function contactCustomer(rec: Rec) {
         { t: "We measure on site", d: "We check the finish, take measurements and discuss edges and openings with you." },
         { t: "You review the quote", d: "We agree on coverage and price before scheduling the installation." },
       ],
-      know: ["There’s no need to measure anything in advance.", "For commercial spaces, tell us about access hours and cleaning routines."],
+      know: [
+        { t: "Before our visit.", d: "There’s no need to measure anything in advance." },
+        { t: "Commercial spaces.", d: "Tell us about access hours and cleaning routines." },
+      ],
     },
     quote: {
       subject: "We've got your quote request | Xpress Auto & RV Detailing",

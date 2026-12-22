@@ -527,7 +527,7 @@ export const HOME_FILM_GUIDE = {
   title: "Residential & Commercial PPF Calgary | Surface Protection",
   description: "Explore clear film for kitchen islands, vanities, restaurant tables, bar tops, office desks and reception counters in Calgary and Airdrie. We measure on site.",
   eyebrow: "Calgary & Airdrie · Surface protection",
-  intro: "Keep the stone and wood grain you picked on show. Clear film helps protect smooth surfaces from spills and light scratches, from your kitchen island to the busiest table in your restaurant.",
+  intro: "Clear film helps protect kitchen islands, restaurant tables and office desks from spills and light scratches while keeping the original finish visible. We measure on site at our first visit.",
   hero: photo("1792541836338-3bda8cdcafb7", 1440),
   alt: "Bright kitchen with a marble waterfall island and upholstered stools",
   guide: "Choose your surfaces",

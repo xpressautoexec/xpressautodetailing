@@ -24,6 +24,7 @@ describe("Surface quotes", () => {
     const customer = contactCustomer(rec);
     expect(customer.html).not.toContain(url);
     expect(customer.html).toContain("first visit");
+    expect(customer.html).toContain("measure anything in advance");
     expect(customer.html).not.toContain("vehicle details");
     expect(contactKind("quote:other")).toBe("quote");
   });

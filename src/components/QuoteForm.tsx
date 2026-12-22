@@ -1,4 +1,5 @@
-import { QuotePhotos, quoteId, shrink, useQuotePhotos } from "@/components/QuotePhotos";
+import { QuotePhotos } from "@/components/QuotePhotos";
+import { quoteId, shrink, useQuotePhotos } from "@/hooks/useQuotePhotos";
 import { useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Building2, Bus, Car, CarFront, Caravan, Check, CircleHelp, Gauge, Phone, Ship, Star, Truck, type LucideIcon } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";

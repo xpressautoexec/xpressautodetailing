@@ -3,14 +3,10 @@ import { ArrowDown, Camera, RotateCcw, Sun } from "lucide-react";
 import { COLOUR_GUIDE } from "@/data/copy";
 import { Section, SectionHeading } from "@/components/site/Section";
 import QuoteLink from "@/components/site/QuoteLink";
-import VehiclePreview, { cars } from "./VehiclePreview";
-import { hexShade, readShade, type Finish, type Shade } from "./paint";
+import VehiclePreview from "./VehiclePreview";
+import { cars, initialDesign, shadeName, swatches, type Design } from "./studio";
+import { hexShade, readShade, type Shade } from "./paint";
 
-export const initialDesign = { shade: readShade("#861531"), finish: "Gloss" as Finish, coverage: "Discuss coverage" };
-export type Design = typeof initialDesign;
-const swatches = [...COLOUR_GUIDE.options, { label: "Pearl white", hex: "#f5f4ed" }, { label: "Onyx", hex: "#20232b" }];
-
-export const shadeName = (hex: string) => swatches.find(s => s.hex === hex.toLowerCase())?.label;
 const style = "min-h-11 rounded-full border px-3 text-sm font-semibold transition-colors ";
 const option = (active: boolean) => style + (active ? "border-action bg-action text-primary-foreground" : "border-line bg-canvas text-ink hover:border-action");
 
@@ -21,7 +17,7 @@ function Wheel({ shade, change }: { shade: Shade; change: (shade: Shade) => void
     const rect = e.currentTarget.getBoundingClientRect();
     const x = 2 * (e.clientX - rect.left) / rect.width - 1;
     const y = 2 * (e.clientY - rect.top) / rect.height - 1;
-    change({ ...shade, hue: (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, saturation: Math.min(1, Math.hypot(x, y)) });
+    change({ ...shade, value: shade.value || 0.75, hue: (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, saturation: Math.min(1, Math.hypot(x, y)) });
   };
   return (
     <div className="flex items-center justify-center gap-6 py-1">
@@ -31,7 +27,7 @@ function Wheel({ shade, change }: { shade: Shade; change: (shade: Shade) => void
         onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) point(e); }}>
         <div className="pointer-events-none absolute inset-0 rounded-full" style={{
           background: "radial-gradient(circle closest-side, white, transparent), conic-gradient(red, yellow, lime, cyan, blue, magenta, red)",
-          filter: `brightness(${Math.max(0.35, shade.value)})`,
+          filter: `brightness(${Math.max(0.62, shade.value)})`,
         }} />
         <span className="pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-canvas shadow-lg ring-1 ring-ink/50"
           style={{ left: (50 + 50 * shade.saturation * Math.sin(angle)) + "%", top: (50 - 50 * shade.saturation * Math.cos(angle)) + "%", backgroundColor: hexShade(shade) }} />
@@ -58,7 +54,7 @@ export default function ColourStudio({ design, update }: { design: Design; updat
   return (
     <Section id="designer">
       <SectionHeading eyebrow="Colour studio" title={COLOUR_GUIDE.studio} intro={COLOUR_GUIDE.studioIntro} />
-      <div className="grid overflow-hidden rounded-card border border-line bg-tint text-ink lg:grid-cols-[minmax(0,1fr)_370px]">
+      <div id="colour-preview" className="grid scroll-mt-24 overflow-hidden rounded-card border border-line bg-tint text-ink lg:grid-cols-[minmax(0,1fr)_370px]">
         <div className="flex min-w-0 flex-col gap-4 p-4 sm:gap-6 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <label className="flex items-center gap-2 text-sm font-semibold">
@@ -91,7 +87,7 @@ export default function ColourStudio({ design, update }: { design: Design; updat
             <VehiclePreview key={photo || car.name} car={car} photo={photo} hex={hex} finish={finish} />
           </div>
           <div className="flex items-center gap-3 border-t border-line pt-4">
-            <label className="relative h-12 w-12 shrink-0 cursor-pointer overflow-hidden rounded-full border border-ink/20 has-[:focus-visible]:ring-2" style={{ background: hex }}>
+            <label title="Choose an exact colour" className="relative h-12 w-12 shrink-0 cursor-pointer overflow-hidden rounded-full border border-ink/20 has-[:focus-visible]:ring-2" style={{ background: hex }}>
               <input aria-label="Choose exact colour" type="color" value={hex} onChange={e => pick(readShade(e.target.value))}
                 className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
             </label>
@@ -129,7 +125,7 @@ export default function ColourStudio({ design, update }: { design: Design; updat
               <option>Accent panels</option>
             </select>
           </label>
-          <QuoteLink href="#quote" className="pill-action gap-2 bg-action text-primary-foreground hover:bg-ink">
+          <QuoteLink href="#quote" onClick={() => update(design)} className="pill-action gap-2 bg-action text-primary-foreground hover:bg-ink">
             Get a quote <ArrowDown size={16} />
           </QuoteLink>
         </div>

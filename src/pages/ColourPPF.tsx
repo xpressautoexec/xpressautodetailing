@@ -1,6 +1,7 @@
 import { useState } from "react";
 import CustomFilmPage from "@/components/ppf/CustomFilmPage";
-import ColourStudio, { initialDesign, shadeName, type Design } from "@/components/ppf/ColourStudio";
+import ColourStudio from "@/components/ppf/ColourStudio";
+import { initialDesign, shadeName, type Design } from "@/components/ppf/studio";
 import { hexShade, readShade } from "@/components/ppf/paint";
 import QuoteForm from "@/components/QuoteForm";
 import { COLOUR_GUIDE } from "@/data/copy";
@@ -22,7 +23,7 @@ export default function ColourPPF() {
       onPick={label => {
         const option = COLOUR_GUIDE.options.find(item => item.label === label);
         if (option) setSelection({ ...design, shade: readShade(option.hex) });
-        document.getElementById("designer")?.scrollIntoView();
+        document.getElementById("colour-preview")?.scrollIntoView();
       }}
       controls={<ColourStudio design={design} update={setSelection} />}
     >

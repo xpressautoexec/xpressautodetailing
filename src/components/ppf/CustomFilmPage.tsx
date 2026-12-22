@@ -59,32 +59,34 @@ export default function CustomFilmPage({ kind, selected, onPick, controls, child
             <div role="group" aria-label={page.guide} className="grid gap-5 md:grid-cols-3">
               {page.options.map(({ label, detail, image, alt }, index) => {
                 const active = selected.includes(label);
+                const group = home && HOME_FILM_GUIDE.options[index].commercial;
+                const startGroup = home && (index === 0 || HOME_FILM_GUIDE.options[index - 1].commercial !== group);
                 return (
                   <Fragment key={label}>
-                  {home && index % 3 === 0 && (
-                    <h3 id={index === 3 ? "commercial" : undefined} className="col-span-full scroll-mt-28 font-heading text-3xl text-ink [&:not(:first-child)]:mt-8">
-                      {HOME_FILM_GUIDE.groups[index / 3]}
-                    </h3>
-                  )}
-                  <button
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onPick(label)}
-                    className={`group flex flex-col overflow-hidden rounded-card border bg-canvas text-left transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action ${active ? "border-action ring-2 ring-action" : "border-line hover:border-action"}`}
-                  >
-                    <span className="relative block aspect-[4/3] w-full overflow-hidden">
-                      <img src={image} alt={alt} loading="lazy" width={960} height={720}
-                        className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
-                      <span className={`absolute right-4 top-4 grid h-8 w-8 place-items-center border-2 border-canvas shadow-sm ${home ? "rounded-lg" : "rounded-full"} ${active ? "bg-action text-primary-foreground" : "bg-canvas/70"}`}>
-                        {active && <Check className="h-5 w-5" aria-hidden="true" />}
+                    {startGroup && (
+                      <h3 id={group ? "commercial" : undefined} className="col-span-full scroll-mt-28 font-heading text-3xl text-ink [&:not(:first-child)]:mt-8">
+                        {HOME_FILM_GUIDE.groups[group ? 1 : 0]}
+                      </h3>
+                    )}
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onPick(label)}
+                      className={`group flex flex-col overflow-hidden rounded-card border bg-canvas text-left transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action ${active ? "border-action ring-2 ring-action" : "border-line hover:border-action"}`}
+                    >
+                      <span className="relative block aspect-[4/3] w-full overflow-hidden">
+                        <img src={image} alt={alt} loading="lazy" width={960} height={720}
+                          className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+                        <span className={`absolute right-4 top-4 grid h-8 w-8 place-items-center border-2 border-canvas shadow-sm ${home ? "rounded-lg" : "rounded-full"} ${active ? "bg-action text-primary-foreground" : "bg-canvas/70"}`}>
+                          {active && <Check className="h-5 w-5" aria-hidden="true" />}
+                        </span>
                       </span>
-                    </span>
-                    <span className="block p-5 sm:p-6">
-                      <span className="block font-heading text-2xl text-ink">{label}</span>
-                      <span className="mt-2 block text-base leading-relaxed text-ink-2">{detail}</span>
-                    </span>
-                    {!home && <span className="mt-auto inline-flex items-center gap-2 px-5 pb-5 font-semibold text-action sm:px-6">Try this shade <ArrowRight className="h-4 w-4" /></span>}
-                  </button>
+                      <span className="block p-5 sm:p-6">
+                        <span className="block font-heading text-2xl text-ink">{label}</span>
+                        <span className="mt-2 block text-base leading-relaxed text-ink-2">{detail}</span>
+                      </span>
+                      {!home && <span className="mt-auto inline-flex items-center gap-2 px-5 pb-5 font-semibold text-action sm:px-6">Try this shade <ArrowRight className="h-4 w-4" /></span>}
+                    </button>
                   </Fragment>
                 );
               })}
