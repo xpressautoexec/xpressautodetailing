@@ -29,6 +29,7 @@ const ROUTES = [
   "/headlight-restoration",
   "/windshield-ppf",
   "/paint-protection-film",
+  "/paint-protection-film/the-vault",
   "/paint-protection-film/suntek",
   "/paint-protection-film/colour",
   "/residential-ppf",

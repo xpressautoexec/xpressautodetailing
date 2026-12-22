@@ -1,3 +1,5 @@
+import { VAULT } from "@/data/pricing";
+import { VAULT_COPY } from "@/data/copy";
 import type { ReactNode } from "react";
 import { FILM_PRODUCTS, DQUARTZ_PACKAGES } from "@/data/protection-brands";
 import { WHY_PPF, WHY_CERAMIC } from "@/data/why";
@@ -233,3 +235,20 @@ export const DQUARTZ: BrandPage = {
   footnotes: [WARRANTY_NOTE, TRADEMARKS],
 };
 
+
+export const VAULT_PPF = {
+  path: VAULT.href,
+  seo: { title: VAULT_COPY.title, description: VAULT_COPY.description, serviceName: VAULT.name },
+  hero: {
+    eyebrow: VAULT_COPY.shop,
+    title: VAULT.name,
+    subtitle: VAULT_COPY.intro,
+    image: "/vault/roll.webp",
+    imageAlt: "The Vault paint protection film roll and black carton",
+  },
+  ogImage: "https://xpressautodetail.ca/vault/roll.webp",
+  tradeLabel: VAULT_COPY.tradeLabel,
+  installationLabel: VAULT_COPY.installationLabel,
+  faqTitle: VAULT_COPY.faqTitle,
+  faqs: VAULT_COPY.faqs,
+};

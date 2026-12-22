@@ -157,6 +157,7 @@ export function quoteCustomer(r: Rec) {
 
 export function contactKind(form_type: unknown) {
   const t = String(form_type ?? "");
+  if (t === "vault-ppf-retailer") return "roll" as const;
   if (t === "training") return "training" as const;
   if (t === "fleet") return "fleet" as const;
   if (t === "quote:residential-ppf") return "surface" as const;
@@ -165,6 +166,7 @@ export function contactKind(form_type: unknown) {
 }
 
 const KIND_LABEL = {
+  roll: "The Vault PPF roll enquiry",
   training: "Training request",
   fleet: "Fleet inquiry",
   surface: "Surface film quote",
@@ -205,6 +207,20 @@ export function contactCustomer(rec: Rec) {
   const name = esc(firstName(rec.name));
 
   const copy = {
+    roll: {
+      subject: "The Vault PPF | Roll pricing request received",
+      eyebrow: "The Vault PPF",
+      title: `Thanks, ${name}.<br>We received your roll enquiry.`,
+      intro: "We'll check the film options for your shop and follow up by email.",
+      steps: [
+        { t: "Film selection", d: "We’ll confirm the finish, application method and warranty options." },
+        { t: "Roll pricing", d: "We’ll confirm dimensions, availability and pricing for the quantity you requested." },
+      ],
+      know: [
+        { t: "Looking for a specific shade?", d: "Reply with a colour code or a reference photo." },
+        { t: "Need to change the quantity?", d: "Reply to this email with the new roll count." },
+      ],
+    },
     training: {
       subject: "Your training request is in | Xpress Auto & RV Detailing",
       eyebrow: "Training request received",

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
@@ -12,17 +13,24 @@ import QuoteLink from "@/components/site/QuoteLink";
 import SEO, { buildServiceJsonLd, buildFAQJsonLd } from "@/components/SEO";
 import type { BrandPage } from "@/data/brand-pages";
 
-/**
- * SunTek / LLumar page template: hero, breadcrumb, keyword H1, plain first sentence,
- * question-style H2s, product rows, why band, quote, FAQ, footnotes, pathway cards.
- */
-const BrandProductPage = ({ page }: { page: BrandPage }) => (
+/** Trade pages provide their own roll and installation forms within the standard brand layout. */
+type TradePage = Pick<BrandPage, "path" | "seo" | "hero" | "faqTitle" | "faqs"> & {
+  ogImage: string;
+  installationLabel: string;
+  tradeLabel: string;
+  content: ReactNode;
+};
+
+const BrandProductPage = ({ page }: { page: BrandPage | TradePage }) => {
+  const trade = "content" in page ? page : null;
+  return (
   <PageTransition>
     <div className="min-h-screen bg-canvas">
       <SEO
         title={page.seo.title}
         description={page.seo.description}
         canonical={page.path}
+        ogImage={trade?.ogImage}
         jsonLd={[buildServiceJsonLd(page.seo.serviceName, page.seo.description, page.path), buildFAQJsonLd(page.faqs)]}
       />
       <Navbar />
@@ -34,13 +42,30 @@ const BrandProductPage = ({ page }: { page: BrandPage }) => (
         imageAlt={page.hero.imageAlt}
         imagePosition={page.hero.imagePosition}
         ctaType="call"
-        bookHref="#quote"
-        bookLabel="Get a quote"
+        quoteHref={trade ? "#trade" : undefined}
+        quoteLabel={trade?.tradeLabel}
+        bookHref={trade ? "#installation" : "#quote"}
+        bookLabel={trade?.installationLabel ?? "Get a quote"}
         openings={false}
-        titleAs="p"
+        titleAs={trade ? "h1" : "p"}
       />
       <AutoBreadcrumbs />
 
+      {"content" in page ? (
+        <main>
+          {page.content}
+          <ServiceFAQ title={page.faqTitle} faqs={page.faqs} />
+        </main>
+      ) : <InstallerContent page={page} />}
+
+      <Footer />
+    </div>
+  </PageTransition>
+  );
+};
+
+const InstallerContent = ({ page }: { page: BrandPage }) => (
+    <>
       {/* Keyword H1 + plain descriptive first sentence (this is what Google pulls as the snippet). */}
       <section className="section-y bg-canvas">
         <div className="shell grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
@@ -148,9 +173,7 @@ const BrandProductPage = ({ page }: { page: BrandPage }) => (
         </div>
       </section>
 
-      <Footer />
-    </div>
-  </PageTransition>
+    </>
 );
 
 export default BrandProductPage;
