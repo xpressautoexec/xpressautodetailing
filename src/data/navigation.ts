@@ -186,7 +186,7 @@ export const MEGA_NAV: NavGroup[] = [
 export const SEARCH_LINKS: SiteLink[] = Array.from(
   new Map([
     ...MEGA_NAV.flatMap((g) => g.columns.flatMap((c) => [{ label: c.title, href: c.href }, ...c.links])),
-    { ...RESIDENTIAL_LINK, label: `${CUSTOM_FILM.residential.name} · Countertops, vanities & tables` },
+    { ...RESIDENTIAL_LINK, label: `${CUSTOM_FILM.residential.name} · Countertops, restaurants, office desks & tables` },
   ].map((l) => [l.label, l] as const)).values(),
 );
 

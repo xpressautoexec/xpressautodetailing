@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
@@ -10,7 +10,7 @@ import ServiceFAQ from "@/components/ServiceFAQ";
 import Footer from "@/components/Footer";
 import QuoteLink from "@/components/site/QuoteLink";
 import { Section, SectionHeading } from "@/components/site/Section";
-import { COLOUR_GUIDE, HOME_FILM_GUIDE, NAP } from "@/data/copy";
+import { COLOUR_GUIDE, HOME_FILM_GUIDE } from "@/data/copy";
 import { CUSTOM_FILM } from "@/data/pricing";
 
 type Props = {
@@ -40,7 +40,7 @@ export default function CustomFilmPage({ kind, selected, onPick, controls, child
         <main>
           <ServicePageHero
             eyebrow={page.eyebrow}
-            title={<span className={home ? "text-[clamp(26px,3.5vw,60px)]" : undefined}>{name}</span>}
+            title={<span className={home ? "text-[clamp(22px,3.1vw,54px)]" : undefined}>{name}</span>}
             subtitle={page.intro}
             image={page.hero}
             imageAlt={page.alt}
@@ -48,39 +48,49 @@ export default function CustomFilmPage({ kind, selected, onPick, controls, child
             height={1080}
             openings={false}
             quoteHref="#quote"
-            bookHref="#guide"
-            bookLabel={home ? "Explore surfaces" : "Explore colours"}
+            bookHref={home ? "#guide" : "#designer"}
+            bookLabel={home ? "Explore surfaces" : "Try the colour wheel"}
           />
 
+          {controls}
           <Section id="guide" tone="surface">
-            <SectionHeading eyebrow={home ? "Around the home" : "Colour inspiration"} title={page.guide} intro={page.prompt} />
+            <SectionHeading eyebrow={home ? "Homes & businesses" : "Colour inspiration"} title={page.guide} intro={page.prompt} />
+            {home && <a className="mb-6 inline-flex items-center gap-2 font-semibold text-action underline underline-offset-4" href="#commercial">Jump to commercial spaces <ArrowDown className="h-4 w-4" /></a>}
             <div role="group" aria-label={page.guide} className="grid gap-5 md:grid-cols-3">
-              {page.options.map(({ label, detail, image, alt }) => {
+              {page.options.map(({ label, detail, image, alt }, index) => {
                 const active = selected.includes(label);
+                const group = home && HOME_FILM_GUIDE.options[index].commercial;
+                const startGroup = home && (index === 0 || HOME_FILM_GUIDE.options[index - 1].commercial !== group);
                 return (
-                  <button
-                    type="button"
-                    key={label}
-                    aria-pressed={active}
-                    onClick={() => onPick(label)}
-                    className={`group flex flex-col overflow-hidden rounded-card border bg-canvas text-left transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action ${active ? "border-action ring-2 ring-action" : "border-line hover:border-action"}`}
-                  >
-                    <span className="relative block aspect-[4/3] w-full overflow-hidden">
-                      <img src={image} alt={alt} loading="lazy" width={960} height={720}
-                        className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
-                      <span className={`absolute right-4 top-4 grid h-8 w-8 place-items-center border-2 border-canvas shadow-sm ${home ? "rounded-lg" : "rounded-full"} ${active ? "bg-action text-primary-foreground" : "bg-canvas/70"}`}>
-                        {active && <Check className="h-5 w-5" aria-hidden="true" />}
+                  <Fragment key={label}>
+                    {startGroup && (
+                      <h3 id={group ? "commercial" : undefined} className="col-span-full scroll-mt-28 font-heading text-3xl text-ink [&:not(:first-child)]:mt-8">
+                        {HOME_FILM_GUIDE.groups[group ? 1 : 0]}
+                      </h3>
+                    )}
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onPick(label)}
+                      className={`group flex flex-col overflow-hidden rounded-card border bg-canvas text-left transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action ${active ? "border-action ring-2 ring-action" : "border-line hover:border-action"}`}
+                    >
+                      <span className="relative block aspect-[4/3] w-full overflow-hidden">
+                        <img src={image} alt={alt} loading="lazy" width={960} height={720}
+                          className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+                        <span className={`absolute right-4 top-4 grid h-8 w-8 place-items-center border-2 border-canvas shadow-sm ${home ? "rounded-lg" : "rounded-full"} ${active ? "bg-action text-primary-foreground" : "bg-canvas/70"}`}>
+                          {active && <Check className="h-5 w-5" aria-hidden="true" />}
+                        </span>
                       </span>
-                    </span>
-                    <span className="block p-5 sm:p-6">
-                      <span className="block font-heading text-2xl text-ink">{label}</span>
-                      <span className="mt-2 block text-base leading-relaxed text-ink-2">{detail}</span>
-                    </span>
-                  </button>
+                      <span className="block p-5 sm:p-6">
+                        <span className="block font-heading text-2xl text-ink">{label}</span>
+                        <span className="mt-2 block text-base leading-relaxed text-ink-2">{detail}</span>
+                      </span>
+                      {!home && <span className="mt-auto inline-flex items-center gap-2 px-5 pb-5 font-semibold text-action sm:px-6">Try this shade <ArrowRight className="h-4 w-4" /></span>}
+                    </button>
+                  </Fragment>
                 );
               })}
             </div>
-            {controls}
             <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
               <p className="text-base text-ink-2" aria-live="polite">
                 {selected.length ? <>Selected · <strong>{selected.join(", ")}</strong></> : "You can also describe your own project below."}
@@ -108,9 +118,6 @@ export default function CustomFilmPage({ kind, selected, onPick, controls, child
             <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
               <div className="min-w-0">
                 <SectionHeading eyebrow="Custom pricing" title={page.quoteTitle} intro={page.quoteHelp} />
-                <a className="break-words font-semibold text-action hover:underline" href={`${NAP.emailHref}?subject=${encodeURIComponent(name + " photos")}`}>
-                  Email photos to {NAP.email}
-                </a>
                 {!home && (
                   <Link className="mt-5 flex items-center gap-2 font-semibold text-action hover:underline" to="/paint-protection-film#pricing">
                     Compare clear PPF packages <ArrowRight className="h-4 w-4" aria-hidden="true" />

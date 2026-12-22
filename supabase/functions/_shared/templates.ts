@@ -159,6 +159,7 @@ export function contactKind(form_type: unknown) {
   const t = String(form_type ?? "");
   if (t === "training") return "training" as const;
   if (t === "fleet") return "fleet" as const;
+  if (t === "quote:residential-ppf") return "surface" as const;
   if (t.startsWith("quote")) return "quote" as const;
   return "general" as const;
 }
@@ -166,11 +167,12 @@ export function contactKind(form_type: unknown) {
 const KIND_LABEL = {
   training: "Training request",
   fleet: "Fleet inquiry",
+  surface: "Surface film quote",
   quote: "Quote request (backup form)",
   general: "Website message",
 };
 
-export function contactStaff(rec: Rec) {
+export function contactStaff(rec: Rec, photos: { url: string }[] = []) {
   const kind = contactKind(rec.form_type);
   const subject = `${KIND_LABEL[kind]}: ${rec.name ?? "Unknown"}${rec.company_name ? ` · ${rec.company_name}` : ""}`;
   const html = staffEmail({
@@ -191,6 +193,7 @@ export function contactStaff(rec: Rec) {
         ]),
       ),
       section("Message", quoteBlock(rec.message)),
+      photos.length ? section("Project photos", photoGrid(photos)) : "",
     ].join(""),
     meta: `Submitted ${esc(stamp(rec.created_at))}`,
   });
@@ -228,6 +231,20 @@ export function contactCustomer(rec: Rec) {
         { t: "Self-sufficient on site.", d: "Our vans bring their own water and power to your yard or lot." },
         { t: "Covered.", d: "$2M liability coverage on every job." },
         { t: "Helpful to send.", d: "Reply with your unit count, vehicle types and yard address and we'll come prepared." },
+      ],
+    },
+    surface: {
+      subject: "We received your surface film request | Xpress Auto & RV Detailing",
+      eyebrow: "Surface protection",
+      title: `Thanks, ${name}.<br>We’ll be in touch.`,
+      intro: "We’ll review the details and contact you to arrange a first visit.",
+      steps: [
+        { t: "We measure on site", d: "We check the finish, take measurements and discuss edges and openings with you." },
+        { t: "You review the quote", d: "We agree on coverage and price before scheduling the installation." },
+      ],
+      know: [
+        { t: "Before our visit.", d: "There’s no need to measure anything in advance." },
+        { t: "Commercial spaces.", d: "Tell us about access hours and cleaning routines." },
       ],
     },
     quote: {

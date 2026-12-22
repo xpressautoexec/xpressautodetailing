@@ -477,7 +477,10 @@ export const WATER_RESTRICTION_COPY = {
 /** Reference photos illustrate colour and material only. Unsplash free licence.
  * Kitchen - Shoham Avisrur (-wRp187duWA), vanity - Ela De Pure (fTcI7Ji5k2Q),
  * table - Costa Live (PXfUGQXaHNQ), green - Louis Davis (0zgbTbuB5e8),
- * orange - Jumshanty Production (C1qWX_64wAk), blue - Maxime Renard (dl1MA0OoMGY).
+ * orange - Jumshanty Production (C1qWX_64wAk), blue - Maxime Renard (dl1MA0OoMGY),
+ * burgundy - Mat Kilkeary (dGBCPudXmsM), purple - Martin Katler (LlcPGbpKY-s),
+ * silver - Jesse Rohr (2BVASF7JTOA), bar - Ilia Bronskiy (mRcEgkR0Edk),
+ * office - Aleksandrs Karevs (ZCDA1-cih6o), lobby - Aalo Lens (ke212Tnsmw0).
  */
 const photo = (id: string, width = 960) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&h=${width * 0.75}&q=80`;
@@ -486,15 +489,20 @@ export const COLOUR_GUIDE = {
   title: "Colour PPF in Calgary | Colour Change Paint Protection Film",
   description: "Change the colour of your car, SUV or truck with coloured paint protection film in Calgary and Airdrie. Explore finishes and request a custom quote.",
   eyebrow: "Calgary & Airdrie · Paint protection film",
-  intro: "Change the colour of your vehicle while shielding the paint underneath from road grit and light scratches. Start with a full colour change or a single accent panel.",
+  intro: "Change the colour of your vehicle while shielding the paint underneath from road grit and light scratches. Try a shade on a car in our colour studio, then request a quote for a full change or a few accent panels.",
   hero: photo("1633865591812-89bc8229a360", 1440),
   alt: "Deep blue Porsche 911 with reflections across the hood",
-  guide: "Find your colour",
-  prompt: "Pick a reference for your quote, or bring a photo of your own. These images show colour ideas only. We’ll confirm available shades and finishes with you.",
+  studio: "Design your colour",
+  studioIntro: "Pick a vehicle and drag across the wheel. Move towards the middle for softer colours, or try a shade from the gallery.",
+  guide: "Colour gallery",
+  prompt: "Select any photo to try its shade in the studio. These are colour references. We’ll confirm available films with you and compare physical samples before installation.",
   options: [
-    { label: "Deep blue", image: photo("1633865591812-89bc8229a360"), alt: "Blue sports car in the shade", detail: "A rich blue that looks darker in the shade. Ask about gloss if you like strong reflections." },
-    { label: "Olive green", image: photo("1786909969229-992ef5d15a87"), alt: "Olive green Porsche taking a bend", detail: "A muted green that works well with dark trim. Compare gloss and satin in daylight." },
-    { label: "Bright orange", image: photo("1765464921119-fff05833ed56"), alt: "Close-up of a vivid orange fender and black vent", detail: "A bold contrast against black wheels and vents. Try a small accent or carry it across the body." },
+    { label: "Deep blue", hex: "#174d9e", image: photo("1633865591812-89bc8229a360"), alt: "Blue sports car in the shade", detail: "A rich blue that looks darker in the shade. Ask about gloss if you like strong reflections." },
+    { label: "Olive green", hex: "#646b39", image: photo("1786909969229-992ef5d15a87"), alt: "Olive green Porsche taking a bend", detail: "A muted green that works well with dark trim. Compare gloss and satin in daylight." },
+    { label: "Bright orange", hex: "#fa610f", image: photo("1765464921119-fff05833ed56"), alt: "Close-up of a vivid orange fender and black vent", detail: "A bold contrast against black wheels and vents. Try a small accent or carry it across the body." },
+    { label: "Black cherry", hex: "#861531", image: photo("1747891616275-f669323d04b6"), alt: "Burgundy Porsche in a glossy finish", detail: "A deep red with almost black shadows. Gloss makes the curves along the doors and fenders stand out." },
+    { label: "Iris purple", hex: "#733cb3", image: photo("1678625741288-217321d71b51"), alt: "Purple sports car on the road", detail: "Try a vivid violet in gloss, then switch to satin to soften the reflections along the body." },
+    { label: "Liquid silver", hex: "#b4bac1", image: photo("1603117682462-fc0fa5046a9d"), alt: "Silver Porsche next to a brick wall", detail: "A cool, light grey that brings out body lines. Pair it with the existing dark trim for a two-tone look." },
   ],
   stepsTitle: "Planning a colour change",
   steps: [
@@ -507,6 +515,8 @@ export const COLOUR_GUIDE = {
   faqs: [
     { q: "How is colour PPF different from a vinyl wrap?", a: "Both can change the look of a car. Colour PPF uses a thicker protective film designed to absorb small road impacts. Vinyl wraps focus on appearance and graphics. A hard hit can still damage the paint." },
     { q: "What if I like my factory colour?", a: "Choose clear PPF to keep the original colour visible. You can cover only the front end or protect the entire exterior. A matte clear film can also change how the paint reflects light." },
+    { q: "How do gloss, satin and matte compare?", a: "Gloss creates sharp reflections. Satin gives a softer glow and matte keeps reflections low. Metallic finishes have fine particles that catch the light as you walk around the car. Compare samples in direct sun and in shade." },
+    { q: "Can I change just the roof or mirrors?", a: "Yes. Choose accent panels in the quote and list the pieces in your notes. A photo of the whole car and a close-up of any trim help us plan where the colour should stop." },
     { q: "Can I match a colour from a photo?", a: "A photo gives us a starting point. Screens and lighting change how a colour looks, so compare a physical sample against the car before choosing. Availability depends on the film line." },
     { q: "Will it hide paint damage?", a: "Chips, dents and rough repairs can show through. Tell us which panels have been repainted so we can assess the finish and discuss installation and removal risks." },
     { q: "How do I care for the film?", a: "Follow the cure time for your film. Use a gentle hand wash, keep high-pressure spray away from edges and avoid polishing satin or matte finishes." },
@@ -514,32 +524,39 @@ export const COLOUR_GUIDE = {
 };
 
 export const HOME_FILM_GUIDE = {
-  title: "Residential PPF Calgary | Countertop Protection Film",
-  description: "Explore clear surface protection film for kitchen countertops, stone islands, bathroom vanities and tables in Calgary and Airdrie. Request a custom quote.",
+  title: "Residential & Commercial PPF Calgary | Surface Protection",
+  description: "Explore clear film for kitchen islands, vanities, restaurant tables, bar tops, office desks and reception counters in Calgary and Airdrie. We measure on site.",
   eyebrow: "Calgary & Airdrie · Surface protection",
-  intro: "Keep the stone you picked on show. Clear surface film helps protect kitchen counters, vanities and tabletops from everyday spills and light scratches.",
+  intro: "Clear film helps protect kitchen islands, restaurant tables and office desks from spills and light scratches while keeping the original finish visible. We measure on site at our first visit.",
   hero: photo("1792541836338-3bda8cdcafb7", 1440),
   alt: "Bright kitchen with a marble waterfall island and upholstered stools",
-  guide: "Where do you need film?",
-  prompt: "Select the surfaces you’d like us to assess. These examples show the types of projects we can review. We’ll check the material and finish before recommending film.",
+  guide: "Choose your surfaces",
+  prompt: "Select as many areas as you like. Share a photo or a short description and we’ll take measurements at our first visit.",
+  groups: ["At home", "Commercial spaces"],
   options: [
-    { label: "Counters & islands", image: photo("1792541836338-3bda8cdcafb7"), alt: "Marble kitchen island with a waterfall edge", detail: "Coffee rings, citrus spills and sliding dishes are common around the sink, prep space and breakfast bar." },
-    { label: "Bathroom vanities", image: photo("1756079664354-34944e001f6d"), alt: "Double vanity with two vessel sinks on a stone counter", detail: "Consider the space around each basin where toiletries, makeup and bottles sit. Include the taps and sink edges in your photos." },
-    { label: "Tables & desks", image: photo("1758977403438-1b8546560d31"), alt: "Dining tabletop and upholstered chairs", detail: "A smooth tabletop can pick up fine marks from plates, keys and laptops. Tell us about any existing finish or coating." },
+    { commercial: false, label: "Counters & islands", image: photo("1792541836338-3bda8cdcafb7"), alt: "Marble kitchen island with a waterfall edge", detail: "Protect the spots where you set down mugs, slide dishes or unload groceries. We can look at the island, perimeter counters and waterfall sides separately." },
+    { commercial: false, label: "Bathroom vanities", image: photo("1756079664354-34944e001f6d"), alt: "Double vanity with two vessel sinks on a stone counter", detail: "Bottles, cosmetics and water collect around the basin. We’ll check the space around taps and sinks to plan where each edge should finish." },
+    { commercial: false, label: "Dining tables & desks", image: photo("1758977403438-1b8546560d31"), alt: "Dining tabletop and upholstered chairs", detail: "Plates, keys and laptops can leave fine marks. We’ll check the topcoat on finished wood, glass or stone and discuss how film could change its sheen." },
+    { commercial: true, label: "Restaurants & bars", image: photo("1768405942823-a8ff0aecdcef"), alt: "Marble bar counter and green stools", detail: "Show us dining tables, café counters and guest-facing bar tops. Let us know how often you reset tables and what you use to clean them so we can review compatibility." },
+    { commercial: true, label: "Offices & boardrooms", image: photo("1703355685952-03ed19f70f51"), alt: "Office conference table surrounded by chairs", detail: "Protect shared desks, workstations and meeting tables where laptops and equipment move all day. We plan around cable openings, power modules and desk dividers." },
+    { commercial: true, label: "Hotels & retail", image: photo("1758448721162-0c77cf477d6f"), alt: "Reception desk with marble and wood details", detail: "Consider hotel reception desks, checkout counters, display plinths and guest-room vanities. Flag the busiest areas so we can discuss access and work in stages." },
   ],
-  stepsTitle: "Measure for a quote",
+  stepsTitle: "We measure on site",
   steps: [
-    { title: "Measure each section", body: "Measure length and depth in inches. For an L-shaped counter, use two rectangles and count the corner once." },
-    { title: "Count the cutouts", body: "Leave sinks and cooktops in your measurements. List each opening and any waterfall ends or exposed edges you want covered." },
-    { title: "Check the finish", body: "Tell us if the surface is polished, honed, sealed or repaired. If you’re unsure, send a wide photo and a close-up of the edge." },
+    { title: "Show us the space", body: "A wide photo shows the layout. A second photo can show a corner, sink or existing wear. For repeated units, share one example and an approximate count." },
+    { title: "Walk through it together", body: "At the first visit we measure length and depth, map curves and cutouts, and check the finish. We’ll point out any edges or seams you might see." },
+    { title: "Review your quote", body: "We’ll agree on the areas to cover before pricing the work. For a business, we’ll discuss opening hours, access and how to keep other areas usable." },
   ],
   quoteTitle: "Get a surface film quote",
-  quoteHelp: "Rough dimensions are enough to get started. We’ll confirm the surface, layout and edge details before pricing the installation.",
+  quoteHelp: "Tell us where the project is and what you’d like protected. A rough size is helpful if you know it. We’ll take all measurements at the first visit.",
   faqs: [
+    { q: "Do I need to measure before asking for a quote?", a: "No. A description such as “one island that seats four” or “ten matching desks” is enough to start. We measure the surfaces, edges and openings during our first visit." },
+    { q: "Can you quote a whole restaurant or office?", a: "Yes. Group similar tables or desks together and give us an approximate count. Send a photo of each style and let us know when we can access the space. We can discuss pricing different areas separately." },
+    { q: "Can we keep our current cleaning routine?", a: "Share the names of your cleaners and sanitizers so we can check them against the film’s care instructions. For restaurants, tell us which surfaces touch food directly so we can assess those separately." },
     { q: "Does film work on marble, quartz or granite?", a: "Smooth, sound surfaces are the best starting point. Stone type, texture, sealers and existing repairs all affect adhesion. We’ll check compatibility before recommending film." },
     { q: "Will I see the film?", a: "Clear film leaves the pattern visible. It can change the sheen slightly, especially on honed finishes. Wide slabs, curves and cutouts may need seams. We’ll discuss where those edges would sit." },
     { q: "Can I cut on it or put hot pans on it?", a: "Use a cutting board and a trivet. A sharp knife can slice the film and a hot pan can mark it. Wipe up spills promptly, especially along edges and seams." },
     { q: "How should I clean it?", a: "Use a soft cloth, mild soap and water. Avoid abrasive pads and strong cleaners. Follow the care instructions for the film installed on your surface." },
-    { q: "Can you cover just the island?", a: "Yes. You can request one area or several rooms. Give each section its own measurements so we can price them separately." },
+    { q: "Can you cover just the island?", a: "Yes. You can request one area or several rooms. Point out the areas you use most and we’ll measure each one during our visit." },
   ],
 };
