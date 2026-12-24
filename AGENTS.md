@@ -60,7 +60,7 @@ invented stats, testimonials or case studies in posts; link to the service page 
 `src/components/`: `HeroSection`, `ConcernFinder` (booking card), `AutoBreadcrumbs`,
 `AutoPackages`/`AddOnList`, `SEO.tsx` (meta + JSON-LD).
 Nav order: Car Detailing, Ceramic & PPF, RV & Trailer, Fleet, Reviews, More (Xpress Pass, Headlights,
-Windshield Film, Marine, Gallery, Training, Gift Cards, Blog). Header: phone + one "Get a quote".
+Windshield Film, Marine, Gallery, Training, Gift Cards, Blog). Header: "Get a quote" as a text link + one "Book online" pill.
 Window tint lives at `/window-tint` (+ `/llumar`, `/suntek`).
 
 Phone 587-500-4523 · support@xpressautodetail.ca · Calgary, Airdrie, Chestermere,
