@@ -55,6 +55,11 @@ export const GIFT_CARD_PAGE_COPY = {
   buyIntro: "Pick an amount and check out. Your card is emailed the moment payment goes through.",
   perks: ["Delivered instantly by email", "Never expires, no fees", "Good for any Xpress service", "Mobile across Calgary and area"],
   teamNote: "Buying for a team or want a custom amount? Call or text",
+  trust: (reviews: string) => [`${reviews} five-star Google reviews`, "Emailed instantly", "Never expires"],
+  bonusTotal: "of detailing",
+  bonusYouBuy: "Your gift card",
+  bonusWeAdd: "Your bonus card",
+  bonusTheyGet: "In total",
 };
 
 /** One-line mobile fee note. Shown small under every price list for mobile services. */
