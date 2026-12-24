@@ -350,22 +350,25 @@
 .pass-card[data-tier="silver"] { --tier-color: hsl(215 12% 62%); --tier-light: hsl(215 16% 86%); }
 .pass-card[data-tier="gold"] { --tier-color: hsl(42 78% 46%); --tier-light: hsl(46 90% 70%); }
 .pass-card-stage { background: hsl(var(--surface)); }
-/* Xpress Pass card art: navy with the logo's X in the tier colour, flat fills only. */
-.pass-art { display: block; width: 100%; height: auto; border-radius: 4.2% / 6.7%; box-shadow: 0 20px 36px -18px hsl(222 73% 14% / .55); }
-.pass-art[data-tier="silver"] { --pass-front: hsl(215 21% 83%); --pass-back: hsl(215 16% 65%); }
-.pass-art[data-tier="gold"] { --pass-front: hsl(43 86% 58%); --pass-back: hsl(41 86% 44%); }
-.pass-art-base { fill: hsl(222 73% 14%); }
-.pass-art-x-front { fill: var(--pass-front); }
-.pass-art-x-back { fill: var(--pass-back); }
-.pass-art-label { fill: hsl(0 0% 100%); font: 600 28px "Sofia Sans", sans-serif; }
-.pass-art-tier { fill: var(--pass-front); font: 600 50px "Unbounded", sans-serif; text-transform: uppercase; }
+/* Xpress Pass card art: white membership card with a silver or gold band, flat fills only. */
+.pass-art { display: block; width: 100%; height: auto; border-radius: 4.2% / 6.7%; box-shadow: 0 0 0 1px hsl(222 73% 14% / .08), 0 20px 36px -16px hsl(222 73% 14% / .4); }
+.pass-art[data-tier="silver"] { --pass-band: hsl(215 21% 83%); }
+.pass-art[data-tier="gold"] { --pass-band: hsl(43 86% 58%); }
+.pass-art-base { fill: hsl(0 0% 100%); }
+.pass-art-band { fill: var(--pass-band); }
+.pass-art-foot { fill: hsl(204 100% 34%); }
+.pass-art text { fill: hsl(222 73% 14%); font-family: "Sofia Sans", sans-serif; }
+.pass-art .pass-art-pass { fill: hsl(204 100% 34%); font-size: 46px; font-weight: 700; }
+.pass-art .pass-art-tier { font-size: 72px; font-weight: 700; text-transform: uppercase; }
+.pass-art .pass-art-name { font-size: 64px; font-weight: 700; }
+.pass-art .pass-art-line { font-size: 34px; font-weight: 500; }
 /* Xpress Pass hero: Calgary in morning haze, looking west to the Rockies. */
 .pass-hero { background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(204 70% 95%) 100%); }
 .pass-hero-skyline { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: clamp(170px, 27vw, 430px); object-fit: cover; object-position: 50% 100%; }
 .pass-hero-cards { position: relative; width: 100%; max-width: 540px; margin-inline: auto; aspect-ratio: 1 / .81; }
 .pass-hero-cards > .pass-art { position: absolute; width: 80%; }
 .pass-hero-cards > .pass-art:first-child { top: 0; right: 0; transform: rotate(5deg); }
-.pass-hero-cards > .pass-art:last-child { bottom: 0; left: 0; transform: rotate(-5deg); box-shadow: 0 0 0 4px hsl(var(--canvas)), 0 20px 36px -18px hsl(222 73% 14% / .55); }
+.pass-hero-cards > .pass-art:last-child { bottom: 0; left: 0; transform: rotate(-5deg); }
 /* Header "Book online" */
 @media (min-width: 1024px) and (max-width: 1179px) { .main-site .nav-item { letter-spacing: .05em; } .main-site .site-header .nav-book { padding-inline: 1.25rem; } }
 .nav-book { box-shadow: 0 8px 18px -8px hsl(var(--action) / .7); transition: background-color .15s, box-shadow .15s; }
