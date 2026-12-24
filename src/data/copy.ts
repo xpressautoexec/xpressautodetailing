@@ -27,8 +27,34 @@ export const GIFT_CARD_BONUS_COPY = {
   intro: "Buy a gift card of $250 or more by December 24 and we email you a separate $50 bonus card within 24 hours. Keep it for yourself or give it as a second gift.",
   tierLabel: (min: number) => `Buy $${min} or more`,
   bonusLabel: (bonus: number) => `$${bonus} bonus card`,
-  customNote: "Choose the $300 card, or enter $250 or more as a custom amount at checkout.",
+  customNote: "Choose the $250 or $500 card, or enter $250 or more as a custom amount at checkout.",
+  /** Short line for the hero and the amount cards. */
+  short: (bonus: number, min: number) => `Plus a $${bonus} bonus card on $${min} or more`,
+  badge: (bonus: number) => `+ $${bonus} bonus`,
   finePrint: "One bonus card per gift card purchased between now and December 24, 2026 at 11:59 PM MT. The bonus card is sent to the buyer's email and is promotional: it can't be exchanged for cash.",
+};
+
+/** /gift-cards page copy. Amounts and prices come from pricing.ts. */
+export const GIFT_CARD_PAGE_COPY = {
+  eyebrow: "Xpress gift cards",
+  title: "The gift of a clean car",
+  subtitle: (min: string) =>
+    `Any amount from ${min}, good for every service we offer in Calgary, Airdrie and the surrounding area. Delivered by email the moment you check out, and it never expires.`,
+  buyLabel: "Buy a gift card",
+  amountsTitle: "Choose an amount",
+  amountsIntro:
+    "Every card works on any service. Here is what each amount covers at sedan prices. SUVs, pickups and 3-row vehicles cost a little more, and any difference is paid at the appointment.",
+  amountCovers: (name: string) => `Covers the ${name} package`,
+  amountToward: "Toward any service or add-on",
+  stepsTitle: "How it works",
+  steps: [
+    { title: "Pick an amount", body: "Choose a preset card or enter your own amount, then check out securely." },
+    { title: "It arrives by email", body: "Send it straight to them, or to yourself to print, wrap or forward." },
+    { title: "They book when it suits", body: "No expiry and no fees. They pick the service and the day." },
+  ],
+  buyIntro: "Pick an amount and check out. Your card is emailed the moment payment goes through.",
+  perks: ["Delivered instantly by email", "Never expires, no fees", "Good for any Xpress service", "Mobile across Calgary and area"],
+  teamNote: "Buying for a team or want a custom amount? Call or text",
 };
 
 /** One-line mobile fee note. Shown small under every price list for mobile services. */
