@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-import { VAULT_COPY } from "@/data/copy";
 import ManufacturerWarranty from "@/components/site/ManufacturerWarranty";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -28,7 +26,6 @@ import truckFull from "@/assets/ppf/truck/coverage-full.webp";
 import truckWindshield from "@/assets/ppf/truck/coverage-windshield.webp";
 import exoticFull from "@/assets/ppf/exotic/coverage-full.webp";
 import {
-  VAULT,
   CAR_PPF,
   CAR_PPF_SIZES,
   PPF_UPCHARGE,
@@ -56,7 +53,7 @@ const faqs = [
   },
   {
     q: "Which film do you use?",
-    a: `${FILM_BRAND} paint protection film, installed by an authorized SunTek installer. We also offer ${VAULT.name} on any PPF job. ${VAULT_COPY.savings}`,
+    a: `${FILM_BRAND} paint protection film, installed by an authorized SunTek installer. It is optically clear, self-healing under heat and carries a manufacturer film warranty.`,
   },
   {
     q: "Is the film cut on my car?",
@@ -226,12 +223,6 @@ const CarPPF = () => {
           title="Four levels of coverage."
           intro="From a partial front to full front PPF and a full body clear bra. The blue on each car shows exactly which panels get film."
         />
-
-        <Link to={VAULT.href} className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-card bg-charcoal px-6 py-4 text-primary-foreground hover:underline">
-          <img src="/vault/wordmark.webp" width="150" height="50" alt={VAULT.name} className="mix-blend-screen" />
-          <span className="font-semibold">{VAULT_COPY.offer}</span>
-          <span className="text-sm font-semibold underline underline-offset-4">Explore {VAULT.name}</span>
-        </Link>
 
         <div
           role="tablist"

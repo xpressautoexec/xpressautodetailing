@@ -1,4 +1,3 @@
-import { CUSTOM_FILM, VAULT } from "./pricing";
 import navDetailing from "@/assets/jobs/nav-rav4-paint-closeup.webp";
 import navProtection from "@/assets/jobs/nav-rav4-finest-reserve-hood.webp";
 import navRvFleet from "@/assets/gallery-flagstaff-trailer-side.jpg";
@@ -6,10 +5,6 @@ import navResources from "@/assets/gallery-jeep-wrangler.jpg";
 import navWhy from "@/assets/jobs/crew-van-gear.webp";
 
 export type SiteLink = { label: string; href: string };
-const VAULT_LINK = { label: VAULT.name, href: VAULT.href };
-export const COLOUR_LINK = { label: CUSTOM_FILM.colour.name, href: CUSTOM_FILM.colour.href };
-export const RESIDENTIAL_LINK = { label: "Residential", href: CUSTOM_FILM.residential.href };
-
 export type NavColumn = {
   title: string;
   href: string;
@@ -93,8 +88,6 @@ export const MEGA_NAV: NavGroup[] = [
         title: "Paint protection film",
         href: "/paint-protection-film",
         links: [
-          VAULT_LINK,
-          COLOUR_LINK,
           { label: "SunTek PPF", href: "/paint-protection-film/suntek" },
           { label: "ExoShield windshield film", href: "/windshield-ppf" },
           { label: "RV PPF", href: "/rv-trailer/ppf" },
@@ -186,18 +179,14 @@ export const MEGA_NAV: NavGroup[] = [
 ];
 
 export const SEARCH_LINKS: SiteLink[] = Array.from(
-  new Map([
-    ...MEGA_NAV.flatMap((g) => g.columns.flatMap((c) => [{ label: c.title, href: c.href }, ...c.links])),
-    { ...RESIDENTIAL_LINK, label: `${CUSTOM_FILM.residential.name} · Countertops, restaurants, office desks & tables` },
-  ].map((l) => [l.label, l] as const)).values(),
+  new Map(
+    MEGA_NAV.flatMap((g) => g.columns.flatMap((c) => [{ label: c.title, href: c.href }, ...c.links])).map((l) => [l.label, l]),
+  ).values(),
 );
 
 export const PROTECTION_LINKS: SiteLink[] = [
   { label: "Paint correction", href: "/paint-correction" },
   { label: "Paint protection film", href: "/paint-protection-film" },
-  VAULT_LINK,
-  COLOUR_LINK,
-  { ...RESIDENTIAL_LINK, label: CUSTOM_FILM.residential.name },
   { label: "SunTek PPF", href: "/paint-protection-film/suntek" },
   { label: "Ceramic coating", href: "/ceramic-coating" },
   { label: "CARPRO DQUARTZ", href: "/ceramic-coating/carpro-dquartz" },

@@ -2,7 +2,7 @@ import LandingPage from "@/components/site/LandingPage";
 import { Section, SectionHeading, btnPrimary, btnSecondary, cardClass } from "@/components/site/Section";
 import heroImg from "@/assets/jobs/headlight-mercedes-white.webp";
 import { HEADLIGHT_PHOTOS } from "@/data/photos";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { HEADLIGHT_RESTORATION, MOBILE_FEE, bookingHref, money } from "@/data/pricing";
 import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 
@@ -49,18 +49,6 @@ const faqs = [
   },
 ];
 
-const HeadlightEstimate = () => {
-  const [params] = useSearchParams();
-  if (params.get("fog") !== "1") return null;
-  return (
-    <p className="mb-6 rounded-card border-2 border-electric bg-surface p-5 text-ink">
-      <strong>Headlights and fog lights · {money(standalone + fogLights)}</strong>
-      <br />Standalone restoration {money(standalone)} plus {money(fogLights)} for the fog lights.
-      Ask for the fog light add-on when booking.
-    </p>
-  );
-};
-
 const HeadlightRestoration = () => (
   <LandingPage
     quote={{ title: "Get a price for your headlights", defaultServices: ["Headlight Restoration"] }}
@@ -105,7 +93,6 @@ const HeadlightRestoration = () => (
   >
     <Section tone="surface" id="pricing">
       <SectionHeading title="Pricing" intro="Per pair of headlights. Same process either way." />
-      <HeadlightEstimate />
       <div className="grid gap-5 md:grid-cols-2">
         <div {...packageTrackProps("headlights", "Headlight restoration", standalone)} className={`${cardClass} flex flex-col p-6`}>
           <h3 className="font-heading text-lg font-semibold text-ink">On its own</h3>

@@ -46,8 +46,6 @@ const ROUTE_LABELS: Record<string, string> = {
   "marine": "Marine & Pontoon Detailing",
   "exterior-detailing": "Exterior Detailing",
   "paint-protection-film": "Paint Protection Film",
-  "paint-protection-film/colour": "Colour PPF",
-  "residential-ppf": "Residential PPF",
   "paint-protection-film/suntek": "SunTek PPF",
   "ceramic-coating/carpro-dquartz": "CARPRO DQUARTZ",
 };

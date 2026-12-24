@@ -188,7 +188,7 @@ export type Recommendation = {
   page: string;
   /** Path only, for matching the pop-up to the page. */
   path: string;
-  /** For the booking assistant only. The finder always navigates to page. */
+  /** Fieldd booking link. */
   book: string;
   /** Lead "need" value used by the booking assistant. */
   need: string;
@@ -340,7 +340,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       price: money(HEADLIGHT_RESTORATION.standalone + (fog ? HEADLIGHT_RESTORATION.fogLights : 0)),
       why: ["Wet sand, machine polish, then a 3-year UV-resistant ceramic on the lenses."],
       extras: [],
-      page: fog ? "/headlight-restoration?fog=1#pricing" : "/headlight-restoration#pricing",
+      page: "/headlight-restoration#pricing",
       path: "/headlight-restoration",
       book: bookingHref("headlights", HEADLIGHT_RESTORATION.book, { source: "package-finder", size, promo: "WEB5" })!,
       need: "Not sure",
@@ -364,8 +364,8 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       ...(SEASON === "winter" ? ["RV work runs April to October. Book a spring date now to hold your spot."] : []),
     ],
     extras: [],
-    page: pageUrl("/rv-trailer", { pkg: id, ft: String(ft) }, `pkg-${id}`),
-    path: "/rv-trailer",
+    page: "/trailer-rv#packages",
+    path: "/trailer-rv",
     book: bookingHref(`rvbundle:${id}`, b.book, { source: "package-finder", size: "rv", promo: "WEB5" })!,
     need: "RV wash & seal",
   };

@@ -13,7 +13,7 @@ import ServicePageHero from "@/components/ServicePageHero";
 import QuoteLink from "@/components/site/QuoteLink";
 import SEO, { buildServiceJsonLd, buildFAQJsonLd } from "@/components/SEO";
 import ServiceFAQ from "@/components/ServiceFAQ";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Check,
   Minus,
@@ -265,11 +265,11 @@ const THEN_WHAT: {
   },
 ];
 
-const perMonth = (total: number) =>
+const perMonth = (perFoot: number) =>
   money(
     Math.round(
       monthlyPayment(
-        total,
+        perFoot * EXAMPLE_FT,
         FINANCING.representativeApr,
         FINANCING.defaultTerm,
       ),
@@ -342,12 +342,7 @@ const BookAction = ({
   );
 };
 
-const TrailerRV = () => {
-  const [params] = useSearchParams();
-  const ft = Number(params.get("ft"));
-  const lengthFt = Number.isInteger(ft) && ft >= 10 && ft <= 45 ? ft : EXAMPLE_FT;
-  const recommended = params.get("pkg");
-  return (
+const TrailerRV = () => (
   <PageTransition>
     <div className="min-h-screen bg-canvas">
       <SEO
@@ -470,7 +465,7 @@ const TrailerRV = () => {
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
                 Bundled rates cost less than booking the same services
-                separately. Totals shown for a {lengthFt} ft unit.
+                separately. Totals shown for a {EXAMPLE_FT} ft unit.
               </p>
             </div>
             <a
@@ -484,8 +479,7 @@ const TrailerRV = () => {
           {/* Package cards: same rows on every card so they compare at a glance */}
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {RV_BUNDLES.map((b) => {
-              const total = b.price * lengthFt;
-              const selected = b.id === recommended;
+              const total = b.price * EXAMPLE_FT;
               const has = (key: string) => b.includes.includes(key);
               const rows: { label: string; on: boolean; detail?: string }[] = [
                 { label: "Exterior detail & wash", on: true },
@@ -501,17 +495,16 @@ const TrailerRV = () => {
               return (
                 <li
                   key={b.id}
-                  id={`pkg-${b.id}`}
                   {...packageTrackProps(`rv-${b.id}`, `RV ${b.name}`, b.price)}
-                  className={`relative flex scroll-mt-28 flex-col rounded-card border bg-surface p-6 ${
-                    selected || b.popular
+                  className={`relative flex flex-col rounded-card border bg-surface p-6 ${
+                    b.popular
                       ? "border-2 border-electric shadow-[var(--shadow-card)]"
                       : "border-line"
                   }`}
                 >
-                  {(selected || b.popular) && (
+                  {b.popular && (
                     <span className="absolute -top-3 left-6 rounded-sm bg-electric px-2 py-1 text-[11px] font-semibold uppercase tracking-label text-primary-foreground">
-                      {selected ? "Recommended for you" : "Most chosen"}
+                      Most chosen
                     </span>
                   )}
                   <p className="text-xs font-semibold uppercase tracking-label text-electric">
@@ -531,9 +524,9 @@ const TrailerRV = () => {
                   </div>
                   <p className="mt-1.5 text-sm text-ink-2">
                     <span className="font-semibold tabular-nums text-ink">
-                      {b.assessment && "About "}{money(total)}
+                      {money(total)}
                     </span>{" "}
-                    for a {lengthFt} ft unit · save {b.save}
+                    for a {EXAMPLE_FT} ft unit · save {b.save}
                   </p>
                   {"seasonal" in b && b.seasonal && (
                     <p className="mt-1 text-xs font-semibold text-muted-ink">
@@ -572,7 +565,7 @@ const TrailerRV = () => {
                     <p className="mt-4 text-sm text-ink-2">
                       Or from{" "}
                       <span className="font-semibold tabular-nums text-ink">
-                        {perMonth(total)}/mo
+                        {perMonth(b.price)}/mo
                       </span>
                     </p>
                   )}
@@ -595,7 +588,7 @@ const TrailerRV = () => {
 
           {FINANCING_LIVE && (
             <p className="mt-4 text-xs leading-relaxed text-muted-ink">
-              Monthly figures: {lengthFt} ft unit over {FINANCING.defaultTerm}{" "}
+              Monthly figures: {EXAMPLE_FT} ft unit over {FINANCING.defaultTerm}{" "}
               months at a representative {FINANCING.representativeApr}% APR,
               before tax, subject to lender approval. See the estimator below
               for total cost of borrowing.
@@ -1054,7 +1047,6 @@ const TrailerRV = () => {
       <Footer />
     </div>
   </PageTransition>
-  );
-};
+);
 
 export default TrailerRV;

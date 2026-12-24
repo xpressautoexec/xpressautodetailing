@@ -10,7 +10,6 @@ import { useHubBooking } from "@/lib/hubBooking";
 import {
   AUTO_PACKAGES,
   CAR_PPF,
-  VAULT,
   CERAMIC_PACKAGES,
   HEADLIGHT_RESTORATION,
   PHONE,
@@ -58,7 +57,6 @@ const isTrainingPath = (path: string) => path === "/training";
 
 /** The package each service page leads with, priced for the visitor's vehicle. */
 export const offerFor = (path: string, v: Vehicle): Offer | null => {
-  if (path === "/paint-protection-film/colour" || path.replace(/\/$/, "") === VAULT.href) return null;
   if (isTrainingPath(path)) {
     const c = TRAINING[0];
     return {
@@ -212,13 +210,11 @@ const BookingAssistant = () => {
       trackEvent("assistant_open", { path: pathname });
     };
     const onScroll = () => {
-      // The finder scrolls to the package automatically. Give it time to be read.
-      if (pick) return;
       const max = document.documentElement.scrollHeight - innerHeight;
-      if (max > 0 && scrollY / max > 0.33) show();
+      if (max > 0 && scrollY / max > (pick ? 0.15 : 0.33)) show();
     };
     // Coming from the finder, they have chosen a package: offer it once they have seen it.
-    const t = setTimeout(show, 40000);
+    const t = setTimeout(show, pick ? 6000 : 40000);
     addEventListener("scroll", onScroll, { passive: true });
     return () => {
       clearTimeout(t);

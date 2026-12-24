@@ -509,21 +509,6 @@ export const RV_BUNDLES = [
   },
 ];
 
-/** Custom film projects are priced after confirming surface, coverage and finish. */
-export const CUSTOM_FILM = {
-  colour: { name: "Colour PPF", href: "/paint-protection-film/colour" },
-  residential: { name: "Residential & Commercial PPF", href: "/residential-ppf" },
-} as const;
-
-/** The trade roll price is independent of the installed package discount. */
-export const VAULT = {
-  name: "The Vault PPF",
-  href: "/paint-protection-film/the-vault",
-  rollFrom: 1500,
-  discountPct: 20,
-  finishes: ["Gloss", "Satin", "Stealth (matte)", "Colour PPF"],
-} as const;
-
 // ---------- RV PPF ----------
 export const RV_PPF = [
   { name: "Front Cap Defender", price: 1499 },
@@ -780,13 +765,6 @@ export const carPpfPrice = (base: number, size: CarPpfSizeId): number => {
   if (!pct) return base;
   return Math.round((base * (1 + pct / 100)) / 10) * 10 - 1;
 };
-
-export function vaultPricing(base: number, size: CarPpfSizeId) {
-  const vehicle = CAR_PPF_SIZES.find(s => s.id === size);
-  if (!vehicle || "quoteOnly" in vehicle) return null;
-  const regular = carPpfPrice(base, size);
-  return { regular, discounted: Math.round(regular * (100 - VAULT.discountPct)) / 100 };
-}
 
 // ---------- WINDSHIELD PPF ----------
 /** Windshield PPF by vehicle size. */
