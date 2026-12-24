@@ -75,19 +75,19 @@ const MonthlyPlan = () => {
           <div className="shell relative grid items-center gap-12 pb-40 pt-14 sm:pb-56 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-64">
             <div className="max-w-[38rem]">
               <h1 className="llumar-hero-title">Keep it detailed, all year.</h1>
-              <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-primary-foreground/85">{PASS_COPY.subtitle}</p>
+              <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-2">{PASS_COPY.subtitle}</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href="#plans" className="pill-action min-h-[52px] bg-primary-foreground text-ink transition-colors hover:bg-primary-foreground/90">
+                <a href="#plans" className="pill-action min-h-[52px] bg-action text-primary-foreground transition-colors hover:bg-ink">
                   See the plans
                 </a>
                 <span className="hidden sm:block">
-                  <a href={NAP.phoneHref} className="pill-action min-h-[52px] gap-2 border-2 border-primary-foreground/50 text-primary-foreground transition-colors hover:border-primary-foreground">
+                  <a href={NAP.phoneHref} className="pill-action min-h-[52px] gap-2 border-2 border-ink/15 bg-canvas text-ink transition-colors hover:border-ink">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                     Call {NAP.phone}
                   </a>
                 </span>
               </div>
-              <QuoteLink className="mt-5 hidden min-h-[44px] sm:inline-flex items-center text-base font-semibold text-primary-foreground underline decoration-primary-foreground/40 decoration-2 underline-offset-[6px] hover:decoration-primary-foreground" />
+              <QuoteLink className="mt-5 hidden min-h-[44px] sm:inline-flex items-center text-base font-semibold text-ink underline decoration-ink/25 decoration-2 underline-offset-[6px] hover:text-action" />
             </div>
             <div className="pass-hero-cards">
               <PassCard tier={SILVER.id} name={SILVER.name} />
