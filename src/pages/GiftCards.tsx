@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Gift, Mail, CalendarCheck, Phone, Star, Plus, Equal } from "lucide-react";
+import { ArrowRight, Check, Gift, Mail, CalendarCheck, Phone, Star, Plus } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
 import Navbar from "@/components/Navbar";
 import AutoBreadcrumbs from "@/components/AutoBreadcrumbs";
@@ -166,25 +166,27 @@ const HolidayBonus = () => {
   return (
     <Section tone="surface" id="holiday-bonus">
       <SectionHeading eyebrow={GIFT_CARD_BONUS_COPY.eyebrow} title={GIFT_CARD_BONUS_COPY.title} intro={GIFT_CARD_BONUS_COPY.intro} />
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-5">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-5">
         <figure>
-          <figcaption className="gift-card-label mb-3 whitespace-nowrap text-[10px] text-ink-2 sm:mb-4 sm:text-[11px]">{C.bonusYouBuy}</figcaption>
+          <figcaption className="gift-card-label mb-3 min-h-[2.6em] text-[10px] leading-snug text-ink-2 sm:mb-4 sm:min-h-0 sm:whitespace-nowrap sm:text-[11px]">{C.bonusYouBuy}</figcaption>
           <CardFace amount={bonusMin} size="sm" />
         </figure>
         <span className={opClass}>
           <Plus className="h-5 w-5" aria-hidden="true" />
         </span>
         <figure>
-          <figcaption className="gift-card-label mb-3 whitespace-nowrap text-[10px] text-ink-2 sm:mb-4 sm:text-[11px]">{C.bonusWeAdd}</figcaption>
+          <figcaption className="gift-card-label mb-3 min-h-[2.6em] text-[10px] leading-snug text-ink-2 sm:mb-4 sm:min-h-0 sm:whitespace-nowrap sm:text-[11px]">{C.bonusWeAdd}</figcaption>
           <BonusFace amount={bonusValue} size="sm" />
         </figure>
         <span className={`${opClass} hidden md:flex`}>
-          <Equal className="h-5 w-5" aria-hidden="true" />
+          <ArrowRight className="h-5 w-5" aria-hidden="true" />
         </span>
-        <div className="col-span-3 mt-6 flex h-full flex-col justify-end md:col-span-1 md:mt-0">
-          <p className="gift-card-label mb-4 text-ink-2">{C.bonusTheyGet}</p>
-          <p className="gift-card-amount text-6xl text-ink sm:text-7xl">{money(bonusMin + bonusValue)}</p>
-          <p className="mt-3 text-base font-semibold text-ink-2">{C.bonusTotal}</p>
+        <div className="col-span-3 mt-6 flex h-full flex-col justify-center md:col-span-1 md:mt-0">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-action">
+            <Mail className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
+          </span>
+          <p className="mt-5 font-heading text-2xl font-semibold uppercase text-ink">{C.bonusToBuyer}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{C.bonusToBuyerBody(money(bonusValue))}</p>
         </div>
       </div>
       <div className="mt-12 max-w-3xl border-t border-line pt-6">
@@ -198,7 +200,7 @@ const HolidayBonus = () => {
 const Amounts = () => {
   const { active } = useGiftCardBonus();
   return (
-    <Section>
+    <Section tone="surface">
       <SectionHeading title={C.amountsTitle} intro={C.amountsIntro} />
       <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
         {GIFT_CARD_TIERS.map((amount) => {
@@ -244,7 +246,7 @@ const Steps = () => (
 );
 
 const Buy = () => (
-  <Section tone="surface" id="buy">
+  <Section id="buy">
     <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
       <div className="relative flex flex-col">
         <h2 className="section-heading heading-rule font-heading text-4xl font-bold leading-[1.02] tracking-display text-ink sm:text-5xl">
@@ -298,9 +300,9 @@ const GiftCards = () => (
       <AutoBreadcrumbs />
       <Hero />
       <HolidayBonus />
+      <Buy />
       <Amounts />
       <Steps />
-      <Buy />
       <ServiceFAQ title="Gift card questions" faqs={faqs} />
       <Footer />
     </div>
