@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ChevronRight, ChevronLeft, Search, Phone, ArrowRight } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, ChevronLeft, Search, Phone, ArrowRight, CalendarCheck } from "lucide-react";
 import { MEGA_NAV, type NavGroup } from "@/data/navigation";
 import { PHONE, hubGeneralBookUrl } from "@/data/pricing";
 import QuoteLink, { TEL_HREF } from "@/components/site/QuoteLink";
@@ -20,7 +20,7 @@ const groupActive = (pathname: string, g: NavGroup) =>
   g.columns.some((c) => isActive(pathname, c.href) || c.links.some((l) => isActive(pathname, l.href)));
 
 /**
- * LLumar-style header: white bar, uppercase items with chevrons, search, one pill "Get a quote".
+ * LLumar-style header: white bar, uppercase items with chevrons, search, "Get a quote" as text, one pill "Book online".
  * Each item opens a full-width gradient panel whose angled bottom edge slides over the hero.
  */
 const Navbar = () => {
@@ -97,7 +97,7 @@ const Navbar = () => {
                   setOpen(isOpen ? null : g.label);
                 }}
                 onMouseEnter={() => open && setOpen(g.label)}
-                className={`nav-item relative flex h-full items-center gap-1 px-2.5 xl:gap-1.5 xl:px-4 ${isOpen ? "nav-item-open" : ""} ${
+                className={`nav-item relative flex h-full items-center gap-1 px-1 min-[1180px]:px-2.5 xl:gap-1 xl:px-2.5 ${isOpen ? "nav-item-open" : ""} ${
                   current ? "text-action" : "text-ink"
                 }`}
               >
@@ -108,7 +108,7 @@ const Navbar = () => {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
           <button
             type="button"
             aria-label="Search the site"
@@ -121,12 +121,13 @@ const Navbar = () => {
           >
             <Search className="h-6 w-6" aria-hidden="true" />
           </button>
+          <QuoteLink className="whitespace-nowrap text-[15px] font-semibold text-ink underline-offset-[6px] transition-colors hover:text-action hover:underline" />
           {NAV_BOOK && (
-            <BookLink href={NAV_BOOK} mode="sidebar" className="text-[15px] font-semibold text-ink transition-colors hover:text-action">
+            <BookLink href={NAV_BOOK} mode="sidebar" className="nav-book pill-action ml-1 gap-2 bg-action text-primary-foreground">
+              <CalendarCheck className="h-[18px] w-[18px]" aria-hidden="true" />
               Book online
             </BookLink>
           )}
-          <QuoteLink className="pill-action inline-flex items-center gap-2 bg-action px-7 text-primary-foreground transition-colors hover:bg-ink" />
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
@@ -224,12 +225,13 @@ const Navbar = () => {
                 <div className="mt-8">
                   <SiteSearch onSelect={() => setMobileOpen(false)} />
                 </div>
-                <QuoteLink className="pill-action mt-6 flex w-full items-center justify-center gap-2 bg-action text-primary-foreground" />
                 {NAV_BOOK && (
-                  <BookLink href={NAV_BOOK} mode="sidebar" className="pill-action mt-3 flex w-full items-center justify-center gap-2 border-2 border-ink/15 text-ink">
+                  <BookLink href={NAV_BOOK} mode="sidebar" className="nav-book pill-action mt-6 flex w-full gap-2 bg-action text-primary-foreground">
+                    <CalendarCheck className="h-[18px] w-[18px]" aria-hidden="true" />
                     Book online
                   </BookLink>
                 )}
+                <QuoteLink className="mt-3 flex min-h-[48px] w-full items-center justify-center text-base font-semibold text-ink underline decoration-line decoration-2 underline-offset-[6px]" />
               </>
             ) : (
               <>

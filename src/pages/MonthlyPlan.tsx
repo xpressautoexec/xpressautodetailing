@@ -6,14 +6,14 @@ import Footer from "@/components/Footer";
 import ServiceFAQ from "@/components/ServiceFAQ";
 import ProcessSteps from "@/components/site/ProcessSteps";
 import ClosingCTA from "@/components/site/ClosingCTA";
-import { Section, SectionHeading, btnPrimary, btnSecondary } from "@/components/site/Section";
+import { Section, SectionHeading } from "@/components/site/Section";
 import QuoteLink from "@/components/site/QuoteLink";
-import Swoosh from "@/components/site/Swoosh";
 import SEO, { buildFAQJsonLd } from "@/components/SEO";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { PHOTOS, CLIPS } from "@/data/photos";
 import WorkShowcase from "@/components/site/WorkShowcase";
-import xpressPassCard from "@/assets/xpress-pass-card.png";
+import PassCard from "@/components/site/PassCard";
+import skyline from "@/assets/calgary-skyline.svg";
 import { XPRESS_PASS, PASS_SIZES, PASS_TERM_MONTHS, MOBILE_FEE, hubBookUrl, passAnnualValue, passVisitsPerYear, type PassSizeId, money } from "@/data/pricing";
 import { NAP, PASS_COPY } from "@/data/copy";
 import QualityProducts from "@/components/site/QualityProducts";
@@ -70,39 +70,30 @@ const MonthlyPlan = () => {
         <Navbar />
         <AutoBreadcrumbs />
 
-        <section className="relative isolate overflow-hidden border-b border-line bg-surface">
-          <div className="shell grid items-center gap-12 pb-24 pt-14 sm:pb-32 sm:pt-20 lg:grid-cols-[1.1fr_1fr]">
+        <section className="pass-hero relative isolate overflow-hidden">
+          <img src={skyline} alt="" className="pass-hero-skyline" width={1600} height={400} />
+          <div className="shell relative grid items-center gap-12 pb-40 pt-14 sm:pb-56 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-64">
             <div className="max-w-[38rem]">
-              <p className="eyebrow mb-4">Membership · Xpress Pass</p>
-              <h1 className="font-heading text-[2.6rem] font-extrabold leading-[0.98] tracking-display text-ink sm:text-6xl lg:text-[4.25rem]">
-                Keep it detailed, all year.
-              </h1>
-              <p className="mt-6 text-base leading-relaxed text-ink-2 sm:text-lg">
-                {PASS_COPY.subtitle}
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <QuoteLink className={`${btnPrimary} min-h-[52px] px-7`} />
-                <a href={NAP.phoneHref} className={`${btnSecondary} min-h-[52px]`}>
-                  <Phone className="h-4 w-4 text-electric" aria-hidden="true" />
-                  Call {NAP.phone}
+              <h1 className="llumar-hero-title">Keep it detailed, all year.</h1>
+              <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-2">{PASS_COPY.subtitle}</p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a href="#plans" className="pill-action min-h-[52px] bg-action text-primary-foreground transition-colors hover:bg-ink">
+                  See the plans
                 </a>
+                <span className="hidden sm:block">
+                  <a href={NAP.phoneHref} className="pill-action min-h-[52px] gap-2 border-2 border-ink/15 bg-canvas text-ink transition-colors hover:border-ink">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    Call {NAP.phone}
+                  </a>
+                </span>
               </div>
-              <a
-                href="#plans"
-                className="mt-5 inline-flex text-sm font-semibold text-ink-2 underline decoration-line decoration-2 underline-offset-[6px] hover:text-electric hover:decoration-electric"
-              >
-                See the plans
-              </a>
+              <QuoteLink className="mt-5 hidden min-h-[44px] sm:inline-flex items-center text-base font-semibold text-ink underline decoration-ink/25 decoration-2 underline-offset-[6px] hover:text-action" />
             </div>
-            <img
-              src={xpressPassCard}
-              alt="The black metal Xpress Pass membership card"
-              className="mx-auto w-full max-w-sm lg:max-w-md"
-              width={1024}
-              height={1024}
-            />
+            <div className="pass-hero-cards">
+              <PassCard tier={SILVER.id} name={SILVER.name} />
+              <PassCard tier={GOLD.id} name={GOLD.name} />
+            </div>
           </div>
-          <Swoosh variant="hero-edge" />
         </section>
 
         <Section id="plans">
@@ -130,7 +121,7 @@ const MonthlyPlan = () => {
             </div>
           </div>
 
-          <div className="mx-auto grid max-w-5xl items-start gap-6 md:grid-cols-2">
+          <div className="grid items-stretch gap-6 md:grid-cols-2 lg:gap-8">
             {XPRESS_PASS.map((plan) => {
               const copy = PASS_COPY.tiers[plan.id];
               const value = passAnnualValue(plan.id, size);
@@ -140,19 +131,20 @@ const MonthlyPlan = () => {
                   key={plan.id}
                   data-tier={plan.id}
                   {...packageTrackProps(`pass-${plan.id}`, `Xpress Pass ${plan.name}`, plan.monthly[size])}
-                  className={`pass-card flex flex-col overflow-hidden rounded-card border bg-canvas ${plan.popular ? "pass-card-popular border-electric" : "border-line"}`}
+                  className="pass-card flex flex-col overflow-hidden rounded-card border border-line bg-canvas"
                 >
-                  <div className="pass-tier-stripe h-2" aria-hidden="true" />
+                  <div className="pass-card-stage px-8 py-8 sm:px-14 sm:py-10">
+                    <PassCard tier={plan.id} name={plan.name} className="mx-auto max-w-[360px]" />
+                  </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-heading text-3xl font-bold text-ink">{plan.name}</h3>
                       {plan.popular && <span className="rounded-full bg-electric px-3 py-1 text-xs font-semibold text-primary-foreground">Best value</span>}
                     </div>
-                    <p className="mt-4 text-xs font-bold uppercase tracking-widest text-electric">Goal</p>
-                    <p className="mt-1 text-xl font-bold leading-tight text-ink">{copy.goal}</p>
+                    <p className="mt-3 text-xl font-bold leading-tight text-ink">{copy.goal}</p>
                     <p className="mt-2 text-sm leading-snug text-muted-ink">{copy.goalBody}</p>
 
-                    <div className="mt-6 rounded-md bg-surface p-5">
+                    <div className="mt-6 border-y border-line py-5">
                       <p>
                         <span className="font-heading text-5xl font-extrabold tracking-tight tabular-nums text-ink">{money(plan.monthly[size])}</span>
                         <span className="text-sm text-muted-ink"> / month + GST</span>
@@ -160,19 +152,19 @@ const MonthlyPlan = () => {
                       <p className="mt-2 text-sm text-ink-2">
                         You get <span className="font-semibold text-ink">{money(value.included)}</span> of included work a year for {money(value.cost)}.
                       </p>
-                      <p className="mt-3 inline-flex rounded-full bg-electric/10 px-3 py-1 text-sm font-bold tabular-nums text-electric">
+                      <p className="mt-1 text-sm font-bold tabular-nums text-electric">
                         {money(value.net)} ahead every year
                       </p>
                     </div>
 
                     <div className="mt-6">
-                      <div className="flex items-baseline justify-between border-b border-line pb-2 text-xs font-semibold uppercase tracking-wider text-muted-ink">
-                        <span>Included every year</span>
+                      <div className="flex items-baseline justify-between border-b border-line pb-2 text-sm text-muted-ink">
+                        <span className="text-base font-bold text-ink">Included every year</span>
                         <span>Regular value</span>
                       </div>
                       <ul className="divide-y divide-line">
                         {[...value.items, { item: "mobile" as const, qty: passVisitsPerYear(plan), value: value.mobile }]
-                          .sort((a, b) => a.value - b.value)
+                          .sort((a, b) => b.value - a.value)
                           .map((i) => (
                             <li key={i.item} className="flex items-start gap-3 py-3 text-[15px] leading-snug text-ink-2">
                               <Check className="mt-0.5 h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
@@ -187,7 +179,7 @@ const MonthlyPlan = () => {
                       </ul>
                     </div>
 
-                    <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-muted-ink">Member benefits</p>
+                    <p className="mt-6 text-base font-bold text-ink">Member benefits</p>
                     <ul className="mt-3 space-y-2.5">
                       {copy.perks.map((perk) => (
                         <li key={perk} className="flex gap-3 text-[15px] leading-snug text-ink-2">
@@ -197,7 +189,7 @@ const MonthlyPlan = () => {
                       ))}
                     </ul>
 
-                    <p className="mt-6 border-t border-line pt-4 text-sm text-ink-2">
+                    <p className="mb-6 mt-6 border-t border-line pt-4 text-sm text-ink-2">
                       <span className="font-semibold text-ink">Second vehicle:</span> add it for {money(plan.secondVehicle)}/month.
                     </p>
 
@@ -206,7 +198,7 @@ const MonthlyPlan = () => {
                         event.preventDefault();
                         openHubBooking(hubHref);
                       }
-                    }} className={`${plan.popular ? btnPrimary : btnSecondary} mt-6 min-h-[52px]`}>
+                    }} className={`pill-action mt-auto min-h-[52px] gap-2 transition-colors ${plan.popular ? "bg-action text-primary-foreground hover:bg-ink" : "border-2 border-ink text-ink hover:bg-ink hover:text-primary-foreground"}`}>
                       {hubHref ? (
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       ) : (
@@ -221,13 +213,13 @@ const MonthlyPlan = () => {
           </div>
         </Section>
 
-        <Section tone="dark">
-          <SectionHeading dark title="Membership terms" />
-          <dl className="grid gap-px overflow-hidden rounded-card bg-primary-foreground/10 sm:grid-cols-2">
+        <Section tone="surface">
+          <SectionHeading title="Membership terms" />
+          <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
             {PASS_COPY.terms.map((t) => (
-              <div key={t.title} className="bg-charcoal p-7">
-                <dt className="font-heading text-lg font-semibold text-primary-foreground">{t.title}</dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-primary-foreground/70">{t.body}</dd>
+              <div key={t.title} className="border-t border-line pt-5">
+                <dt className="font-heading text-lg font-semibold text-ink">{t.title}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-ink-2">{t.body}</dd>
               </div>
             ))}
           </dl>
@@ -240,7 +232,7 @@ const MonthlyPlan = () => {
           clips={[CLIPS.teslaDetail]}
         />
 
-        <Section tone="surface">
+        <Section>
           <SectionHeading title="How it works" />
           <ProcessSteps steps={PROCESS} />
         </Section>

@@ -308,7 +308,7 @@
 /* ===== LLumar-style header + mega menu ===== */
 .main-site .site-header { box-shadow: 0 1px 0 hsl(var(--line)); }
 .main-site .nav-item { font-family: "Sofia Sans", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; transition: color .15s; }
-@media (min-width: 1280px) { .main-site .nav-item { font-size: 14px; letter-spacing: .12em; } }
+@media (min-width: 1280px) { .main-site .nav-item { font-size: 14px; letter-spacing: .08em; } }
 .main-site .nav-item:hover { color: hsl(var(--action)); }
 .main-site .nav-item-open { outline: 1.5px solid hsl(var(--ink)); outline-offset: -1.5px; }
 .main-site .pill-action { padding-inline: 1.75rem; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
@@ -349,9 +349,31 @@
 /* Xpress Pass card styling, preserved independently of seasonal offers. */
 .pass-card[data-tier="silver"] { --tier-color: hsl(215 12% 62%); --tier-light: hsl(215 16% 86%); }
 .pass-card[data-tier="gold"] { --tier-color: hsl(42 78% 46%); --tier-light: hsl(46 90% 70%); }
-.pass-tier-stripe { background: linear-gradient(90deg, var(--tier-color), var(--tier-light), var(--tier-color)); }
+.pass-card-stage { background: hsl(var(--surface)); }
+/* Xpress Pass card art: white membership card with a silver or gold band, flat fills only. */
+.pass-art { display: block; width: 100%; height: auto; border-radius: 4.2% / 6.7%; box-shadow: 0 0 0 1px hsl(222 73% 14% / .08), 0 20px 36px -16px hsl(222 73% 14% / .4); }
+.pass-art[data-tier="silver"] { --pass-band: hsl(215 21% 83%); }
+.pass-art[data-tier="gold"] { --pass-band: hsl(43 86% 58%); }
+.pass-art-base { fill: hsl(0 0% 100%); }
+.pass-art-band { fill: var(--pass-band); }
+.pass-art-foot { fill: hsl(204 100% 34%); }
+.pass-art text { fill: hsl(222 73% 14%); font-family: "Sofia Sans", sans-serif; }
+.pass-art .pass-art-pass { fill: hsl(204 100% 34%); font-size: 46px; font-weight: 700; }
+.pass-art .pass-art-tier { font-size: 72px; font-weight: 700; text-transform: uppercase; }
+.pass-art .pass-art-name { font-size: 64px; font-weight: 700; }
+.pass-art .pass-art-line { font-size: 34px; font-weight: 500; }
+/* Xpress Pass hero: Calgary in morning haze, looking west to the Rockies. */
+.pass-hero { background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(204 70% 95%) 100%); }
+.pass-hero-skyline { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: clamp(170px, 27vw, 430px); object-fit: cover; object-position: 50% 100%; }
+.pass-hero-cards { position: relative; width: 100%; max-width: 540px; margin-inline: auto; aspect-ratio: 1 / .81; }
+.pass-hero-cards > .pass-art { position: absolute; width: 80%; }
+.pass-hero-cards > .pass-art:first-child { top: 0; right: 0; transform: rotate(5deg); }
+.pass-hero-cards > .pass-art:last-child { bottom: 0; left: 0; transform: rotate(-5deg); }
+/* Header "Book online" */
+@media (min-width: 1024px) and (max-width: 1179px) { .main-site .nav-item { letter-spacing: .05em; } .main-site .site-header .nav-book { padding-inline: 1.25rem; } }
+.nav-book { box-shadow: 0 8px 18px -8px hsl(var(--action) / .7); transition: background-color .15s, box-shadow .15s; }
+.nav-book:hover { background-color: hsl(var(--ink)); box-shadow: none; }
 .pass-card { box-shadow: 0 1px 2px hsl(220 14% 14% / .06); }
-.pass-card-popular { box-shadow: 0 0 0 1px hsl(224.4 76.3% 48%), 0 16px 40px -24px hsl(220 14% 14% / .35); }
 html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 
 /* Temporary service notice: City of Calgary Stage 4 water restrictions (Nov-Dec 2026). */
