@@ -29,8 +29,8 @@ export const GIFT_CARD_BONUS_COPY = {
   bonusLabel: (bonus: number) => `$${bonus} bonus card`,
   customNote: "Choose the $250 or $500 card, or enter $250 or more as a custom amount at checkout.",
   /** Short line for the hero and the amount cards. */
-  short: (bonus: number, min: number) => `Plus a $${bonus} bonus card on $${min} or more`,
-  badge: (bonus: number) => `+ $${bonus} bonus`,
+  short: (bonus: number, min: number) => `Buy $${min} or more and get a $${bonus} bonus card for yourself`,
+  badge: (bonus: number) => `+ $${bonus} for you`,
   finePrint: "One bonus card per gift card purchased between now and December 24, 2026 at 11:59 PM MT. The bonus card is sent to the buyer's email and is promotional: it can't be exchanged for cash.",
 };
 
@@ -56,10 +56,11 @@ export const GIFT_CARD_PAGE_COPY = {
   perks: ["Delivered instantly by email", "Never expires, no fees", "Good for any Xpress service", "Mobile across Calgary and area"],
   teamNote: "Buying for a team or want a custom amount? Call or text",
   trust: (reviews: string) => [`${reviews} five-star Google reviews`, "Emailed instantly", "Never expires"],
-  bonusTotal: "of detailing",
-  bonusYouBuy: "Your gift card",
-  bonusWeAdd: "Your bonus card",
-  bonusTheyGet: "In total",
+  bonusYouBuy: "The gift card you give",
+  bonusWeAdd: "The bonus card you keep",
+  bonusToBuyer: "Emailed to you, the buyer",
+  bonusToBuyerBody: (bonus: string) =>
+    `Your ${bonus} bonus card goes to the email you check out with, within 24 hours. The gift card goes to your recipient as usual.`,
 };
 
 /** One-line mobile fee note. Shown small under every price list for mobile services. */
