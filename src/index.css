@@ -364,3 +364,43 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
    and off the paid-ad landing pages (one CTA type per page; LpShell sets data-hide-book-float). */
 @media (max-width: 1023px) { .xpb-float { bottom: calc(var(--mobile-bar-h, 72px) + 0.75rem + env(safe-area-inset-bottom)) !important; } }
 body[data-hide-book-float] .xpb-float { display: none !important; }
+
+/* ===== Gift cards (/gift-cards) ===== */
+.main-site .gift-hero {
+  color: hsl(var(--primary-foreground));
+  background:
+    radial-gradient(60% 70% at 78% 45%, hsl(var(--primary) / .22), transparent 70%),
+    radial-gradient(40% 50% at 10% 100%, hsl(var(--action) / .18), transparent 70%),
+    hsl(var(--ink));
+}
+.main-site .gift-hero .llumar-hero-title { color: hsl(var(--primary-foreground)); }
+.main-site .gift-hero .eyebrow { color: hsl(var(--primary)); }
+.main-site .gift-card-face {
+  aspect-ratio: 1.586; border-radius: 22px; overflow: hidden;
+  border: 1px solid hsl(0 0% 100% / .16);
+  background:
+    repeating-linear-gradient(135deg, hsl(0 0% 100% / .035) 0 1px, transparent 1px 9px),
+    radial-gradient(120% 90% at 100% 0%, hsl(var(--primary) / .9), transparent 60%),
+    linear-gradient(140deg, hsl(var(--ink)) 0%, hsl(var(--action)) 70%, hsl(var(--primary)) 100%);
+  box-shadow: 0 40px 80px -30px hsl(0 0% 0% / .65), inset 0 1px 0 hsl(0 0% 100% / .25);
+}
+.main-site .gift-card-face::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, hsl(0 0% 100% / .14) 48%, transparent 60%);
+}
+.main-site .gift-card-face.is-bonus {
+  background:
+    repeating-linear-gradient(135deg, hsl(var(--ink) / .03) 0 1px, transparent 1px 9px),
+    linear-gradient(140deg, hsl(var(--surface)) 0%, hsl(0 0% 100%) 100%);
+  color: hsl(var(--ink)); border-color: hsl(var(--ink) / .08);
+}
+.main-site .gift-card-amount { font-family: "Unbounded", sans-serif; font-weight: 500; line-height: 1; letter-spacing: -.01em; }
+.main-site .gift-card-label { font-family: "Sofia Sans", sans-serif; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; font-size: 11px; }
+.main-site .gift-amount-tile { transition: border-color .2s, transform .2s, box-shadow .2s; }
+.main-site .gift-amount-tile:hover { border-color: hsl(var(--action)); transform: translateY(-3px); box-shadow: var(--shadow-card); }
+.main-site .gift-mascot { filter: drop-shadow(0 24px 30px hsl(0 0% 0% / .45)); }
+.main-site .gift-mascot-floor::before {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -2%; height: 10%; border-radius: 50%;
+  background: radial-gradient(closest-side, hsl(0 0% 0% / .55), transparent);
+}
+.main-site .gift-mascot { position: relative; }
