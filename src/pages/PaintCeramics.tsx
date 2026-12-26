@@ -14,7 +14,7 @@ import SEO, { buildServiceJsonLd, buildFAQJsonLd } from "@/components/SEO";
 import ceramicHero from "@/assets/jobs/hero-paint-ceramics.webp";
 import { PHOTOS, CLIPS } from "@/data/photos";
 import WorkShowcase from "@/components/site/WorkShowcase";
-import { CERAMIC_PACKAGES, CERAMIC_UPCHARGE, money } from "@/data/pricing";
+import { CERAMIC_PACKAGES, CERAMIC_EXOTIC_PCT, ceramicSizeStep, money } from "@/data/pricing";
 import { CERAMIC_CERTIFICATIONS } from "@/data/copy";
 import QualityProducts from "@/components/site/QualityProducts";
 
@@ -37,12 +37,6 @@ const stages = [
   },
 ];
 
-const truckAdds = CERAMIC_PACKAGES.map((p) => p.prices.truck - p.prices.sedan);
-const truckUpcharge =
-  Math.min(...truckAdds) === Math.max(...truckAdds)
-    ? money(truckAdds[0])
-    : `${money(Math.min(...truckAdds))} to ${money(Math.max(...truckAdds))}`;
-
 const faqs = [
   {
     q: "What does a ceramic coating actually do?",
@@ -54,15 +48,15 @@ const faqs = [
   },
   {
     q: "Is paint correction included?",
-    a: "Every package includes machine work. Essential is a one-step enhancement, Signature and Elite are full two-step cut and polish. Correction is permanent, so it's worth doing properly before the coating goes on.",
+    a: "Every package includes machine work. Essential is a one-step enhancement, Signature and Flagship are full two-step cut and polish. Correction is permanent, so it's worth doing properly before the coating goes on.",
   },
   {
     q: "How long does it take?",
-    a: "Essential is a full day. Signature and Elite are two days, because the correction and the cure both need real time.",
+    a: "Essential is a full day. Signature and Flagship are two days, because the correction and the cure both need real time.",
   },
   {
     q: "Does it cost more for a truck or SUV?",
-    a: `Yes. Add ${money(CERAMIC_UPCHARGE.suv)} for an SUV, ${money(CERAMIC_UPCHARGE.minivan)} for a 3-row or van and ${truckUpcharge} for a pickup. Exotics and heavily modified paint are ${CERAMIC_UPCHARGE.exoticPct}% more.`,
+    a: `Yes. Add ${ceramicSizeStep("suv")} for an SUV, ${ceramicSizeStep("minivan")} for a 3-row or van and ${ceramicSizeStep("truck")} for a pickup, depending on the package. Exotics and heavily modified paint are ${CERAMIC_EXOTIC_PCT}% more.`,
   },
   {
     q: "Why do you inspect the paint before booking?",
@@ -78,7 +72,7 @@ const PaintCeramics = () => {
           title="Ceramic Coating & Paint Correction Packages Calgary"
           description={`Ceramic coating and machine paint correction in Calgary, from ${money(
             Math.min(...CERAMIC_PACKAGES.map((p) => p.price)),
-          )}. 2-year, 3-year and DQUARTZ packages, decontaminated, corrected and registered.`}
+          )}. Essential, Signature and Flagship packages, decontaminated, corrected and registered.`}
           canonical="/ceramic-paint-correction"
           jsonLd={[
             buildServiceJsonLd(

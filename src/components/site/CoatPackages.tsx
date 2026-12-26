@@ -10,7 +10,7 @@ import {
 } from "@/data/coatings";
 import {
   CERAMIC_PACKAGES,
-  CERAMIC_UPCHARGE,
+  CERAMIC_EXOTIC_PCT,
   GLOSS_PACKAGE,
   VEHICLE_SIZES,
   bookingHref,
@@ -354,7 +354,7 @@ const CoatPackages = ({ id = "packages" }: { id?: string }) => {
       </div>
 
       <p className="mt-6 text-sm text-muted-ink">
-        Exotics and heavily modified paint are {CERAMIC_UPCHARGE.exoticPct}%
+        Exotics and heavily modified paint are {CERAMIC_EXOTIC_PCT}%
         more. Booking holds your spot; we confirm the price after a quick look
         at the paint.
       </p>

@@ -518,15 +518,17 @@ const TrailerRV = () => (
                       {money(b.price)}
                     </span>
                     <span className="pb-0.5 text-sm text-ink-2">/ft</span>
-                    <span className="pb-0.5 text-sm text-muted-ink line-through">
-                      {money(b.listPrice)}
-                    </span>
+                    {"listPrice" in b && b.listPrice && (
+                      <span className="pb-0.5 text-sm text-muted-ink line-through">
+                        {money(b.listPrice)}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1.5 text-sm text-ink-2">
                     <span className="font-semibold tabular-nums text-ink">
                       {money(total)}
                     </span>{" "}
-                    for a {EXAMPLE_FT} ft unit · save {b.save}
+                    for a {EXAMPLE_FT} ft unit{"save" in b && b.save ? ` · save ${b.save}` : ""}
                   </p>
                   {"seasonal" in b && b.seasonal && (
                     <p className="mt-1 text-xs font-semibold text-muted-ink">

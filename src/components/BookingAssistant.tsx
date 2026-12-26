@@ -96,7 +96,7 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     const p = CERAMIC_PACKAGES.find((x) => x.id === "signature")!;
     const href = bookingHref(`ceramic:${p.id}`, p.book[size], { source: "booking-assistant", size, promo: ASSIST_CODE })!;
     return {
-      name: "Coat 3-Year ceramic",
+      name: "Coat Signature ceramic",
       price: money(p.prices[size]),
       href,
       need: "Paint correction/ceramic",
@@ -107,7 +107,7 @@ export const offerFor = (path: string, v: Vehicle): Offer | null => {
     const s = size === "sedan" ? "car" : size === "truck" ? "truck" : "suv";
     return {
       name: "Full Front PPF",
-      price: money(carPpfPrice(p.price, s)),
+      price: money(carPpfPrice(p, s)),
       href: bookingHref("ppf:full-front", p.book[s], { source: "booking-assistant", size: s, promo: ASSIST_CODE })!,
       need: "PPF/windshield film",
     };

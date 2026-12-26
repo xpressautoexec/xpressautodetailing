@@ -247,7 +247,7 @@ describe("booking assistant and package finder", () => {
     expect(detailing.searchParams.get("service")).toBe("deep-clean-seal");
     expect(detailing.searchParams.get("promo")).toBe("WEB5");
     const ceramic = new URL(offerFor("/ceramic-coating", "minivan")!.href);
-    expect(ceramic.searchParams.get("service")).toBe("coat-3-year");
+    expect(ceramic.searchParams.get("service")).toBe(catalog.services.find((s) => s.label === "Coat 3-Year")!.id);
     expect(ceramic.searchParams.get("size")).toBe("three_row");
   });
 

@@ -5,6 +5,7 @@ import {
   AUTO_PACKAGES,
   CAR_PPF,
   CERAMIC_PACKAGES,
+  CAR_PPF_FROM,
   GLOSS_PACKAGE,
   HEADLIGHT_RESTORATION,
   RV_BUNDLES,
@@ -97,7 +98,7 @@ const CATEGORIES: Category[] = [
       {
         name: "Paint protection film",
         line: "SunTek film, partial front to full coverage",
-        price: `From ${money(minOf(CAR_PPF.map((p) => p.price)))}`,
+        price: `From ${money(CAR_PPF_FROM)}`,
         photo: ppfPhoto,
         pos: "50% 50%",
         href: "/paint-protection-film#pricing",
