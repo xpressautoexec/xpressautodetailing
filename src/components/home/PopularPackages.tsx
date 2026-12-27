@@ -56,8 +56,8 @@ const CATEGORIES: Category[] = [
     cards: [
       {
         name: "Inside & Out",
-        line: "Full interior shampoo and a hand wash, at your driveway",
-        price: `From ${money(pkg("refresh").price.sedan)}`,
+        line: "Full interior shampoo at your driveway, with an exterior hand wash if you want it",
+        price: `Interior only from ${money(pkg("refresh").interiorOnly!.price.sedan)}`,
         photo: interiorPhoto,
         href: "/detailing#packages",
       },

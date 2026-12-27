@@ -169,6 +169,7 @@ export interface AutoPackage {
   interiorOnly?: {
     /** Customer-facing name of the interior-only version; matches the Fieldd service name. */
     name: string;
+    tagline: string;
     duration: string;
     includes: string[];
     price: SizePrice;
@@ -218,6 +219,7 @@ export const AUTO_PACKAGES: AutoPackage[] = [
     book: { sedan: "xo", suv: "pU", minivan: "8G", truck: "mx" },
     interiorOnly: {
       name: "Interior Detail",
+      tagline: "For a cabin that's been lived in for a few months and needs a full clean.",
       duration: "2 hrs",
       includes: [
         "Full interior vacuum & shampoo",
@@ -251,9 +253,10 @@ export const AUTO_PACKAGES: AutoPackage[] = [
     book: { sedan: "eC", suv: "bN", minivan: "0g", truck: "Yb" },
     interiorOnly: {
       name: "Interior Deep Clean",
+      tagline: "For a Calgary winter cabin: salt on the carpets, something spilled in the back.",
       duration: "2.5–3 hrs",
       includes: [
-        "Everything in Inside & Out interior",
+        "Everything in Interior Detail",
         "Deep interior extraction",
         "Leather clean & condition",
         "Salt stain removal",
