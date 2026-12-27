@@ -3,7 +3,7 @@
  * Anything not in here that makes a claim about the business must be verified first.
  */
 
-import { PHONE, EMAIL, HOURS, FIVE_STAR_REVIEWS, SEASON_STATS, SERVICE_AREAS, MOBILE_FEE, XPRESS_PASS, PASS_TERM_MONTHS, PASS_EARLY_EXIT_FEE } from "./pricing";
+import { PHONE, EMAIL, HOURS, FIVE_STAR_REVIEWS, SEASON_STATS, SERVICE_AREAS, MOBILE_FEE_FREE_KM, MOBILE_FEE_RANGE, XPRESS_PASS, PASS_TERM_MONTHS, PASS_EARLY_EXIT_FEE } from "./pricing";
 
 /** Work truck package as shown at the top of /fleet: one truck, company or personal. */
 export const WORK_TRUCK_FLEET_COPY = {
@@ -64,7 +64,7 @@ export const GIFT_CARD_PAGE_COPY = {
 };
 
 /** One-line mobile fee note. Shown small under every price list for mobile services. */
-export const MOBILE_FEE_NOTE = `Mobile visits include a $${MOBILE_FEE} mobile service fee. No fee at our Airdrie shop, and Xpress Pass members never pay it.`;
+export const MOBILE_FEE_NOTE = `No mobile fee within ${MOBILE_FEE_FREE_KM} km of our Airdrie shop, then ${MOBILE_FEE_RANGE} by distance. No fee when you come to the shop, and Xpress Pass members never pay it.`;
 
 // ---------- XPRESS PASS ----------
 const tier = (id: "silver" | "gold") => XPRESS_PASS.find((t) => t.id === id)!;
@@ -87,7 +87,7 @@ export const PASS_COPY = {
       perks: [
         `${tier("silver").detailDiscount}% off every other detail and add-on`,
         `Priority booking within ${tier("silver").bookingWindowHrs} hours`,
-        `No $${MOBILE_FEE} mobile fee, ever`,
+        "No mobile fee, ever",
         "48-hour early access to every sale",
       ],
     },
@@ -98,13 +98,13 @@ export const PASS_COPY = {
         `${tier("gold").detailDiscount}% off every other detail and add-on`,
         `${tier("gold").protectionDiscount}% off ceramic coating, PPF and ExoShield windshield film`,
         `Priority booking within ${tier("gold").bookingWindowHrs} hours`,
-        `No $${MOBILE_FEE} mobile fee, ever`,
+        "No mobile fee, ever",
         "48-hour early access to every sale",
       ],
     },
   },
   terms: [
-    { title: `${PASS_TERM_MONTHS}-month membership, billed monthly`, body: `Card on file. Your first month is charged at sign-up. After ${PASS_TERM_MONTHS} months it continues month to month; cancel with 30 days' written notice. Leaving early costs the regular price of the included visits and items you've used, less the membership fees you've paid, with a $${PASS_EARLY_EXIT_FEE} minimum, plus GST.` },
+    { title: `${PASS_TERM_MONTHS}-month membership, billed monthly`, body: `Nothing is charged the day you join. The detail you book when you join gets one month's plan price off and counts as one of your included details. After that you make ${PASS_TERM_MONTHS - 1} monthly payments to the card you saved, the first one 30 days after that detail. After ${PASS_TERM_MONTHS} months it continues month to month; cancel with 30 days' written notice. Leaving early costs the regular price of the included visits and items you've used, less the membership fees you've paid, with a $${PASS_EARLY_EXIT_FEE} minimum, plus GST.` },
     { title: "Included visits run on your membership year", body: "Book them when it suits you, one per season works best. Unused included visits end with the membership year." },
     { title: "Winter visits", body: "From November to March, included details happen at our heated Airdrie shop, or mobile when the weather allows." },
     { title: "Add a second vehicle", body: `Put another vehicle on the same membership for $${tier("silver").secondVehicle}/month on Silver or $${tier("gold").secondVehicle}/month on Gold. It gets the full set of benefits.` },

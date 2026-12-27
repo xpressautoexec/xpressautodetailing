@@ -14,7 +14,7 @@ import { PHOTOS, CLIPS } from "@/data/photos";
 import WorkShowcase from "@/components/site/WorkShowcase";
 import PassCard from "@/components/site/PassCard";
 import skyline from "@/assets/calgary-skyline.svg";
-import { XPRESS_PASS, PASS_SIZES, PASS_TERM_MONTHS, MOBILE_FEE, hubBookUrl, passAnnualValue, passVisitsPerYear, type PassSizeId, money } from "@/data/pricing";
+import { XPRESS_PASS, PASS_SIZES, PASS_TERM_MONTHS, hubBookUrl, passAnnualValue, passVisitsPerYear, type PassSizeId, money } from "@/data/pricing";
 import { NAP, PASS_COPY } from "@/data/copy";
 import QualityProducts from "@/components/site/QualityProducts";
 import { useHubBooking } from "@/lib/hubBooking";
@@ -24,7 +24,7 @@ const [SILVER, GOLD] = XPRESS_PASS;
 const monthlyFAQs = [
   {
     q: "How does the Xpress Pass work?",
-    a: `Pick Silver or Gold for your vehicle. You pay monthly for ${PASS_TERM_MONTHS} months and get a set of included details each year, member pricing on everything else, priority booking and no mobile fee.`,
+    a: `Pick Silver or Gold for your vehicle. It's a ${PASS_TERM_MONTHS}-month membership, billed monthly. You get a set of included details each year, member pricing on everything else, priority booking and no mobile fee.`,
   },
   {
     q: "What's the difference between Silver and Gold?",
@@ -49,9 +49,9 @@ const monthlyFAQs = [
 ];
 
 const PROCESS = [
-  { title: "Choose your tier", body: `Pick Silver or Gold and your vehicle class, then call us to join. ${PASS_TERM_MONTHS}-month term, card on file.` },
+  { title: "Choose your tier", body: `Pick Silver or Gold and your vehicle class, then join while you book your first detail. Nothing is charged that day.` },
   { title: "Book your included visits", body: "Book each visit when it suits you. Members get priority booking." },
-  { title: "We come to you, or you come to us", body: `Mobile with no $${MOBILE_FEE} fee, or drop off at our heated Airdrie shop.` },
+  { title: "We come to you, or you come to us", body: "Mobile with no mobile fee, or drop off at our heated Airdrie shop." },
 ];
 
 const MonthlyPlan = () => {
@@ -163,15 +163,13 @@ const MonthlyPlan = () => {
                         <span>Regular value</span>
                       </div>
                       <ul className="divide-y divide-line">
-                        {[...value.items, { item: "mobile" as const, qty: passVisitsPerYear(plan), value: value.mobile }]
+                        {[...value.items]
                           .sort((a, b) => b.value - a.value)
                           .map((i) => (
                             <li key={i.item} className="flex items-start gap-3 py-3 text-[15px] leading-snug text-ink-2">
                               <Check className="mt-0.5 h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
                               <span className="flex-1">
-                                {i.item === "mobile"
-                                  ? `$${MOBILE_FEE} mobile fee waived on ${i.qty} visits`
-                                  : `${i.qty > 1 ? `${i.qty} ` : ""}${PASS_COPY.items[i.item]}`}
+                                {`${i.qty > 1 ? `${i.qty} ` : ""}${PASS_COPY.items[i.item]}`}
                               </span>
                               <span className="shrink-0 font-semibold tabular-nums text-ink">{money(i.value)}</span>
                             </li>
