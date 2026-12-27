@@ -70,7 +70,7 @@ const WindshieldPPF = () => (
     seo={{
       title:
         "ExoShield Windshield Protection Film Calgary",
-      description: `ExoShield GT3+ windshield protection film in Calgary from ${money(from)}, installed by a certified ExoShield installer at your home or work.`,
+      description: `ExoShield GT3+ windshield protection film in Calgary from ${money(from)}, installed by a certified ExoShield installer at our Airdrie shop.`,
       canonical: "/windshield-ppf",
       serviceName: "Windshield Protection Film",
       serviceDescription:
@@ -79,7 +79,7 @@ const WindshieldPPF = () => (
     hero={{
       eyebrow: "Certified ExoShield installer",
       title: "It pays for itself on the drive home.",
-      subtitle: `ExoShield windshield film from ${money(from)} CAD, installed at your home or work in Calgary, Airdrie and surrounding areas. A new windshield with camera recalibration runs $900 to $1,400.`,
+      subtitle: `ExoShield windshield film from ${money(from)} CAD, installed at our Airdrie shop for drivers in Calgary, Airdrie and surrounding areas. A new windshield with camera recalibration runs $900 to $1,400.`,
       image: heroImg,
       ctaType: "book",
       bookLabel: "See packages",
@@ -111,8 +111,8 @@ const WindshieldPPF = () => (
           body: "Tell us the year, make and model.",
         },
         {
-          title: "We come to you",
-          body: "Film needs a dry, sheltered spot above freezing, so in winter we'll book it in your garage or another covered space.",
+          title: "Drop it off in Airdrie",
+          body: "Film needs clean, dry air above freezing, so every install is done indoors at our shop.",
         },
         {
           title: "We fit the film",
@@ -133,7 +133,7 @@ const WindshieldPPF = () => (
     ]}
     closing={{
       title: "Protect your windshield before the next rock",
-      body: `ExoShield from ${money(from)}, installed at your home or work by a certified installer.`,
+      body: `ExoShield from ${money(from)}, installed at our Airdrie shop by a certified installer.`,
       mode: "book",
       bookLabel: BOOK_LABEL,
       bookHref: "#pricing",

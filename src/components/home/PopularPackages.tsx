@@ -5,6 +5,7 @@ import {
   AUTO_PACKAGES,
   CAR_PPF,
   CERAMIC_PACKAGES,
+  CAR_PPF_FROM,
   GLOSS_PACKAGE,
   HEADLIGHT_RESTORATION,
   RV_BUNDLES,
@@ -55,8 +56,8 @@ const CATEGORIES: Category[] = [
     cards: [
       {
         name: "Inside & Out",
-        line: "Full interior shampoo and a hand wash, at your driveway",
-        price: `From ${money(pkg("refresh").price.sedan)}`,
+        line: "Full interior shampoo at your driveway, with an exterior hand wash if you want it",
+        price: `Interior only from ${money(pkg("refresh").interiorOnly!.price.sedan)}`,
         photo: interiorPhoto,
         href: "/detailing#packages",
       },
@@ -97,7 +98,7 @@ const CATEGORIES: Category[] = [
       {
         name: "Paint protection film",
         line: "SunTek film, partial front to full coverage",
-        price: `From ${money(minOf(CAR_PPF.map((p) => p.price)))}`,
+        price: `From ${money(CAR_PPF_FROM)}`,
         photo: ppfPhoto,
         pos: "50% 50%",
         href: "/paint-protection-film#pricing",

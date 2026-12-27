@@ -16,13 +16,13 @@ describe("Xpress Pass", () => {
     expect(v.net).toBeGreaterThan(0);
   });
   it("sedan annual values", () => {
-    expect(passAnnualValue("silver", "sedan")).toMatchObject({ included: 1276, cost: 948, net: 328 });
-    expect(passAnnualValue("gold", "sedan")).toMatchObject({ included: 2542, cost: 1788, net: 754 });
+    expect(passAnnualValue("silver", "sedan")).toMatchObject({ included: 1316, cost: 948, net: 368 });
+    expect(passAnnualValue("gold", "sedan")).toMatchObject({ included: 2662, cost: 1788, net: 874 });
   });
   it("Upkeep is publicly bookable and members price off the regular rate", () => {
     const upkeep = AUTO_PACKAGES.find((p) => p.id === "maintain")!;
     expect(upkeep.memberOnly).toBeFalsy();
     const insideOut = AUTO_PACKAGES.find((p) => p.id === "refresh")!;
-    expect(memberPricesFor(insideOut, "sedan")).toEqual({ silver: 203, gold: 191 });
+    expect(memberPricesFor(insideOut, "sedan")).toEqual({ silver: 212, gold: 199 });
   });
 });

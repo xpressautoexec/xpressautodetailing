@@ -40,9 +40,9 @@ export type CoatingOption = {
 };
 
 export const COATING_TIERS: { id: CoatingTierId; title: string; years: string }[] = [
-  { id: "essential", title: "Coat 2-Year", years: "2+ years" },
-  { id: "signature", title: "Coat 3-Year", years: "3 years" },
-  { id: "elite", title: "Coat DQUARTZ", years: "5+ years" },
+  { id: "essential", title: "Coat Essential", years: "2-year coating" },
+  { id: "signature", title: "Coat Signature", years: "3-year coating" },
+  { id: "elite", title: "Coat Flagship", years: "2 layers" },
 ];
 
 export const COATING_OPTIONS: CoatingOption[] = [
@@ -108,7 +108,7 @@ export const COATING_OPTIONS: CoatingOption[] = [
     ],
     flagship: true,
     topCoat: "CQUARTZ Finest Reserve",
-    warranty: "CARPRO warranty on both layers",
+    warranty: "CARPRO warranty: 2 years on DQUARTZ, 3 on Finest Reserve",
     image: bottleDquartz,
     logo: logoDquartzPro,
   },

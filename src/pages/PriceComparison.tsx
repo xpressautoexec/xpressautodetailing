@@ -14,7 +14,7 @@ import {
   ADDONS,
   AUTO_PACKAGES,
   CERAMIC_PACKAGES,
-  CERAMIC_UPCHARGE,
+  ceramicSizeStep,
   PET_HAIR_TIERS,
   PHONE,
   MOBILE_FEE,
@@ -34,43 +34,35 @@ const range = (xs: number[]) => `${money(Math.min(...xs))} – ${money(Math.max(
 const suvRange = range(AUTO_PACKAGES.map((p) => p.price.suv - p.price.sedan));
 const rowRange = range(AUTO_PACKAGES.map((p) => p.price.minivan - p.price.sedan));
 const truckRange = range(AUTO_PACKAGES.flatMap((p) => (p.price.truck !== undefined ? [p.price.truck - p.price.sedan] : [])));
-const ceramicTruckRange = range(CERAMIC_PACKAGES.map((p) => p.prices.truck - p.prices.sedan));
 
 /** "ours" is always computed from pricing.ts. "shop" is the Calgary market range and is editorial. */
 const priceRows = [
   {
     service: `${pkg("maintain").name} (sedan)`,
     ours: money(pkg("maintain").price.sedan),
-    shop: "$120 – $180",
+    shop: "$149 – $200",
     note: `Hand wash, wheels, glass and interior tidy. ${pkg("maintain").duration}. ${upcharges("maintain")}`,
     link: "/detailing",
   },
   {
     service: `${pkg("refresh").name} (sedan)`,
     ours: money(pkg("refresh").price.sedan),
-    shop: "$220 – $320",
+    shop: "$249 – $350",
     note: `Full interior and exterior reset: shampoo, jambs, plastics dressed. ${upcharges("refresh")}`,
     link: "/detailing",
   },
   {
     service: `${pkg("showroom").name} (sedan)`,
     ours: money(pkg("showroom").price.sedan),
-    shop: "$380 – $550",
-    note: `Deep extraction, salt stain removal, leather conditioning and ceramic spray sealant. ${upcharges("showroom")}`,
-    link: "/detailing",
-  },
-  {
-    service: `${pkg("restore").name} (sedan)`,
-    ours: money(pkg("restore").price.sedan),
-    shop: "$900 – $1,400",
-    note: `${pkg("showroom").name} plus 1-step machine correction and a registered 1-year ceramic coating.`,
+    shop: "$350 – $495",
+    note: `Deep extraction, salt stain removal, leather conditioning, clay decontamination, ceramic spray sealant and an engine bay wipe-down. ${upcharges("showroom")}`,
     link: "/detailing",
   },
   {
     service: "Ceramic coating packages",
     ours: range(CERAMIC_PACKAGES.map((p) => p.price)),
-    shop: "$700 – $3,000+",
-    note: `2-year, 3-year and DQUARTZ packages with a choice of coating. ${CERAMIC_CERTIFICATIONS.join(", ")} coatings.`,
+    shop: "$699 – $1,999",
+    note: `Coat Essential, Signature and Flagship packages, machine correction included, with a choice of coating. ${CERAMIC_CERTIFICATIONS.join(", ")} coatings.`,
     link: "/ceramic-paint-correction",
   },
 ];
@@ -118,7 +110,7 @@ const shopWins = [
 const faqs = [
   {
     q: "How much does car detailing cost in Calgary?",
-    a: `Most Calgary detailers price a full interior-and-exterior detail between $220 and $400 for a sedan. Our published mobile pricing is ${money(pkg("refresh").price.sedan)} for ${pkg("refresh").name} and ${money(pkg("showroom").price.sedan)} for ${pkg("showroom").name}, with size surcharges of ${suvRange} for SUVs, ${rowRange} for 3-row vehicles and ${truckRange} for pickups.`,
+    a: `Most Calgary detailers price a full interior-and-exterior detail between $249 and $350 for a sedan. Our published mobile pricing is ${money(pkg("refresh").price.sedan)} for ${pkg("refresh").name} and ${money(pkg("showroom").price.sedan)} for ${pkg("showroom").name}, with size surcharges of ${suvRange} for SUVs, ${rowRange} for 3-row vehicles and ${truckRange} for pickups.`,
   },
   {
     q: "Is mobile detailing more expensive than a detailing shop?",
@@ -217,8 +209,8 @@ const PriceComparison = () => (
         </div>
         <p className="mt-4 text-xs text-muted-ink">
           Sedan pricing shown. Car package surcharges: SUVs {suvRange}, 3-row SUVs and minivans {rowRange}, pickups{" "}
-          {truckRange}. Ceramic coating: SUVs +{money(CERAMIC_UPCHARGE.suv)}, 3-row +{money(CERAMIC_UPCHARGE.minivan)},
-          pickups {ceramicTruckRange}.
+          {truckRange}. Ceramic coating: SUVs {ceramicSizeStep("suv")}, 3-row {ceramicSizeStep("minivan")},
+          pickups {ceramicSizeStep("truck")}.
         </p>
       </Section>
 

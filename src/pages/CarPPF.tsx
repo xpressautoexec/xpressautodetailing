@@ -11,24 +11,25 @@ import PPFCraft from "@/components/ppf/PPFCraft";
 import heroImg from "@/assets/jobs/ppf-defender-door-install.webp";
 import covPartial from "@/assets/ppf/coverage-partial.webp";
 import covFullFront from "@/assets/ppf/coverage-full-front.webp";
-import covFullFrontPlus from "@/assets/ppf/coverage-full-front-plus.webp";
+import covFullFrontPlus from "@/assets/ppf/coverage-track.webp";
 import covFull from "@/assets/ppf/coverage-full.webp";
 import covWindshield from "@/assets/ppf/coverage-windshield.webp";
 import suvPartial from "@/assets/ppf/suv/coverage-partial.webp";
 import suvFullFront from "@/assets/ppf/suv/coverage-full-front.webp";
-import suvFullFrontPlus from "@/assets/ppf/suv/coverage-full-front-plus.webp";
+import suvFullFrontPlus from "@/assets/ppf/suv/coverage-track.webp";
 import suvFull from "@/assets/ppf/suv/coverage-full.webp";
 import suvWindshield from "@/assets/ppf/suv/coverage-windshield.webp";
 import truckPartial from "@/assets/ppf/truck/coverage-partial.webp";
 import truckFullFront from "@/assets/ppf/truck/coverage-full-front.webp";
-import truckFullFrontPlus from "@/assets/ppf/truck/coverage-full-front-plus.webp";
+import truckFullFrontPlus from "@/assets/ppf/truck/coverage-track.webp";
 import truckFull from "@/assets/ppf/truck/coverage-full.webp";
 import truckWindshield from "@/assets/ppf/truck/coverage-windshield.webp";
 import exoticFull from "@/assets/ppf/exotic/coverage-full.webp";
 import {
   CAR_PPF,
   CAR_PPF_SIZES,
-  PPF_UPCHARGE,
+  CAR_PPF_FROM,
+  WINDSHIELD_WITH_PPF_OFF,
   WINDSHIELD_PPF,
   carPpfPrice,
   bookingHref,
@@ -43,7 +44,7 @@ import ProtectionProductLinks from "@/components/site/ProtectionProductLinks";
 import { packageTrackProps } from "@/lib/bookLink";
 
 const TEL = "tel:+15875004523";
-const from = Math.min(...CAR_PPF.map((p) => p.price));
+const from = CAR_PPF_FROM;
 const windshieldFrom = Math.min(...WINDSHIELD_PPF.map((t) => t.price));
 
 const faqs = [
@@ -65,11 +66,11 @@ const faqs = [
   },
   {
     q: "How long does it take?",
-    a: "Partial or Full Front is one day. Full Front + is one to two days. Full Coverage is two to three days, and the film needs a few days to fully clear.",
+    a: "Partial or Full Front is one day. Track is one to two days. Full Coverage is two to three days, and the film needs a few days to fully clear.",
   },
   {
     q: "Can you do the windshield too?",
-    a: `Yes. Windshield protection film starts at ${money(windshieldFrom)} and pairs well with a front-end package.`,
+    a: `Yes. Windshield protection film starts at ${money(windshieldFrom)} and is ${money(WINDSHIELD_WITH_PPF_OFF)} less when added to any film package.`,
   },
 ];
 
@@ -117,7 +118,7 @@ const COVERAGE: Record<CarPpfSizeId, CoverageSet> = {
 const SIZE_LABEL: Record<CarPpfSizeId, string> = {
   car: "Sedan / coupe",
   suv: "SUV",
-  truck: "Pickup",
+  truck: "3-Row / Pickup",
   exotic: "Exotic",
 };
 const PRICED_SIZES = CAR_PPF_SIZES.filter((s) => !("quoteOnly" in s));
@@ -301,7 +302,7 @@ const CarPPF = () => {
               <div
                 key={p.id}
                 id={`pkg-${p.id}`}
-                {...packageTrackProps(`ppf-${p.id}`, `PPF ${p.name}`, carPpfPrice(p.price, size))}
+                {...packageTrackProps(`ppf-${p.id}`, `PPF ${p.name}`, carPpfPrice(p, size))}
                 className={`scroll-mt-28 rounded-card ${recommended === p.id ? "ring-2 ring-electric ring-offset-2 ring-offset-canvas" : ""}`}
               >
               <PackageCard
@@ -309,11 +310,11 @@ const CarPPF = () => {
                 forWho={p.forWho}
                 includes={p.covers}
                 time={p.time}
-                price={`From ${money(carPpfPrice(p.price, size))}`}
+                price={`From ${money(carPpfPrice(p, size))}`}
                 priceNote={SIZE_LABEL[size]}
                 mostChosen={p.popular}
                 bookHref={bookingHref(`ppf:${p.id}`, p.book[size as keyof typeof p.book], { source: "car-ppf", size }) ?? undefined}
-                bookLabel={`Book ${p.name} · ${money(carPpfPrice(p.price, size))}`}
+                bookLabel={`Book ${p.name} · ${money(carPpfPrice(p, size))}`}
                 warrantyLink
                 visual={
                   <img
@@ -347,8 +348,8 @@ const CarPPF = () => {
               </p>
               <p className="mt-1 text-sm text-ink-2">
                 ExoShield GT3+ nanoceramic film for the glass, on its own or
-                added to a front-end package. Included in Full Coverage. 3-year
-                ExoShield limited warranty.
+                added to any package above for {money(WINDSHIELD_WITH_PPF_OFF)} less.
+                3-year ExoShield limited warranty.
               </p>
             </div>
             <p className="num shrink-0 text-3xl text-ink">
@@ -401,7 +402,7 @@ const CarPPF = () => {
                   <td className="py-3 pr-4 font-semibold text-ink">{p.name}</td>
                   {PRICED_SIZES.map((s) => (
                     <td key={s.id} className="num py-3 pr-4 text-lg text-ink-2">
-                      {money(carPpfPrice(p.price, s.id))}
+                      {money(carPpfPrice(p, s.id))}
                     </td>
                   ))}
                 </tr>
@@ -409,8 +410,7 @@ const CarPPF = () => {
             </tbody>
           </table>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-ink">
-            SUVs are {PPF_UPCHARGE.suvPct}% more than a sedan, pickups and large
-            SUVs {PPF_UPCHARGE.truckSuvPct}% more. Exotics and heavily modified
+            3-row and full-size SUVs are priced with pickups. Exotics and heavily modified
             bodies are quoted after we see the vehicle. Your price is confirmed
             before we start.
           </p>

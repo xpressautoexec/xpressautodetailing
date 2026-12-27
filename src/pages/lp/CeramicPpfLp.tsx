@@ -3,7 +3,7 @@ import { LpClose, LpHeading, LpHero, LpProof, LpTrust, lpCta } from "@/component
 import LpReceipts from "@/components/lp/LpReceipts";
 import QuoteForm from "@/components/QuoteForm";
 import ServiceFAQ from "@/components/ServiceFAQ";
-import { CAR_PPF, CERAMIC_PACKAGES, FIVE_STAR_REVIEWS, PPF_UPCHARGE, WINDSHIELD_PPF, money } from "@/data/pricing";
+import { CAR_PPF, CERAMIC_PACKAGES, FIVE_STAR_REVIEWS, WINDSHIELD_PPF, WINDSHIELD_WITH_PPF_OFF, carPpfPrice, money } from "@/data/pricing";
 import { LP_FILM_BRAND as FILM_BRAND, SHOP, WINDSHIELD_FILM_BRAND } from "@/data/copy";
 import small from "@/assets/lp/ceramic-640.webp";
 import large from "@/assets/lp/ceramic-1050.webp";
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Is the price on the page the price I pay?",
-    a: `Film prices are for a sedan or coupe. SUVs are ${PPF_UPCHARGE.suvPct}% more, pickups and large SUVs ${PPF_UPCHARGE.truckSuvPct}% more, and exotics are quoted individually. Your price is confirmed before we start.`,
+    a: `Film prices are for a sedan or coupe. Full Front is ${money(carPpfPrice(CAR_PPF[1], "suv"))} on an SUV and ${money(carPpfPrice(CAR_PPF[1], "truck"))} on a 3-row or pickup, and exotics are quoted individually. Your price is confirmed before we start.`,
   },
 ];
 
@@ -104,8 +104,8 @@ const CeramicPpfLp = () => (
           <Card
             title="Paint protection film"
             brand={FILM_BRAND}
-            rows={CAR_PPF.map((p) => [p.name, from(p.price), p.covers.slice(0, 2).join(", ")])}
-            note={`SUVs +${PPF_UPCHARGE.suvPct}%, pickups and large SUVs +${PPF_UPCHARGE.truckSuvPct}%. Exotics by quote.`}
+            rows={CAR_PPF.map((p) => [p.name, from(p.prices.car), p.covers.slice(0, 2).join(", ")])}
+            note={`Sedan and coupe prices. Windshield film is ${money(WINDSHIELD_WITH_PPF_OFF)} less with any package. Exotics by quote.`}
           />
           <Card
             title="Windshield film"

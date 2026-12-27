@@ -30,11 +30,19 @@ interface Props {
 /** The auto packages, priced by vehicle size. Prices come from pricing.ts only. */
 const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
   const [size, setSize] = useSizeParam();
-  /** Package ids switched to their interior-only version. */
   const recommended = useRecommendedPkg();
   const [searchParams] = useSearchParams();
+  /**
+   * Package ids showing their interior-only version. Interior only is the default (Omar, Dec 26 2026);
+   * a package recommended by the finder opens on the version it recommended (`io=1` = interior only).
+   */
   const [interior, setInterior] = useState<Record<string, boolean>>(() =>
-    recommended && searchParams.get("io") === "1" ? { [recommended]: true } : {},
+    Object.fromEntries(
+      AUTO_PACKAGES.filter((p) => p.interiorOnly).map((p) => [
+        p.id,
+        recommended === p.id ? searchParams.get("io") === "1" : true,
+      ]),
+    ),
   );
   const all = only
     ? only.map((id) => AUTO_PACKAGES.find((p) => p.id === id)!).filter(Boolean)
@@ -125,7 +133,7 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
         {packages.map((p) => {
           const io =
             p.interiorOnly && interior[p.id] ? p.interiorOnly : undefined;
-          const members = io ? undefined : memberPricesFor(p, size);
+          const members = memberPricesFor(io ? { ...p, price: io.price } : p, size);
           const price = io ? io.price[size] : p.price[size];
           const includes = io ? io.includes : p.includes;
           const bookHref = p.memberOnly
@@ -157,11 +165,13 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
               >
                 {recommended === p.id
                   ? "Recommended for you"
-                  : p.popular
-                    ? "Most chosen"
-                    : p.memberOnly
-                      ? "Members only"
-                      : ""}
+                  : io
+                    ? p.name
+                    : p.popular
+                      ? "Most chosen"
+                      : p.memberOnly
+                        ? "Members only"
+                        : ""}
               </p>
               <h3 className={`mt-1 font-heading text-2xl font-bold ${text}`}>
                 {io ? io.name : p.name}
@@ -173,8 +183,8 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
                   className={`mt-3 flex gap-1 rounded-md p-1 ${dark ? "bg-primary-foreground/10" : "border border-line"}`}
                 >
                   {[
-                    { on: false, label: "Full detail" },
                     { on: true, label: "Interior only" },
+                    { on: false, label: "Full detail" },
                   ].map((o) => {
                     const active = !!interior[p.id] === o.on;
                     return (
@@ -248,7 +258,7 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
                 </>
               )}
               <p className={`mt-4 text-sm leading-relaxed ${sub}`}>
-                {p.tagline}
+                {io ? io.tagline : p.tagline}
               </p>
 
               <ul className="mt-5 flex-1 space-y-2">

@@ -22,7 +22,7 @@ describe("package finder", () => {
     expect(r.page).toContain("io=1");
   });
 
-  it("dull or swirled paint on a full detail -> Correct & Coat", () => {
+  it("dull or swirled paint on a full detail -> Showroom Reset", () => {
     expect(recommend("sedan", "detailing", { needs: ["swirls"], scope: "both" }).pkgId).toBe("restore");
   });
 
@@ -32,7 +32,7 @@ describe("package finder", () => {
     expect(r.price).toBe(money(CERAMIC_PACKAGES.find((p) => p.id === "signature")!.prices.sedan));
   });
 
-  it("light paint, new car, 2 years -> Coat 2-Year", () => {
+  it("light paint, new car, 2 years -> Coat Essential", () => {
     expect(recommend("suv", "ceramic", { colour: "light", issues: ["unprotected"], years: "2" }).pkgId).toBe("essential");
   });
 

@@ -35,11 +35,11 @@ const detailingFAQs = [
   },
   {
     q: "How long does a detail take?",
-    a: "Upkeep is about 45 minutes, Inside & Out 2.5–3 hours, Deep Clean & Seal 3.5–4 hours, and Correct & Coat is a full 8-hour day.",
+    a: "Upkeep is about 45 minutes, Inside & Out 2.5–3 hours, Deep Clean & Seal 4–4.5 hours, and Showroom Reset is a full 8-hour day.",
   },
   {
     q: "Which package should I book?",
-    a: "If the car is generally clean, book Inside & Out. If it hasn't been detailed in a year, or there are stains, salt or pet hair, book Deep Clean & Seal. If the paint is swirled and you want it protected, book Correct & Coat.",
+    a: "If the car is generally clean, book Inside & Out. If it hasn't been detailed in a year, or there are stains, salt or pet hair, book Deep Clean & Seal. If the paint is swirled and you want it protected, book Showroom Reset.",
   },
   {
     q: "Do I have to be there?",
@@ -77,7 +77,7 @@ const Detailing = () => {
     <div className="min-h-screen bg-canvas">
       <SEO
         title="Car Detailing Calgary | Mobile Packages"
-        description="Mobile car detailing in Calgary and area, from a 45-minute Upkeep to a Correct & Coat. Published prices by vehicle size. We bring our own water and power."
+        description="Mobile car detailing in Calgary and area, from a 45-minute Upkeep to a full Showroom Reset. Published prices by vehicle size. We bring our own water and power."
         canonical="/detailing"
         jsonLd={[
           buildServiceJsonLd(

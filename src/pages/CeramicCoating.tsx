@@ -27,7 +27,7 @@ const STEPS = [
   {
     n: "01",
     title: "Book your tier",
-    body: "Pick 2-year, 3-year or DQUARTZ and your vehicle size, then book online or call. Takes two minutes.",
+    body: "Pick Essential, Signature or Flagship and your vehicle size, then book online or call. Takes two minutes.",
   },
   {
     n: "02",
@@ -44,11 +44,11 @@ const STEPS = [
 const faqs = [
   {
     q: "Which coating do I get?",
-    a: "You choose. The 2 and 3-year packages each come with two coatings at the same price. The DQUARTZ package is CARPRO DQUARTZ topped with Finest Reserve. Pick when you book or decide at drop-off once we've looked at your paint together.",
+    a: "You choose. Coat Essential and Coat Signature each come with two coatings at the same price. Coat Flagship is CARPRO DQUARTZ topped with Finest Reserve. Pick when you book or decide at drop-off once we've looked at your paint together.",
   },
   {
     q: "Is paint correction included?",
-    a: "Yes. The 2-year package includes a 1-step enhancement; the 3-year and DQUARTZ packages include a 2-step cut and polish. A coating seals in whatever is on the paint, so the correction comes first.",
+    a: "Yes. Coat Essential includes a 1-step enhancement; Coat Signature and Coat Flagship include a 2-step cut and polish. A coating seals in whatever is on the paint, so the correction comes first.",
   },
   {
     q: "Does ceramic coating stop rock chips?",
@@ -65,7 +65,7 @@ const CeramicCoating = () => (
     <div className="min-h-screen bg-canvas">
       <SEO
         title="Ceramic Coating Calgary | CARPRO, Gyeon & 3M"
-        description={`Ceramic coating in Calgary from ${money(from)}, paint correction included. 2-year, 3-year and DQUARTZ packages with CARPRO, Gyeon and 3M coatings. Book online.`}
+        description={`Ceramic coating in Calgary from ${money(from)}, paint correction included. Essential, Signature and Flagship packages with CARPRO, Gyeon and 3M coatings. Book online.`}
         canonical="/ceramic-coating"
         jsonLd={[
           buildServiceJsonLd(
@@ -115,7 +115,7 @@ const CeramicCoating = () => (
       >
         <p>
           Brake dust and road salt are the hardest things to keep off a wheel.
-          On the 3-year and DQUARTZ packages we coat the wheel faces along with
+          On Coat Signature and Coat Flagship we coat the wheel faces along with
           the paint and glass.
         </p>
         <p>

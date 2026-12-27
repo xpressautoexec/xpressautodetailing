@@ -225,7 +225,7 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
     const p = AUTO_PACKAGES.find((x) => x.id === id)!;
     const io = interior && p.interiorOnly ? p.interiorOnly : undefined;
     const why: string[] = [];
-    if (id === "restore") why.push("Machine correction takes out the dullness and swirls, then a 1-year coating protects it.");
+    if (id === "restore") why.push("Machine correction takes out the dullness and swirls, then a 1-year ceramic sealant protects it.");
     if (id === "showroom")
       why.push(
         heavy
@@ -267,8 +267,8 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
       id = "signature";
       why.push(
         dark
-          ? "Dark paint shows every swirl, and fixing scratches or fading takes a 2-step correction. Coat 3-Year is the first package with it."
-          : "Scratches and fading need a 2-step correction. Coat 3-Year is the first package with it.",
+          ? "Dark paint shows every swirl, and fixing scratches or fading takes a 2-step correction. Coat Signature is the first package with it."
+          : "Scratches and fading need a 2-step correction. Coat Signature is the first package with it.",
       );
     }
     if (id === "signature" && !why.length) why.push("2-step cut and polish, then a 3-year coating on paint, glass and wheel faces.");
@@ -296,13 +296,13 @@ export const recommend = (vehicle: FinderVehicle, service: FinderService, a: Ans
   if (service === "ppf") {
     const d = one(a, "driving");
     const id = d === "city" ? "partial-front" : d === "gravel" ? "track-pack" : d === "keeper" ? "full-vehicle" : "full-front";
-    const ppfSize: Exclude<CarPpfSizeId, "exotic"> = size === "sedan" ? "car" : size === "truck" ? "truck" : "suv";
+    const ppfSize: Exclude<CarPpfSizeId, "exotic"> = size === "sedan" ? "car" : size === "suv" ? "suv" : "truck";
     const p = CAR_PPF.find((x) => x.id === id)!;
     return {
       service,
       pkgId: id,
       name: `${p.name} PPF`,
-      price: money(carPpfPrice(p.price, ppfSize)),
+      price: money(carPpfPrice(p, ppfSize)),
       why: [p.forWho],
       extras: [],
       page: pageUrl("/paint-protection-film", { ppf: ppfSize, pkg: id }, `pkg-${id}`),

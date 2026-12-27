@@ -92,7 +92,7 @@ export const isHubBookUrl = (href: string, origin: string | null = HUB_ORIGIN_NO
 /**
  * Hub service per site package. Value = the hub's label slug ("Deep Clean & Seal" -> "deep-clean-seal"),
  * or the service id where two labels slug the same ("PPF: Full Front" and "PPF: Full Front +" both slug
- * to "ppf-full-front", so both use ids).
+ * to "ppf-full-front", so both use ids). Services renamed in Dec 2026 also use ids, so a new hub name cannot break the link.
  * Keys are "<group>:<site id>". Anything not listed here or in FIELDD_KEEP has no booking link.
  */
 export const HUB_SERVICE: Record<string, string> = {
@@ -102,11 +102,11 @@ export const HUB_SERVICE: Record<string, string> = {
   "auto:refresh:interior": "interior-detail",
   "auto:showroom": "deep-clean-seal",
   "auto:showroom:interior": "interior-deep-clean",
-  "auto:restore": "correct-coat",
+  "auto:restore": "531ff528-b3a5-4759-b605-7a71095ffbbc",
   // Ceramic (CERAMIC_PACKAGES, GLOSS_PACKAGE)
-  "ceramic:essential": "coat-2-year",
-  "ceramic:signature": "coat-3-year",
-  "ceramic:elite": "coat-dquartz",
+  "ceramic:essential": "753d33f5-f4a2-4a95-ae24-8ad30f5187ad",
+  "ceramic:signature": "0c7fd68e-a765-40f4-97b0-2352a3d0e5e2",
+  "ceramic:elite": "4915d485-3d52-483a-9f47-671dbbe60261",
   "ceramic:gloss": "gloss-enhancement",
   // Car PPF (CAR_PPF)
   "ppf:partial-front": "ppf-partial-front",
@@ -169,6 +169,7 @@ export interface AutoPackage {
   interiorOnly?: {
     /** Customer-facing name of the interior-only version; matches the Fieldd service name. */
     name: string;
+    tagline: string;
     duration: string;
     includes: string[];
     price: SizePrice;
@@ -194,10 +195,10 @@ export const AUTO_PACKAGES: AutoPackage[] = [
       "Dash & console wipe-down",
     ],
     price: {
-      sedan: 119,
-      suv: 139,
-      minivan: 149,
-      truck: 159,
+      sedan: 129,
+      suv: 149,
+      minivan: 159,
+      truck: 169,
     },
     book: { sedan: "M8", suv: "5M", minivan: "5D", truck: "Er" },
   },
@@ -214,10 +215,11 @@ export const AUTO_PACKAGES: AutoPackage[] = [
       "Exterior hand wash & dry",
       "Tire dressing",
     ],
-    price: { sedan: 239, suv: 289, minivan: 319, truck: 329 },
+    price: { sedan: 249, suv: 299, minivan: 329, truck: 349 },
     book: { sedan: "xo", suv: "pU", minivan: "8G", truck: "mx" },
     interiorOnly: {
       name: "Interior Detail",
+      tagline: "For a cabin that's been lived in for a few months and needs a full clean.",
       duration: "2 hrs",
       includes: [
         "Full interior vacuum & shampoo",
@@ -227,7 +229,7 @@ export const AUTO_PACKAGES: AutoPackage[] = [
         "Door jambs",
         "Interior glass & floor mats",
       ],
-      price: { sedan: 179, suv: 219, minivan: 239, truck: 249 },
+      price: { sedan: 189, suv: 229, minivan: 249, truck: 259 },
       book: { sedan: "G0", suv: "j0", minivan: "N7", truck: "85" },
     },
   },
@@ -235,44 +237,46 @@ export const AUTO_PACKAGES: AutoPackage[] = [
     id: "showroom",
     name: "Deep Clean & Seal",
     tagline: "For a Calgary winter car: salt on the carpets, something spilled in the back, paint unprotected.",
-    duration: "3.5–4 hrs",
+    duration: "4–4.5 hrs",
     popular: true,
     includes: [
       "Everything in Inside & Out",
       "Deep interior extraction",
       "Leather clean & condition",
       "Salt stain removal",
+      "Clay decontamination of the paint",
       "Ceramic spray sealant on all paint",
+      "Engine bay wipe-down",
       "Streak-free glass",
     ],
-    price: { sedan: 379, suv: 429, minivan: 459, truck: 479 },
+    price: { sedan: 399, suv: 449, minivan: 479, truck: 499 },
     book: { sedan: "eC", suv: "bN", minivan: "0g", truck: "Yb" },
     interiorOnly: {
       name: "Interior Deep Clean",
+      tagline: "For a Calgary winter cabin: salt on the carpets, something spilled in the back.",
       duration: "2.5–3 hrs",
       includes: [
-        "Everything in Inside & Out interior",
+        "Everything in Interior Detail",
         "Deep interior extraction",
         "Leather clean & condition",
         "Salt stain removal",
         "UV protection on interior surfaces",
         "Streak-free interior glass",
       ],
-      price: { sedan: 289, suv: 329, minivan: 349, truck: 359 },
+      price: { sedan: 299, suv: 339, minivan: 359, truck: 369 },
       book: { sedan: "Ca", suv: "wN", minivan: "ra", truck: "Gq" },
     },
   },
   {
     id: "restore",
-    name: "Correct & Coat",
-    tagline: "For someone who wants the paint corrected and protected for a full year.",
+    name: "Showroom Reset",
+    tagline: "Deep Clean & Seal plus a one-step machine polish and a one-year ceramic sealant.",
     duration: "8 hrs",
     premium: true,
     includes: [
       "Everything in Deep Clean & Seal",
-      "1-step machine paint correction",
-      "1-year ceramic coating",
-      "Coating registered",
+      "1-step machine polish",
+      "1-year ceramic sealant",
     ],
     price: { sedan: 699, suv: 779, minivan: 829, truck: 869 },
     book: { sedan: "N-", suv: "D1", minivan: "GC", truck: "Cs" },
@@ -341,8 +345,8 @@ export const CERAMIC_PACKAGES: {
     name: "Essential",
     correction: "1-step machine enhancement",
     coating: "2-year ceramic",
-    price: 799,
-    prices: { sedan: 799, suv: 949, minivan: 999, truck: 1019 },
+    price: 849,
+    prices: { sedan: 849, suv: 949, minivan: 999, truck: 1049 },
     book: { sedan: "KL", suv: "zU", minivan: "Qf", truck: "3A" },
     includes: [
       "Full decontamination wash",
@@ -359,8 +363,8 @@ export const CERAMIC_PACKAGES: {
     name: "Signature",
     correction: "2-step machine correction",
     coating: "3-year ceramic",
-    price: 1149,
-    prices: { sedan: 1149, suv: 1299, minivan: 1349, truck: 1399 },
+    price: 1299,
+    prices: { sedan: 1299, suv: 1449, minivan: 1499, truck: 1549 },
     book: { sedan: "Mk", suv: "CG", minivan: "WJ", truck: "gV" },
     popular: true,
     includes: [
@@ -375,11 +379,11 @@ export const CERAMIC_PACKAGES: {
   },
   {
     id: "elite",
-    name: "Elite",
+    name: "Flagship",
     correction: "2-step machine correction",
     coating: "DQUARTZ + Finest Reserve",
-    price: 1699,
-    prices: { sedan: 1699, suv: 1849, minivan: 1899, truck: 1949 },
+    price: 1899,
+    prices: { sedan: 1899, suv: 2049, minivan: 2099, truck: 2149 },
     book: { sedan: "YN", suv: "oy", minivan: "s6", truck: "rQ" },
     includes: [
       "Full decontamination wash",
@@ -397,7 +401,6 @@ export const CERAMIC_PACKAGES: {
 /**
  * Entry package below the coating tiers: 1-step gloss enhancement plus a 1-year ceramic spray
  * sealant on paint. A sealant, not a coating, so it stays out of CERAMIC_PACKAGES ("coating from $").
- * Non-sedan prices follow the same size steps as the 2-year coating. No Fieldd service yet: add `book` keys when there is one.
  */
 export const GLOSS_PACKAGE: {
   id: string;
@@ -412,7 +415,7 @@ export const GLOSS_PACKAGE: {
   name: "Gloss Enhancement",
   correction: "1-step gloss enhancement",
   price: 399,
-  prices: { sedan: 399, suv: 549, minivan: 599, truck: 619 },
+  prices: { sedan: 399, suv: 449, minivan: 479, truck: 499 },
   /** Fieldd booking links (Discounts > QR codes "Website - Gloss Enhancement ..."). */
   book: {
     sedan: "https://fieldd.me/q/IenkP",
@@ -428,7 +431,13 @@ export const GLOSS_PACKAGE: {
   ],
 };
 
-export const CERAMIC_UPCHARGE = { suv: 150, minivan: 200, exoticPct: 25 };
+export const CERAMIC_EXOTIC_PCT = 25;
+/** Extra over the sedan price across the coating packages, e.g. "$100 to $150". */
+export const ceramicSizeStep = (size: Exclude<VehicleSizeId, "sedan">): string => {
+  const steps = CERAMIC_PACKAGES.map((p) => p.prices[size] - p.prices.sedan);
+  const [lo, hi] = [Math.min(...steps), Math.max(...steps)];
+  return lo === hi ? money(lo) : `${money(lo)} to ${money(hi)}`;
+};
 
 // ---------- RV — À LA CARTE ----------
 /**
@@ -501,11 +510,10 @@ export const RV_BUNDLES = [
     roof: true,
     oxidation: "3-stage sand-down, then cut & polish",
     popular: true,
+    /** Includes the sand-down, which is not sold separately, so there is no list price to compare. */
     includes: ["Oxidation Removal", "Ceramic Sealant", "UV Protectant"],
-    listPrice: 93.5,
-    price: 75,
+    price: 95,
     unit: "/ft",
-    save: "20%",
   },
 ];
 
@@ -566,9 +574,9 @@ export const ADDONS = [
 ];
 
 export const PET_HAIR_TIERS = [
-  { label: "Light — surface hair, one row", price: 45 },
-  { label: "Moderate — embedded, full cabin", price: 75 },
-  { label: "Heavy — matted, seats + trunk", price: 115 },
+  { label: "Light — surface hair, one row", price: 60 },
+  { label: "Moderate — embedded, full cabin", price: 95 },
+  { label: "Heavy — matted, seats + trunk", price: 140 },
 ];
 
 // ---------- CONDITION ADJUSTMENTS (chosen by the customer at booking) ----------
@@ -736,35 +744,32 @@ export const memberPricesFor = (pkg: AutoPackage, size: VehicleSizeId): Record<P
 // ---------- CAR PPF ----------
 /**
  * Car paint protection film coverage packages (/paint-protection-film).
- * Prices are the last published car PPF prices (Sept 2026), reinstated Nov 2026. Car or small SUV base;
- * PPF_UPCHARGE applies to trucks / large SUVs and exotics.
+ * Prices per size class, from the Dec 2026 pricing review. Exotics are quoted.
  */
 /** `book`: Fieldd booking links per size (Discounts > QR codes "Website - PPF ..."). Exotic is quote only. */
 export const CAR_PPF = [
-  { id: "partial-front", book: { car: "https://fieldd.me/q/TXbFH", suv: "https://fieldd.me/q/Uy-7D", truck: "https://fieldd.me/q/nNc6m" }, name: "Partial", price: 599, time: "1 day", forWho: "Daily drivers that see city streets more than highways.", covers: ["Front bumper", "Leading half of the hood", "Leading half of the front fenders", "Mirror caps"] },
-  { id: "full-front", book: { car: "https://fieldd.me/q/Y54l-", suv: "https://fieldd.me/q/9Syk5", truck: "https://fieldd.me/q/aAQ5C" }, name: "Full Front", price: 1499, popular: true, time: "1 day", forWho: "Highway commuters and new vehicles. No seam line on the hood.", covers: ["Front bumper", "Full hood", "Full front fenders", "Headlights", "Mirror caps"] },
-  { id: "track-pack", book: { car: "https://fieldd.me/q/fzSWz", suv: "https://fieldd.me/q/fYq7-", truck: "https://fieldd.me/q/k5EKj" }, name: "Full Front +", price: 2199, time: "1–2 days", forWho: "Gravel roads, mountain trips and lowered or performance cars.", covers: ["Everything in Full Front", "A-pillars and roof leading edge", "Rocker panels"] },
-  { id: "full-vehicle", book: { car: "https://fieldd.me/q/8kkMR", suv: "https://fieldd.me/q/zvwBH", truck: "https://fieldd.me/q/N_2qQ" }, name: "Full Coverage", price: 4999, time: "2–3 days", forWho: "Collector, exotic and long-term vehicles.", covers: ["Every painted panel", "Windshield film", "Headlights and mirror caps", "Wrapped edges wherever possible"] },
+  { id: "partial-front", book: { car: "https://fieldd.me/q/TXbFH", suv: "https://fieldd.me/q/Uy-7D", truck: "https://fieldd.me/q/nNc6m" }, name: "Partial", prices: { car: 749, suv: 829, truck: 879 }, time: "1 day", forWho: "Daily drivers that see city streets more than highways.", covers: ["Front bumper", "Leading half of the hood", "Leading half of the front fenders", "Mirror caps"] },
+  { id: "full-front", book: { car: "https://fieldd.me/q/Y54l-", suv: "https://fieldd.me/q/9Syk5", truck: "https://fieldd.me/q/aAQ5C" }, name: "Full Front", prices: { car: 1499, suv: 1649, truck: 1749 }, popular: true, time: "1 day", forWho: "Highway commuters and new vehicles. No seam line on the hood.", covers: ["Front bumper", "Full hood", "Full front fenders", "Headlights", "Mirror caps", "A-pillars and roof leading edge"] },
+  { id: "track-pack", book: { car: "https://fieldd.me/q/fzSWz", suv: "https://fieldd.me/q/fYq7-", truck: "https://fieldd.me/q/k5EKj" }, name: "Track", prices: { car: 1999, suv: 2199, truck: 2299 }, time: "1–2 days", forWho: "Gravel roads, mountain trips and lowered or performance cars.", covers: ["Everything in Full Front", "Rocker panels", "Lower door impact areas", "Rear wheel impact areas", "Door cups and luggage strip"] },
+  { id: "full-vehicle", book: { car: "https://fieldd.me/q/8kkMR", suv: "https://fieldd.me/q/zvwBH", truck: "https://fieldd.me/q/N_2qQ" }, name: "Full Coverage", prices: { car: 4999, suv: 5499, truck: 5999 }, time: "2–3 days", forWho: "Collector, exotic and long-term vehicles.", covers: ["Every painted panel", "Headlights and mirror caps", "Door cups", "Wrapped edges wherever the panel allows"] },
 ];
 
-export const PPF_UPCHARGE = { suvPct: 10, truckSuvPct: 15 };
-
-/** Vehicle size classes for car PPF. Price = CAR_PPF base x (1 + pct), rounded to the nearest $X9. */
+/** Vehicle size classes for car PPF. Prices per class live on each package in CAR_PPF. */
 export const CAR_PPF_SIZES = [
-  { id: "car", label: "Sedan / Coupe", examples: "Civic, Model 3, Mazda 3, BMW 4 Series", pct: 0 },
-  { id: "suv", label: "SUV / Crossover", examples: "Audi Q5, RAV4, CR-V, Model Y", pct: PPF_UPCHARGE.suvPct },
-  { id: "truck", label: "Pickup / Large SUV", examples: "F-150, Silverado, RAM, Tahoe", pct: PPF_UPCHARGE.truckSuvPct },
+  { id: "car", label: "Sedan / Coupe", examples: "Civic, Model 3, Mazda 3, BMW 4 Series" },
+  { id: "suv", label: "SUV / Crossover", examples: "Audi Q5, RAV4, CR-V, Model Y" },
+  { id: "truck", label: "3-Row / Pickup", examples: "F-150, Silverado, RAM, Tahoe, Highlander" },
   /** Quote only: no published prices. The page recommends Full Coverage and a call for custom coverage. */
-  { id: "exotic", label: "Exotic", examples: "Ferrari, Lamborghini, McLaren, Porsche GT cars", pct: 0, quoteOnly: true },
+  { id: "exotic", label: "Exotic", examples: "Ferrari, Lamborghini, McLaren, Porsche GT cars", quoteOnly: true },
 ] as const;
 
 export type CarPpfSizeId = (typeof CAR_PPF_SIZES)[number]["id"];
 
-export const carPpfPrice = (base: number, size: CarPpfSizeId): number => {
-  const pct = CAR_PPF_SIZES.find((s) => s.id === size)?.pct ?? 0;
-  if (!pct) return base;
-  return Math.round((base * (1 + pct / 100)) / 10) * 10 - 1;
-};
+export type PricedPpfSize = Exclude<CarPpfSizeId, "exotic">;
+/** Package price for a size class. Exotics are quoted, so they fall back to the car price for sorting and tracking only. */
+export const carPpfPrice = (p: (typeof CAR_PPF)[number], size: CarPpfSizeId): number => p.prices[size === "exotic" ? "car" : size];
+/** Lowest published car PPF price. */
+export const CAR_PPF_FROM = Math.min(...CAR_PPF.map((p) => p.prices.car));
 
 // ---------- WINDSHIELD PPF ----------
 /** Windshield PPF by vehicle size. */
@@ -773,6 +778,9 @@ export const WINDSHIELD_PPF = [
   { id: "midsize", label: "Midsize SUV / Crossover", book: "l0", price: 579, installTime: "3–4 hrs", examples: "RAV4, CR-V, Tucson, Model Y, Outback" },
   { id: "fullsize", label: "Full-size SUV / Truck", book: "DL", price: 679, installTime: "3–4 hrs", examples: "F-150, Silverado, Tahoe, RAM 1500, F-250/350" },
 ];
+
+/** Off ExoShield GT3+ when it is added to any car PPF package. */
+export const WINDSHIELD_WITH_PPF_OFF = 100;
 
 // ---------- ULTRA WINDSHIELD FILM: RV AND HEAVY-DUTY ----------
 /**
