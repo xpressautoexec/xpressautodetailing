@@ -10,7 +10,6 @@ import {
   PASS_MAX_DETAIL_DISCOUNT,
   money,
   bookingHref,
-  memberPricesFor,
 } from "@/data/pricing";
 import { bookLinkProps, packageTrackProps } from "@/lib/bookLink";
 import { MOBILE_FEE_NOTE } from "@/data/copy";
@@ -133,7 +132,6 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
         {packages.map((p) => {
           const io =
             p.interiorOnly && interior[p.id] ? p.interiorOnly : undefined;
-          const members = memberPricesFor(io ? { ...p, price: io.price } : p, size);
           const price = io ? io.price[size] : p.price[size];
           const includes = io ? io.includes : p.includes;
           const bookHref = p.memberOnly
@@ -228,33 +226,9 @@ const AutoPackages = ({ dark = false, only, heading, intro }: Props) => {
                     {money(price ?? 0)}
                   </p>
                   <p className={`mt-1 text-xs ${muted}`}>
-                    {io
-                      ? "Interior only · "
-                      : members !== undefined
-                        ? "Regular price · "
-                        : ""}
+                    {io ? "Interior only · " : ""}
                     {io ? io.duration : p.duration}
                   </p>
-                  {members !== undefined && (
-                    <div
-                      className={`mt-4 flex items-center justify-between gap-3 rounded-md border px-3 py-2.5 ${
-                        dark ? "border-electric/40" : "border-electric/30"
-                      }`}
-                    >
-                      <span className="text-xs font-semibold uppercase tracking-wide text-electric">
-                        Members
-                        <span
-                          className={`ml-1.5 font-medium normal-case tracking-normal ${muted}`}
-                        >
-                          Silver {money(members.silver)}
-                        </span>
-                      </span>
-                      <span className="text-right">
-                        <span className={`block text-[11px] font-medium ${muted}`}>Gold</span>
-                        <span className="font-heading text-xl font-semibold tabular-nums text-electric">{money(members.gold)}</span>
-                      </span>
-                    </div>
-                  )}
                 </>
               )}
               <p className={`mt-4 text-sm leading-relaxed ${sub}`}>
