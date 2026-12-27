@@ -587,8 +587,16 @@ export const CONDITION_TIERS = [
 ];
 
 // ---------- MOBILE SERVICE FEE ----------
-/** Charged once per mobile visit. No fee at the Airdrie shop. Xpress Pass members never pay it. */
-export const MOBILE_FEE = 20;
+/**
+ * Charged once per mobile visit, by straight-line distance from the Airdrie shop. Same rules as the
+ * Hub (`src/lib/mobile-fee.ts` there), which decides the fee at booking. Change both together.
+ * No fee at the shop. Xpress Pass members never pay it.
+ */
+export const MOBILE_FEE_FREE_KM = 10;
+/** `beyond` applies past the last band, to the edge of the service area. */
+export const MOBILE_FEE_BANDS = { upTo: [{ km: 20, fee: 20 }, { km: 35, fee: 30 }], beyond: 40 } as const;
+/** "$20 to $40" */
+export const MOBILE_FEE_RANGE = `$${MOBILE_FEE_BANDS.upTo[0].fee} to $${MOBILE_FEE_BANDS.beyond}`;
 
 // ---------- XPRESS PASS (membership) ----------
 /**
@@ -709,7 +717,7 @@ export const passItemValue = (item: PassItemId, size: PassSizeId): number => {
   }
 };
 
-/** Included visits per year (each one skips the mobile fee). Engine bay and headlights ride along on a visit. */
+/** Included visits per year (each one has no mobile fee; its value depends on distance, so it is left out of the totals). Engine bay and headlights ride along on a visit. */
 export const passVisitsPerYear = (tier: (typeof XPRESS_PASS)[number]) =>
   tier.included.filter((i) => ["insideOut", "deepClean", "upkeep"].includes(i.item)).reduce((n, i) => n + i.qty, 0);
 
@@ -717,10 +725,9 @@ export const passVisitsPerYear = (tier: (typeof XPRESS_PASS)[number]) =>
 export const passAnnualValue = (tierId: PassTierId, size: PassSizeId) => {
   const tier = XPRESS_PASS.find((t) => t.id === tierId)!;
   const items = tier.included.map((i) => ({ ...i, value: passItemValue(i.item, size) * i.qty }));
-  const mobile = passVisitsPerYear(tier) * MOBILE_FEE;
-  const included = items.reduce((n, i) => n + i.value, 0) + mobile;
+  const included = items.reduce((n, i) => n + i.value, 0);
   const cost = tier.monthly[size] * PASS_TERM_MONTHS;
-  return { items, mobile, included, cost, net: included - cost };
+  return { items, included, cost, net: included - cost };
 };
 
 /** Lowest per-add-on discount across tiers (detailing page footnote). */
