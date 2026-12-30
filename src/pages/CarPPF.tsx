@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useRecommendedPkg } from "@/hooks/useRecommendedPkg";
 import LandingPage from "@/components/site/LandingPage";
-import { Section, SectionHeading } from "@/components/site/Section";
+import { Section, SectionHeading, cardClass } from "@/components/site/Section";
 import PackageCard from "@/components/site/PackageCard";
 import { Check, Phone } from "lucide-react";
 import { CHIP_ZONES } from "@/components/ppf/PpfCoverageMap";
@@ -28,6 +28,7 @@ import truckWindshield from "@/assets/ppf/truck/coverage-windshield.webp";
 import exoticFull from "@/assets/ppf/exotic/coverage-full.webp";
 import {
   CAR_PPF,
+  CAR_PPF_ADDONS,
   CAR_PPF_SIZES,
   CAR_PPF_FROM,
   WINDSHIELD_WITH_PPF_OFF,
@@ -45,6 +46,9 @@ import ProtectionProductLinks from "@/components/site/ProtectionProductLinks";
 import { packageTrackProps } from "@/lib/bookLink";
 
 const TEL = "tel:+15875004523";
+/** "A", "A and B", "A, B and C". */
+const joinNames = (names: string[]) =>
+  names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 const from = CAR_PPF_FROM;
 const windshieldFrom = Math.min(...WINDSHIELD_PPF.map((t) => t.price));
 
@@ -415,6 +419,31 @@ const CarPPF = () => {
             bodies are quoted after we see the vehicle. Your price is confirmed
             before we start.
           </p>
+        </div>
+
+        <div className="mt-14" id="add-ons">
+          <h3 className="font-heading text-xl font-bold text-ink">Add-ons</h3>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-ink">
+            Protect one more area while the car is in the shop.
+          </p>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {CAR_PPF_ADDONS.map((a) => (
+              <li key={a.id} className={`${cardClass} flex items-start justify-between gap-5 p-5`}>
+                <div>
+                  <p className="font-semibold text-ink">{a.name}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-2">{a.body}</p>
+                  <p className="mt-2 text-xs text-muted-ink">
+                    Already part of{" "}
+                    {joinNames(a.includedIn.map((id) => CAR_PPF.find((p) => p.id === id)?.name ?? ""))}
+                    .
+                  </p>
+                </div>
+                <span className="shrink-0 font-heading text-xl font-semibold tabular-nums text-ink">
+                  {money(a.price)}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
