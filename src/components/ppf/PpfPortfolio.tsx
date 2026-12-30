@@ -80,8 +80,7 @@ const PpfPortfolio = () => {
   return (
     <Section id={SECTION_ID}>
       <SectionHeading
-        eyebrow="Portfolio"
-        title="Recent film installs"
+        title="Portfolio"
         intro="Pick a make, then a project, to see the finished edges up close."
       />
 
