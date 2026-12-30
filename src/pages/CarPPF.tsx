@@ -8,6 +8,7 @@ import PackageCard from "@/components/site/PackageCard";
 import { Check, Phone } from "lucide-react";
 import { CHIP_ZONES } from "@/components/ppf/PpfCoverageMap";
 import PPFCraft from "@/components/ppf/PPFCraft";
+import PpfPortfolio from "@/components/ppf/PpfPortfolio";
 import heroImg from "@/assets/jobs/ppf-defender-door-install.webp";
 import covPartial from "@/assets/ppf/coverage-partial.webp";
 import covFullFront from "@/assets/ppf/coverage-full-front.webp";
@@ -416,6 +417,8 @@ const CarPPF = () => {
           </p>
         </div>
       </Section>
+
+      <PpfPortfolio />
 
       <Section id="warranty">
         <SectionHeading title="Backed by SunTek for up to 12 years" />
