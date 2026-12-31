@@ -533,14 +533,15 @@ export const RV_FLEET = [
 ];
 
 // ---------- MARINE ----------
+// Raised about 25% across the board, owner-approved 31 Dec 2026.
 export const MARINE_SERVICES = [
-  { name: "Wash & Wax", price: 12, unit: "/ft" },
-  { name: "Interior Detail", price: 18, unit: "/ft" },
-  { name: "Exterior Polish & Seal", price: 28, unit: "/ft" },
-  { name: "Full Interior + Exterior", price: 42, unit: "/ft" },
-  { name: "Marine Ceramic Coating", price: 55, unit: "/ft" },
-  { name: "Aluminum Pontoon Acid Restoration", price: 300, unit: "/side" },
-  { name: "Interior Seat Ceramic Coating", price: 650, unit: "+" },
+  { name: "Wash & Wax", price: 15, unit: "/ft" },
+  { name: "Interior Detail", price: 22, unit: "/ft" },
+  { name: "Exterior Polish & Seal", price: 35, unit: "/ft" },
+  { name: "Full Interior + Exterior", price: 52, unit: "/ft" },
+  { name: "Marine Ceramic Coating", price: 69, unit: "/ft" },
+  { name: "Aluminum Pontoon Acid Restoration", price: 375, unit: "/side" },
+  { name: "Interior Seat Ceramic Coating", price: 795, unit: "+" },
 ];
 
 // ---------- HEADLIGHT RESTORATION ----------
