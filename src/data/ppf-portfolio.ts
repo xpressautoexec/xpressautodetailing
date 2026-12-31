@@ -146,6 +146,7 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
           photo(DEFENDER, "defender-04", "Rear three-quarter"),
           photo(DEFENDER, "defender-02", "Film going on the door"),
           photo(DEFENDER, "defender-05", "Door after install"),
+          clip(DEFENDER, "defender-clip-door-gloss", "Door finish after install"),
         ],
       },
     ],
