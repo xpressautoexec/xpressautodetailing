@@ -33,7 +33,7 @@ export type PortfolioProject = {
   /** URL slug and asset folder name, e.g. "bmw-x5". */
   slug: string;
   /** Package id in CAR_PPF, for linking the coverage to its price card. */
-  coverageId: (typeof CAR_PPF)[number]["id"];
+  coverageId?: (typeof CAR_PPF)[number]["id"];
   /** Model name, shown after the make. */
   title: string;
   /** Coverage level, named from pricing.ts. */
@@ -45,7 +45,8 @@ export type PortfolioProject = {
 export type PortfolioMake = {
   id: string;
   name: string;
-  logo: string;
+  /** Make mark; the make's initials are shown when there is none on file. */
+  logo?: string;
   projects: PortfolioProject[];
 };
 
@@ -68,6 +69,7 @@ const coverage = (id: (typeof CAR_PPF)[number]["id"]) =>
 
 const X5 = "bmw-x5";
 const URUS = "lamborghini-urus";
+const DEFENDER = "land-rover-defender";
 
 export const PPF_PORTFOLIO: PortfolioMake[] = [
   {
@@ -125,6 +127,20 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
           photo(URUS, "urus-05", "Panel edge"),
           photo(URUS, "urus-02", "Lamborghini script"),
         ],
+      },
+    ],
+  },
+  {
+    id: "land-rover",
+    name: "Land Rover",
+    projects: [
+      {
+        id: "defender",
+        slug: DEFENDER,
+        title: "Defender",
+        coverage: "Paint protection film",
+        cover: file(`${DEFENDER}/defender-01.webp`),
+        items: [photo(DEFENDER, "defender-01", "Front end and fender"), photo(DEFENDER, "defender-02", "Film going on the door")],
       },
     ],
   },

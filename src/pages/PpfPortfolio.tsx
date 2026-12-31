@@ -68,7 +68,7 @@ const PpfPortfolio = () => {
               return (
                 <li key={m.id}>
                   <button type="button" onClick={() => setMakeId(m.id)} aria-pressed={on} className={`${tileBase} ${on ? tileOn : tileOff}`}>
-                    <MakeMark logo={m.logo} className="h-10 w-10 sm:h-12 sm:w-12" />
+                    <MakeMark logo={m.logo} name={m.name} className="h-10 w-10 sm:h-12 sm:w-12" />
                     <span className="font-heading text-sm font-semibold leading-tight sm:text-base">{m.name}</span>
                     <span className={`text-xs ${on ? "text-primary-foreground/70" : "text-muted-ink"}`}>{projectCountLabel(m.projects.length)}</span>
                   </button>

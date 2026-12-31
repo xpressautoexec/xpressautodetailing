@@ -15,7 +15,18 @@ import {
 } from "@/data/ppf-portfolio";
 
 /** A make's mark, tinted with the current text colour. */
-export const MakeMark = ({ logo, className = "" }: { logo: string; className?: string }) => (
+export const MakeMark = ({ logo, name, className = "" }: { logo?: string; name: string; className?: string }) =>
+  !logo ? (
+    // No mark on file for this make yet: its initials stand in.
+    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-full border-2 border-current font-heading text-[11px] font-bold leading-none tracking-tight ${className}`}>
+      {name
+        .split(/\s+/)
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase()}
+    </span>
+  ) : (
   <span
     aria-hidden
     className={`inline-block shrink-0 bg-current ${className}`}
@@ -30,7 +41,7 @@ export const MakeMark = ({ logo, className = "" }: { logo: string; className?: s
       WebkitMaskPosition: "center",
     }}
   />
-);
+  );
 
 /** One project: three of its photos side by side, uncropped portrait, with the make, model and coverage. */
 export const ProjectCard = ({ entry }: { entry: PortfolioEntry }) => {
@@ -43,9 +54,9 @@ export const ProjectCard = ({ entry }: { entry: PortfolioEntry }) => {
       to={projectPath(project.slug)}
       className={`${cardClass} group block overflow-hidden transition-colors hover:border-ink focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric`}
     >
-      <span className="relative grid grid-cols-3 gap-px bg-line">
+      <span className="relative grid gap-px bg-line" style={{ gridTemplateColumns: `repeat(${strip.length}, minmax(0, 1fr))` }}>
         {strip.map((it, i) => (
-          <span key={it.src} className="block aspect-[3/4] overflow-hidden bg-tint">
+          <span key={it.src} className={`block overflow-hidden bg-tint ${strip.length === 2 ? "aspect-[9/8]" : "aspect-[3/4]"}`}>
             <img
               src={it.thumb}
               alt={i === 0 ? `${name} with ${project.coverage}` : ""}
@@ -63,7 +74,7 @@ export const ProjectCard = ({ entry }: { entry: PortfolioEntry }) => {
         )}
       </span>
       <span className="flex items-center gap-4 p-5 sm:p-6">
-        <MakeMark logo={make.logo} className="h-10 w-10 text-ink" />
+        <MakeMark logo={make.logo} name={make.name} className="h-10 w-10 text-ink" />
         <span className="min-w-0 flex-1">
           <span className="block font-heading text-xl font-bold text-ink sm:text-2xl">{name}</span>
           <span className="mt-1 block text-sm text-ink-2">

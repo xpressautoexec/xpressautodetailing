@@ -49,7 +49,7 @@ const PpfProject = () => {
           openings={false}
           eyebrow={
             <span className="inline-flex items-center gap-2.5">
-              <MakeMark logo={make.logo} className="h-6 w-6" />
+              <MakeMark logo={make.logo} name={make.name} className="h-6 w-6" />
               {make.name} · PPF portfolio
             </span>
           }
@@ -59,8 +59,8 @@ const PpfProject = () => {
           imageAlt={`${name} with ${project.coverage}`}
           imagePosition="50% 40%"
           ctaType="call"
-          bookHref={`/paint-protection-film#pkg-${project.coverageId}`}
-          bookLabel={`See ${project.coverage} pricing`}
+          bookHref={project.coverageId ? `/paint-protection-film#pkg-${project.coverageId}` : "/paint-protection-film#pricing"}
+          bookLabel={project.coverageId ? `See ${project.coverage} pricing` : "See coverage and prices"}
         />
 
         <Section id="photos">
