@@ -3,7 +3,7 @@
  * Anything not in here that makes a claim about the business must be verified first.
  */
 
-import { PHONE, EMAIL, HOURS, FIVE_STAR_REVIEWS, SEASON_STATS, SERVICE_AREAS, MOBILE_FEE_FREE_KM, MOBILE_FEE_RANGE, XPRESS_PASS, PASS_TERM_MONTHS, PASS_EARLY_EXIT_FEE } from "./pricing";
+import { PHONE, EMAIL, HOURS, FIVE_STAR_REVIEWS, SEASON_STATS, SERVICE_AREAS, XPRESS_PASS, PASS_TERM_MONTHS, PASS_EARLY_EXIT_FEE } from "./pricing";
 
 /** Work truck package as shown at the top of /fleet: one truck, company or personal. */
 export const WORK_TRUCK_FLEET_COPY = {
@@ -64,7 +64,7 @@ export const GIFT_CARD_PAGE_COPY = {
 };
 
 /** One-line mobile fee note. Shown small under every price list for mobile services. */
-export const MOBILE_FEE_NOTE = `No mobile fee within ${MOBILE_FEE_FREE_KM} km of our Airdrie shop, then ${MOBILE_FEE_RANGE} by distance. No fee when you come to the shop, and Xpress Pass members never pay it.`;
+export const MOBILE_FEE_NOTE = "Mobile visits may include a small travel fee depending on your address, shown upfront when you book. Always $0 at our Airdrie shop and for Xpress Pass members.";
 
 // ---------- XPRESS PASS ----------
 const tier = (id: "silver" | "gold") => XPRESS_PASS.find((t) => t.id === id)!;

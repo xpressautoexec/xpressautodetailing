@@ -132,7 +132,7 @@ const TermsOfService = () => (
             <div>
               <h2 className="font-heading text-xl font-semibold text-ink mb-3">9. Marine, Pontoon, RV & Trailer Services</h2>
               <p className="mb-2">Pricing for marine, pontoon, RV, and trailer services is typically quoted by length (per foot), per side, or per unit as specified in the estimator. Final invoices are calculated on measured length and confirmed scope at the time of service.</p>
-              <p className="mb-2">{MOBILE_FEE_NOTE} Distance is measured in a straight line from the shop, and the fee for your address is shown before you book. It applies once per mobile visit, including car detailing.</p>
+              <p className="mb-2">{MOBILE_FEE_NOTE} Any applicable travel fee is calculated by distance from our shop and applies once per mobile visit, including car detailing.</p>
               <p>Aluminum pontoon restoration, oxidation removal, and decal restoration are cosmetic services. Results depend on substrate condition and are not guaranteed to remove all oxidation, staining, or pre-existing damage.</p>
             </div>
 

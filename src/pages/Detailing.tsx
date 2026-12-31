@@ -21,7 +21,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import HubBookingInline from "@/components/site/HubBookingInline";
 import completeHero from "@/assets/jobs/hero-detailing.webp";
 import WorkShowcase from "@/components/site/WorkShowcase";
-import { AUTO_PACKAGES, MOBILE_FEE_FREE_KM, MOBILE_FEE_RANGE, PASS_MIN_DETAIL_DISCOUNT, PASS_MAX_DETAIL_DISCOUNT } from "@/data/pricing";
+import { AUTO_PACKAGES, PASS_MIN_DETAIL_DISCOUNT, PASS_MAX_DETAIL_DISCOUNT } from "@/data/pricing";
 import QualityProducts from "@/components/site/QualityProducts";
 import WorkMosaic from "@/components/site/WorkMosaic";
 import { DETAILING_FEATURE } from "@/data/photos";
@@ -104,7 +104,7 @@ const Detailing = () => {
       <Section id="packages">
         <AutoPackages
           heading="Detailing packages"
-          intro={`Pick your vehicle size and the prices update. Prices are before tax. There is no mobile fee within ${MOBILE_FEE_FREE_KM} km of our Airdrie shop, then ${MOBILE_FEE_RANGE} by distance.`}
+          intro="Pick your vehicle size and the prices update. Prices are before tax, and any mobile travel fee for your address is shown upfront when you book."
         />
         <PackageCompare />
       </Section>

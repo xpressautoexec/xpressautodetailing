@@ -17,8 +17,6 @@ import {
   ceramicSizeStep,
   PET_HAIR_TIERS,
   PHONE,
-  MOBILE_FEE_BANDS,
-  MOBILE_FEE_FREE_KM,
   money,
 } from "@/data/pricing";
 import { CERAMIC_CERTIFICATIONS, NAP, SERVICE_AREA_SENTENCE } from "@/data/copy";
@@ -131,7 +129,7 @@ const faqs = [
   },
   {
     q: "Do you charge extra to travel in Calgary?",
-    a: `We come to you across ${SERVICE_AREA_SENTENCE}. There's no mobile fee within ${MOBILE_FEE_FREE_KM} km of our Airdrie shop. Past that it's $${MOBILE_FEE_BANDS.upTo[0].fee} up to ${MOBILE_FEE_BANDS.upTo[0].km} km, $${MOBILE_FEE_BANDS.upTo[1].fee} up to ${MOBILE_FEE_BANDS.upTo[1].km} km and $${MOBILE_FEE_BANDS.beyond} beyond, measured in a straight line. You see the fee for your address before you book, and Xpress Pass members never pay it. Call ${PHONE} if you're further out and we'll confirm before booking.`,
+    a: `We come to you across ${SERVICE_AREA_SENTENCE}. Nearby visits have no mobile fee, and farther addresses carry a small travel fee based on distance — you'll always see the exact amount for your address upfront before you confirm. Drop-offs at our Airdrie shop and Xpress Pass visits never have a mobile fee. Call ${PHONE} if you're outside our usual area and we'll confirm before booking.`,
   },
 ];
 
