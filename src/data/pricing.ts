@@ -761,6 +761,27 @@ export const CAR_PPF = [
   { id: "full-vehicle", book: { car: "https://fieldd.me/q/8kkMR", suv: "https://fieldd.me/q/zvwBH", truck: "https://fieldd.me/q/N_2qQ" }, name: "Full Coverage", prices: { car: 4999, suv: 5499, truck: 5999 }, time: "2–3 days", forWho: "Collector, exotic and long-term vehicles.", covers: ["Every painted panel", "Headlights and mirror caps", "Door cups", "Wrapped edges wherever the panel allows"] },
 ];
 
+/**
+ * Film add-ons for a single area. `includedIn` lists the CAR_PPF packages that already cover it.
+ * Headlights match the hub's "Headlight PPF (pair)" add-on.
+ */
+export const CAR_PPF_ADDONS = [
+  {
+    id: "headlights",
+    name: "Headlight PPF (pair)",
+    price: 149,
+    body: "Clear film over both headlight lenses to guard against rock chips and pitting.",
+    includedIn: ["full-front", "track-pack", "full-vehicle"],
+  },
+  {
+    id: "door-cups",
+    name: "Door cup PPF (set of 4)",
+    price: 99,
+    body: "Film behind each door handle, where rings, keys and fingernails mark the paint.",
+    includedIn: ["track-pack", "full-vehicle"],
+  },
+] as const;
+
 /** Vehicle size classes for car PPF. Prices per class live on each package in CAR_PPF. */
 export const CAR_PPF_SIZES = [
   { id: "car", label: "Sedan / Coupe", examples: "Civic, Model 3, Mazda 3, BMW 4 Series" },
