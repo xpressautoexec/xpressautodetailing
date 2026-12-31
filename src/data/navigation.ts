@@ -88,6 +88,7 @@ export const MEGA_NAV: NavGroup[] = [
         title: "Paint protection film",
         href: "/paint-protection-film",
         links: [
+          { label: "PPF portfolio", href: "/paint-protection-film/portfolio" },
           { label: "SunTek PPF", href: "/paint-protection-film/suntek" },
           { label: "ExoShield windshield film", href: "/windshield-ppf" },
           { label: "RV PPF", href: "/rv-trailer/ppf" },
@@ -188,6 +189,7 @@ export const PROTECTION_LINKS: SiteLink[] = [
   { label: "Paint correction", href: "/paint-correction" },
   { label: "Paint protection film", href: "/paint-protection-film" },
   { label: "SunTek PPF", href: "/paint-protection-film/suntek" },
+  { label: "PPF portfolio", href: "/paint-protection-film/portfolio" },
   { label: "Ceramic coating", href: "/ceramic-coating" },
   { label: "CARPRO DQUARTZ", href: "/ceramic-coating/carpro-dquartz" },
   { label: "ExoShield windshield film", href: "/windshield-ppf" },

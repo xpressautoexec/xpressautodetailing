@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import LandingPage from "@/components/site/LandingPage";
+import { PortfolioTeaser } from "@/components/ppf/PortfolioParts";
 import { Section, SectionHeading } from "@/components/site/Section";
 import heroImg from "@/assets/windshield-ppf-hero.jpg";
 import {
@@ -251,6 +252,8 @@ const WindshieldPPF = () => (
       <SectionHeading title="Backed by ExoShield, registered by us" />
       <ManufacturerWarranty brand="exoshield" />
     </Section>
+
+    <PortfolioTeaser compact />
 
     <PPFCraft
       film="ExoShield film"

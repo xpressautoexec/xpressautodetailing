@@ -17,6 +17,7 @@ import { Check, Minus } from "lucide-react";
 import rvPPFHero from "@/assets/jobs/hero-rv-ppf.webp";
 import { PHOTOS } from "@/data/photos";
 import WorkShowcase from "@/components/site/WorkShowcase";
+import { PortfolioTeaser } from "@/components/ppf/PortfolioParts";
 import { RV_PPF, money } from "@/data/pricing";
 import { FILM_BRAND, NAP } from "@/data/copy";
 import { IS_3M_CERTIFIED } from "@/config/site";
@@ -246,6 +247,8 @@ const RVPPF = () => (
         photos={PHOTOS.rv}
         tone="surface"
       />
+
+      <PortfolioTeaser tone="canvas" />
 
       <PPFCraft />
 

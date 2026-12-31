@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Expand } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
 import Navbar from "@/components/Navbar";
@@ -13,6 +13,8 @@ import SEO from "@/components/SEO";
 import ScrollRail from "@/components/site/ScrollRail";
 import JobReceipts from "@/components/site/JobReceipts";
 import Lightbox from "@/components/site/Lightbox";
+import { PortfolioTeaser } from "@/components/ppf/PortfolioParts";
+import { PPF_PORTFOLIO_PATH } from "@/data/ppf-portfolio";
 import { VideoReel } from "@/components/site/VideoReel";
 import { PHOTOS, CLIPS, type Photo, type PhotoCategory } from "@/data/photos";
 import { JOB_CATEGORIES, type JobCategory } from "@/data/jobs";
@@ -157,6 +159,9 @@ const Gallery = () => {
                 );
               })}
             </ul>
+            <Link to={PPF_PORTFOLIO_PATH} className="shrink-0 text-sm font-semibold text-action hover:underline hover:underline-offset-4">
+              PPF portfolio
+            </Link>
             <a href="#videos" className="hidden shrink-0 text-sm font-semibold text-ink-2 hover:text-electric sm:block">
               Videos
             </a>
@@ -230,6 +235,8 @@ const Gallery = () => {
             ))}
           </div>
         </Section>
+
+        <PortfolioTeaser />
 
         {/* What's in the gallery */}
         <Section>

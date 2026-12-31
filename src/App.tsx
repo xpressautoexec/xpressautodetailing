@@ -87,6 +87,8 @@ const CancellationPolicyPage = lazyPage(
   () => import("./pages/CancellationPolicyPage"),
 );
 const SunTekPPF = lazyPage(() => import("./pages/brand/SunTekPPF"));
+const PpfPortfolio = lazyPage(() => import("./pages/PpfPortfolio"));
+const PpfProject = lazyPage(() => import("./pages/PpfProject"));
 const DQuartz = lazyPage(() => import("./pages/brand/DQuartz"));
 
 const queryClient = new QueryClient();
@@ -197,6 +199,8 @@ export const AnimatedRoutes = () => {
           <Route path="/windshield-ppf" element={<WindshieldPPF />} />
           <Route path="/paint-protection-film" element={<CarPPF />} />
           <Route path="/paint-protection-film/suntek" element={<SunTekPPF />} />
+          <Route path="/paint-protection-film/portfolio" element={<PpfPortfolio />} />
+          <Route path="/paint-protection-film/portfolio/:project" element={<PpfProject />} />
           <Route
             path="/paint-protection-film/llumar"
             element={<Navigate to="/paint-protection-film/suntek" replace />}
@@ -319,6 +323,8 @@ const PRELOAD: [string, { preload: () => Promise<unknown> }][] = [
   ["/windshield-ppf", WindshieldPPF],
   ["/paint-protection-film", CarPPF],
   ["/paint-protection-film/suntek", SunTekPPF],
+  ["/paint-protection-film/portfolio", PpfPortfolio],
+  ["/paint-protection-film/portfolio/:project", PpfProject],
   ["/ceramic-coating/carpro-dquartz", DQuartz],
   ["/marine", MarineDetailing],
   ["/calgary-detailing-price-comparison", PriceComparison],
