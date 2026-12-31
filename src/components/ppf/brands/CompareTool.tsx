@@ -234,7 +234,7 @@ export const PriorityPicker = () => {
         {PRIORITIES.filter((p) => picked.includes(p.id)).map((p) => (
           <div key={p.id} className="rounded-card border border-line bg-surface p-6">
             <p className="eyebrow">{p.label}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-3 flex min-h-[2.25rem] flex-wrap items-center gap-x-6 gap-y-3">
               {p.brands.map((b) => (
                 <BrandMark key={b} id={b} className="h-5" />
               ))}

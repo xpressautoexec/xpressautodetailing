@@ -15,11 +15,12 @@ import { BrandCards, BrandMark, PpfWarrantyCompare, TierDots } from "@/component
 import { quoteWith } from "@/lib/ppfPick";
 import CompareTool, { PriorityPicker } from "@/components/ppf/brands/CompareTool";
 import FilmFinder from "@/components/ppf/brands/FilmFinder";
+import PriceTable from "@/components/ppf/brands/PriceTable";
 import { PortfolioTeaser } from "@/components/ppf/PortfolioParts";
 import { BRAND_FAQS, COLOUR_COMPARE, COMPARE_PATH, PPF_BRANDS, brandById } from "@/data/ppf-brands";
-import { CAR_PPF, CAR_PPF_FROM, money } from "@/data/pricing";
+import { CAR_PPF_FROM, money } from "@/data/pricing";
 import { FILM_CUT_SYSTEM } from "@/data/copy";
-import heroImg from "@/assets/portfolio/ppf/lamborghini-urus/urus-07.webp";
+import heroImg from "@/assets/portfolio/ppf/lamborghini-urus/urus-08.webp";
 
 const DESCRIPTION =
   "Compare The Vault, SunTek and STEK paint protection film in Calgary and Airdrie: warranty, finish, colour options and price level, with a film finder and quotes for your vehicle.";
@@ -63,8 +64,8 @@ const ComparePpfBrands = () => (
         title="Compare PPF Brands"
         subtitle="Three exceptional film brands. Different strengths. Find the protection that fits your vehicle, your priorities and your budget."
         image={heroImg}
-        imageAlt="Blue Lamborghini Urus front end with paint protection film"
-        imagePosition="50% 35%"
+        imageAlt="Blue Lamborghini Urus side vent with the Italian flag badge, under paint protection film"
+        imagePosition="50% 45%"
         ctaType="call"
         quoteHref="#quote"
         bookHref="/paint-protection-film#pricing"
@@ -72,7 +73,7 @@ const ComparePpfBrands = () => (
       >
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           {PPF_BRANDS.map((b) => (
-            <BrandMark key={b.id} id={b.id} className="h-6" />
+            <BrandMark key={b.id} id={b.id} className="h-5" />
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -111,10 +112,10 @@ const ComparePpfBrands = () => (
       <Section id="brands">
         <SectionHeading title="Explore each brand" intro="What each film is, where it is strongest and what to weigh before choosing it." />
         <div className="space-y-6">
-          {PPF_BRANDS.map((b) => (
+          {PPF_BRANDS.filter((b) => b.explore).map((b) => (
             <article key={b.id} id={`brand-${b.id}`} className={`${cardClass} scroll-mt-28 p-6 sm:p-8`}>
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <h3 className="flex h-9 items-center">
+                <h3 className="flex h-11 items-center">
                   <BrandMark id={b.id} className="h-7" />
                 </h3>
                 <TierDots tier={b.tier} label={b.tierLabel} />
@@ -271,53 +272,14 @@ const ComparePpfBrands = () => (
       <Section tone="surface" id="pricing">
         <SectionHeading
           title="Coverage and pricing"
-          intro="The four coverage levels are the same for every film. SunTek packages have published prices; The Vault and STEK are quoted for your vehicle."
+          intro="The four coverage levels are the same for every film. Pick your vehicle size to see each coverage priced in all three brands."
           action={
             <Link to="/paint-protection-film#pricing" className={`${textLink} inline-flex items-center gap-1.5 text-sm`}>
               See what each coverage includes <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           }
         />
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left text-[15px]">
-            <caption className="sr-only">Coverage level by film brand, sedan or coupe, before GST</caption>
-            <thead>
-              <tr className="border-b-2 border-ink text-sm">
-                <th className="py-3 pr-4 font-semibold text-ink">Coverage</th>
-                {PPF_BRANDS.map((b) => (
-                  <th key={b.id} className="py-3 pr-4">
-                    <BrandMark id={b.id} className="h-5" />
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {CAR_PPF.map((p) => (
-                <tr key={p.id} className="border-b border-line">
-                  <th scope="row" className="py-4 pr-4 font-semibold text-ink">
-                    {p.name}
-                  </th>
-                  {PPF_BRANDS.map((b) => (
-                    <td key={b.id} className="py-4 pr-4 text-ink-2">
-                      {b.priced ? (
-                        <span className="num text-ink">From {money(p.prices.car)}</span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => quoteWith(b, "pricing_table", { coverage: p.name })}
-                          className="font-semibold text-action hover:underline hover:underline-offset-4"
-                        >
-                          Request a quote
-                        </button>
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-sm text-muted-ink">Sedan and coupe prices, before GST. SUVs, pickups and exotics are priced on the paint protection film page.</p>
+        <PriceTable />
       </Section>
 
       <Section id="warranty">

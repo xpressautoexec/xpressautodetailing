@@ -7,11 +7,11 @@
  *  - Only state a figure that is on the manufacturer's own page or data sheet (`source`). Where a
  *    figure is not confirmed yet, use the wording in UNCONFIRMED and leave the number out.
  *  - Supplier names, costs and margins never go in this file: it ships to the browser.
- *  - Prices are never written here. SunTek package prices come from CAR_PPF in pricing.ts; the
- *    other brands are quote-only until the owner approves prices.
+ *  - Prices are never written here. Package prices for all three brands come from pricing.ts
+ *    (CAR_PPF for SunTek, CAR_PPF_BRAND_PRICES for the others).
  *  - "Authorized installer" is only claimed where `authorized` is true.
  */
-import { CAR_PPF, type CarPpfSizeId } from "@/data/pricing";
+import { CAR_PPF, carPpfBrandFrom, carPpfBrandPrice, type CarPpfPricedSize } from "@/data/pricing";
 
 export type BrandId = "vault" | "suntek" | "stek";
 export type FilmLine = "clear" | "matte" | "colour";
@@ -48,8 +48,12 @@ export type PpfBrand = {
   warrantySummary: string;
   /** True only where Xpress holds the manufacturer's installer authorization. */
   authorized: boolean;
-  /** Published package prices exist (SunTek). The others are quoted. */
+  /** Package prices are published for this brand. Set false to show "Request a quote" instead. */
   priced: boolean;
+  /** Our own label: shown with an "our own brand" line. */
+  own?: boolean;
+  /** Has an "Explore" button and a detailed section on the comparison page. */
+  explore: boolean;
   intro: string[];
   technologies: string[];
   limits: string[];
@@ -67,13 +71,15 @@ export const PPF_BRANDS: PpfBrand[] = [
     badge: "Best for value and customization",
     headline: "More coverage. More colour. Exceptional value.",
     blurb:
-      "Protect more of your vehicle for your budget, or change its look completely with a wide range of colours and finishes.",
+      "The Vault is our own brand of film. Protect more of your vehicle for your budget, or change its look completely with a wide range of colours and finishes.",
     highlights: ["8 to 10-year warranty options", "100+ colour options", "Affordable full-body protection", "Clear and colour film"],
     idealFor: "Daily drivers on a budget, full-body coverage, colour changes and owners protecting more than one vehicle.",
     finishes: "Gloss, matte, satin and colour",
     warrantySummary: "8 to 10 years, depending on the film",
     authorized: false,
-    priced: false,
+    priced: true,
+    own: true,
+    explore: false,
     intro: [
       "The Vault is our own film label. It gives you quality self-healing protection at a lower film cost, so the same budget covers more panels.",
       "It is also our widest colour range, which makes it a strong alternative to a vinyl wrap when you want a new colour and real chip protection in one layer.",
@@ -129,6 +135,7 @@ export const PPF_BRANDS: PpfBrand[] = [
     warrantySummary: "10 years on Ultra, Ultra Matte and Ultra Defense; 12 years on Reaction",
     authorized: true,
     priced: true,
+    explore: true,
     intro: [
       "SunTek paint protection film from Xpress is SunTek PPF installed by an authorized SunTek installer, at our Airdrie shop.",
       "SunTek film is a clear, self-healing layer that guards your factory paint against rock chips, surface scratches, bird droppings and road debris while keeping the original finish looking new.",
@@ -198,7 +205,8 @@ export const PPF_BRANDS: PpfBrand[] = [
     finishes: "Gloss, matte, colour and pattern",
     warrantySummary: "Up to 12 years on DYNOshield, conditions apply",
     authorized: false,
-    priced: false,
+    priced: true,
+    explore: true,
     intro: [
       "STEK is our flagship film. Its DYNO range is built around surface quality: a deep gloss, strong water beading and a top coat that resists staining.",
       "It also covers premium colour and pattern films, so a colour change can carry the same level of finish as the clear film.",
@@ -293,7 +301,6 @@ export type CompareRow = {
   values: Record<BrandId, string>;
 };
 
-const from = Math.min(...CAR_PPF.map((p) => p.prices.car));
 
 export const COMPARE_ROWS: CompareRow[] = [
   { id: "price", group: "overview", label: "Relative price", values: { vault: "$ · Accessible", suntek: "$$ · Balanced", stek: "$$$ · Premium" } },
@@ -440,7 +447,7 @@ export const COMPARE_ROWS: CompareRow[] = [
   },
   { id: "claims", group: "ownership", label: "Claims", advanced: true, values: { vault: "Bring it to us; we inspect it first", suntek: "We inspect it and file the claim with SunTek", stek: "We inspect it and file the claim with STEK" } },
 
-  { id: "pricing", group: "value", label: "Pricing", values: { vault: "Quoted for your vehicle", suntek: `Published packages from $${from}`, stek: "Quoted for your vehicle" } },
+  { id: "pricing", group: "value", label: "Pricing", values: { vault: `Packages from $${carPpfBrandFrom("vault")}`, suntek: `Packages from $${carPpfBrandFrom("suntek")}`, stek: `Packages from $${carPpfBrandFrom("stek")}` } },
   {
     id: "value",
     group: "value",
@@ -521,7 +528,7 @@ export const pickProduct = (brand: BrandId, a: FinderAnswers): string => {
   return "suntek-ultra";
 };
 
-const SIZE_FOR: Record<string, CarPpfSizeId | null> = { sedan: "car", coupe: "car", suv: "suv", pickup: "truck", luxury: "car", performance: "car", exotic: null, other: null };
+const SIZE_FOR: Record<string, CarPpfPricedSize | null> = { sedan: "car", coupe: "car", suv: "suv", pickup: "truck", luxury: "car", performance: "car", exotic: null, other: null };
 
 /** Coverage to suggest when the visitor is unsure, from how they drive and what they can spend. */
 const suggestCoverage = (a: FinderAnswers): (typeof CAR_PPF)[number]["id"] => {
@@ -536,8 +543,8 @@ export type FinderResult = {
   /** Next-closest brand, when it did not tie. */
   alternative: { brand: PpfBrand; product: PpfProduct } | null;
   coverage: { id: string; name: string; suggested: boolean } | null;
-  /** SunTek package price for this coverage and vehicle, when one is published. */
-  suntekPrice: number | null;
+  /** Package price per brand for this coverage and vehicle; null for exotics and custom coverage. */
+  prices: Record<BrandId, number | null>;
 };
 
 const REASONS: Record<BrandId, [string, (a: FinderAnswers) => boolean][]> = {
@@ -585,7 +592,7 @@ export const runFinder = (a: FinderAnswers): FinderResult => {
     brands: winners,
     alternative: next ? { brand: brandById(next), product: productById(pickProduct(next, a))! } : null,
     coverage: pkg ? { id: pkg.id, name: pkg.name, suggested: !chosen || chosen === "unsure" } : null,
-    suntekPrice: pkg && size ? pkg.prices[size as keyof typeof pkg.prices] ?? null : null,
+    prices: Object.fromEntries(PPF_BRANDS.map((b) => [b.id, pkg && size && b.priced ? carPpfBrandPrice(b.id, pkg, size) : null])) as Record<BrandId, number | null>,
   };
 };
 
@@ -605,7 +612,7 @@ export const BRAND_FAQS: { q: string; a: string }[] = [
   { q: "What is the difference between The Vault, SunTek and STEK?", a: "Mainly price, finish and warranty. The Vault is the accessible option with 100+ colours. SunTek is made by Eastman and carries 10 and 12-year limited warranties. STEK costs the most and is chosen for its gloss, clarity and premium colour films." },
   { q: "Is STEK worth the extra money?", a: "It is if the look of the finish is a priority, for example on black paint or a luxury or performance vehicle. If your priority is covering more panels, the same budget goes further with The Vault or SunTek." },
   { q: "Is SunTek better than STEK?", a: "Neither is better across the board. SunTek gives you an established manufacturer, a heavy-impact film in Ultra Defense and an authorized installer. STEK gives you the highest-gloss finish and premium colours." },
-  { q: "Is The Vault a good paint protection film?", a: "Yes. It is a self-healing, water-repellent film with 8 to 10-year warranty options, installed to the same standard as every film we fit. Its strength is value: more protection for the same spend." },
+  { q: "Is The Vault a good paint protection film?", a: "Yes. The Vault is our own brand of film. It is a self-healing, water-repellent film with 8 to 10-year warranty options, installed to the same standard as every film we fit. Its strength is value: more protection for the same spend." },
   { q: "Which PPF is best for Calgary winters and highway driving?", a: "For gravel, sanded roads and the QEII, look at film thickness on the front end and rockers. SunTek Ultra Defense is the thicker film made for that use. Coverage matters as much as the film, so a full front in any of the three beats a partial front in the most expensive one." },
   { q: "Which PPF has the strongest warranty?", a: "SunTek Reaction carries a 12-year limited warranty and STEK DYNOshield up to 12 years, subject to STEK's maintenance conditions. SunTek Ultra, Ultra Matte and Ultra Defense are 10 years. The Vault is 8 to 10 years depending on the film." },
   { q: "Does thicker film protect better?", a: "Thicker film absorbs more from a stone, which is why heavy-impact films exist. It is also harder to wrap around tight edges, and the top coat, clarity and install quality matter too. Thicker is the right call for rockers and bumpers on gravel roads, less so for a whole car." },

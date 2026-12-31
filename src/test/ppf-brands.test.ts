@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { CAR_PPF, carPpfBrandPrice } from "@/data/pricing";
 import { COMPARE_ROWS, FINDER_QUESTIONS, FINDER_WEIGHTS, PPF_BRANDS, PRIORITIES, productById, runFinder, type FinderAnswers } from "@/data/ppf-brands";
 
 const pick = (a: FinderAnswers) => {
@@ -7,9 +8,17 @@ const pick = (a: FinderAnswers) => {
 };
 
 describe("PPF brand catalogue", () => {
-  it("only claims installer authorization for SunTek and only prices SunTek", () => {
+  it("only claims installer authorization for SunTek", () => {
     expect(PPF_BRANDS.filter((b) => b.authorized).map((b) => b.id)).toEqual(["suntek"]);
-    expect(PPF_BRANDS.filter((b) => b.priced).map((b) => b.id)).toEqual(["suntek"]);
+  });
+
+  it("prices every package The Vault < SunTek < STEK in every size", () => {
+    for (const p of CAR_PPF)
+      for (const size of ["car", "suv", "truck"] as const) {
+        const [v, s, k] = (["vault", "suntek", "stek"] as const).map((b) => carPpfBrandPrice(b, p, size));
+        expect(v, `${p.id}/${size}`).toBeLessThan(s);
+        expect(s, `${p.id}/${size}`).toBeLessThan(k);
+      }
   });
 
   it("keeps supplier names and model codes out of customer-facing data", () => {
@@ -48,7 +57,7 @@ describe("film finder", () => {
     expect(brands[0]).toBe("suntek");
     expect(products[0]).toBe("suntek-ultra-defense");
     expect(r.coverage).toMatchObject({ id: "track-pack", suggested: true });
-    expect(r.suntekPrice).toBeGreaterThan(0);
+    expect(r.prices.suntek).toBeGreaterThan(0);
   });
 
   it("long-term owner who wants easy washing: SunTek Reaction", () => {
@@ -57,11 +66,11 @@ describe("film finder", () => {
     expect(products[0]).toBe("suntek-reaction");
   });
 
-  it("luxury vehicle that puts appearance first: STEK DYNOshield, quoted", () => {
+  it("luxury vehicle that puts appearance first: STEK DYNOshield", () => {
     const { brands, products, r } = pick({ vehicle: ["luxury"], use: ["weekend"], keep: ["5to8"], matters: ["appearance", "premium"], finish: ["enhanced"], coverage: ["full-front"], budget: ["flex"] });
     expect(brands).toEqual(["stek"]);
     expect(products).toEqual(["stek-dynoshield"]);
-    expect(r.brands[0].brand.priced).toBe(false);
+    expect(r.prices.stek).toBeGreaterThan(r.prices.suntek!);
   });
 
   it("colour change shows The Vault and STEK side by side", () => {
@@ -70,8 +79,9 @@ describe("film finder", () => {
     expect([...products].sort()).toEqual(["stek-colour", "vault-colour"]);
   });
 
-  it("gives no price for an exotic and never a price for a quote-only brand", () => {
+  it("gives no price for an exotic", () => {
     const { r } = pick({ vehicle: ["exotic"], use: ["weekend"], keep: ["8plus"], matters: ["premium"], finish: ["gloss"], coverage: ["full-vehicle"], budget: ["flex"] });
-    expect(r.suntekPrice).toBeNull();
+    expect(r.prices.suntek).toBeNull();
+    expect(r.prices.stek).toBeNull();
   });
 });

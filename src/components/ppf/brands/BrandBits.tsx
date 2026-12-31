@@ -4,20 +4,24 @@ import { Section, SectionHeading, cardClass } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import suntekLogo from "@/assets/brand-suntek.svg.asset.json";
 import stekLogo from "@/assets/brand-stek.svg";
-import { COMPARE_PATH, PPF_BRANDS, type BrandId } from "@/data/ppf-brands";
+import vaultLogo from "@/assets/brand-vault.png";
+import { COMPARE_PATH, PPF_BRANDS, brandById, type BrandId } from "@/data/ppf-brands";
 import { quoteWith } from "@/lib/ppfPick";
 import { trackEvent } from "@/lib/tracking";
 
-/** Brand mark at one visual weight for all three. The Vault is our own label, set as a wordmark. */
-export const BrandMark = ({ id, className = "h-7" }: { id: BrandId; className?: string }) => {
-  if (id === "vault")
-    return (
-      <span className={`inline-flex items-center font-heading text-[1.35em] font-extrabold uppercase leading-none tracking-[0.18em] text-ink ${className}`}>
-        The Vault
-      </span>
-    );
-  return <img src={id === "suntek" ? suntekLogo.url : stekLogo} alt={id === "suntek" ? "SunTek" : "STEK"} className={`${className} w-auto object-contain object-left`} loading="lazy" />;
-};
+/** The Vault's wordmark carries a tagline line, so it is set taller to read at the same weight as the others. */
+const VAULT_HEIGHT: Record<string, string> = { "h-5": "h-8", "h-6": "h-10", "h-7": "h-11" };
+const LOGO: Record<BrandId, string> = { vault: vaultLogo, suntek: suntekLogo.url, stek: stekLogo };
+
+/** Brand logo at one visual weight for all three. */
+export const BrandMark = ({ id, className = "h-7" }: { id: BrandId; className?: string }) => (
+  <img
+    src={LOGO[id]}
+    alt={brandById(id).name}
+    className={`${id === "vault" ? (VAULT_HEIGHT[className] ?? className) : className} w-auto object-contain object-left`}
+    loading="lazy"
+  />
+);
 
 export const TierDots = ({ tier, label }: { tier: 1 | 2 | 3; label: string }) => (
   <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
@@ -35,7 +39,7 @@ export const BrandCards = () => (
   <ul className="grid gap-5 lg:grid-cols-3">
     {PPF_BRANDS.map((b) => (
       <li key={b.id} className={`${cardClass} flex flex-col p-6 sm:p-7`}>
-        <div className="flex h-10 items-center">
+        <div className="flex h-12 items-center">
           <BrandMark id={b.id} />
         </div>
         <p className="eyebrow mt-5">{b.badge}</p>
@@ -67,11 +71,13 @@ export const BrandCards = () => (
           <Button variant="pill" onClick={() => quoteWith(b, "brand_card")}>
             Get a quote
           </Button>
-          <Button asChild variant="pillOutline">
-            <a href={`#brand-${b.id}`} onClick={() => trackEvent("ppf_brand_explore", { brand: b.id })}>
-              Explore {b.name}
-            </a>
-          </Button>
+          {b.explore && (
+            <Button asChild variant="pillOutline">
+              <a href={`#brand-${b.id}`} onClick={() => trackEvent("ppf_brand_explore", { brand: b.id })}>
+                Explore {b.name}
+              </a>
+            </Button>
+          )}
         </div>
       </li>
     ))}
@@ -98,11 +104,11 @@ export const ChooseYourFilm = ({ tone = "canvas" }: { tone?: "canvas" | "surface
       {PPF_BRANDS.map((b) => (
         <li key={b.id}>
           <Link
-            to={`${COMPARE_PATH}#brand-${b.id}`}
+            to={`${COMPARE_PATH}#${b.explore ? `brand-${b.id}` : "brands-at-a-glance"}`}
             onClick={() => trackEvent("ppf_brand_card_click", { brand: b.id, placement: "choose_your_film" })}
             className={`${cardClass} group flex h-full flex-col p-6 transition-colors hover:border-ink focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric`}
           >
-            <span className="flex h-9 items-center">
+            <span className="flex h-11 items-center">
               <BrandMark id={b.id} className="h-6" />
             </span>
             <span className="eyebrow mt-4 block">{b.badge}</span>
@@ -126,7 +132,7 @@ export const PpfWarrantyCompare = () => (
   <div className="grid gap-5 lg:grid-cols-3">
     {PPF_BRANDS.map((b) => (
       <div key={b.id} className={`${cardClass} p-6`}>
-        <div className="flex h-9 items-center">
+        <div className="flex h-11 items-center">
           <BrandMark id={b.id} className="h-6" />
         </div>
         <table className="mt-5 w-full text-left text-sm">

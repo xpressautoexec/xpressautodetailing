@@ -74,7 +74,7 @@ const FilmFinder = () => {
         <div className={`mt-6 grid gap-5 ${tie ? "lg:grid-cols-2" : ""}`}>
           {r.brands.map(({ brand, product, reasons }) => (
             <div key={brand.id} className="rounded-card border border-line p-5 sm:p-6">
-              <div className="flex h-8 items-center">
+              <div className="flex h-11 items-center">
                 <BrandMark id={brand.id} className="h-6" />
               </div>
               <p className="mt-4 font-heading text-xl font-bold text-ink">{product.name}</p>
@@ -95,9 +95,7 @@ const FilmFinder = () => {
                 <div>
                   <dt className="inline font-semibold text-ink">Price: </dt>
                   <dd className="inline text-ink-2">
-                    {brand.priced && r.suntekPrice && r.coverage
-                      ? `${r.coverage.name} from ${money(r.suntekPrice)} before GST`
-                      : "Quoted for your vehicle"}
+                    {r.prices[brand.id] && r.coverage ? `${r.coverage.name} from ${money(r.prices[brand.id]!)} before GST` : "Quoted for your vehicle"}
                   </dd>
                 </div>
                 <div>

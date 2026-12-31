@@ -34,6 +34,7 @@ import {
   WINDSHIELD_WITH_PPF_OFF,
   WINDSHIELD_PPF,
   carPpfPrice,
+  carPpfBrandFrom,
   bookingHref,
   money,
   type CarPpfSizeId,
@@ -59,7 +60,7 @@ const faqs = [
   },
   {
     q: "Which film do you use?",
-    a: `You choose from three brands: The Vault for value and colour, ${FILM_BRAND} for everyday protection (we are an authorized SunTek installer), and STEK for a premium finish. Package prices on this page are for ${FILM_BRAND}; The Vault and STEK are quoted for your vehicle.`,
+    a: `You choose from three brands: The Vault for value and colour, ${FILM_BRAND} for everyday protection (we are an authorized SunTek installer), and STEK for a premium finish. Package prices on this page are for ${FILM_BRAND}. The Vault starts at ${money(carPpfBrandFrom("vault"))} and STEK at ${money(carPpfBrandFrom("stek"))}; the brand comparison page prices every coverage in all three.`,
   },
   {
     q: "Is the film cut on my car?",
@@ -230,7 +231,7 @@ const CarPPF = () => {
         <SectionHeading
           eyebrow={SYSTEMS.protect.tm}
           title="Four levels of coverage."
-          intro={`From a partial front to full front PPF and a full body clear bra. The blue on each car shows exactly which panels get film. Prices shown are for ${FILM_BRAND} film; The Vault and STEK are quoted.`}
+          intro={`From a partial front to full front PPF and a full body clear bra. The blue on each car shows exactly which panels get film. Prices shown are for ${FILM_BRAND} film. The Vault starts at ${money(carPpfBrandFrom("vault"))} and STEK at ${money(carPpfBrandFrom("stek"))}.`}
         />
 
         <div
