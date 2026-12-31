@@ -48,8 +48,9 @@ const PPF_FAQS = [
 ];
 
 
+/** No longer routed: /paint-protection-film/suntek redirects to the brand comparison page, which carries this content. */
 export const SUNTEK_PPF: BrandPage = {
-  path: "/paint-protection-film/suntek",
+  path: "/paint-protection-film/compare-brands",
   seo: {
     title: "SunTek PPF Calgary | Authorized SunTek Installer | Xpress",
     description: "SunTek Reaction, Ultra, Ultra Matte and Ultra Defense PPF installed in Calgary by an authorized SunTek installer, at our Airdrie shop.",
@@ -121,7 +122,7 @@ export const LLUMAR_PPF: BrandPage = {
   faqTitle: "LLumar PPF questions",
   faqs: PPF_FAQS,
   pathways: [
-    { title: "Compare with SunTek PPF", body: "Reaction, Ultra, Ultra Matte and Ultra Defense.", href: "/paint-protection-film/suntek" },
+    { title: "Compare PPF brands", body: "The Vault, SunTek and STEK side by side.", href: "/paint-protection-film/compare-brands" },
     { title: "Add windshield film", body: "ExoShield GT3+ windshield film, from $479 CAD.", href: "/windshield-ppf" },
   ],
   official: { label: "See LLumar's official PPF line-up", href: FILM_PRODUCTS.llumar.official },

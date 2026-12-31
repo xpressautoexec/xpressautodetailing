@@ -8,7 +8,9 @@ import SEO from "@/components/SEO";
 import PageHeader from "@/components/site/PageHeader";
 import ClosingCTA from "@/components/site/ClosingCTA";
 import WalkaroundGuarantee from "@/components/site/WalkaroundGuarantee";
-import { Section, SectionHeading } from "@/components/site/Section";
+import { Section, SectionHeading, textLink } from "@/components/site/Section";
+import { PpfWarrantyCompare } from "@/components/ppf/brands/BrandBits";
+import { COMPARE_PATH } from "@/data/ppf-brands";
 import { SYSTEMS, WARRANTY } from "@/data/brand";
 import ManufacturerWarranty from "@/components/site/ManufacturerWarranty";
 
@@ -56,6 +58,20 @@ const Warranty = () => (
           <ManufacturerWarranty brand="suntek" full />
           <ManufacturerWarranty brand="exoshield" full />
         </div>
+      </Section>
+
+      <Section id="ppf-brands">
+        <SectionHeading
+          eyebrow="Paint protection film"
+          title="Film warranty by brand"
+          intro="We install three film brands. Each film maker backs its own material, and the term depends on the film you choose."
+          action={
+            <Link to={COMPARE_PATH} className={`${textLink} text-sm`}>
+              Compare PPF brands
+            </Link>
+          }
+        />
+        <PpfWarrantyCompare />
       </Section>
 
       <Section tone="surface">

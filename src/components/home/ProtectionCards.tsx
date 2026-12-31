@@ -11,7 +11,7 @@ const CARDS = [
   {
     title: "Paint Protection Film",
     href: "/paint-protection-film",
-    body: "SunTek self-healing film that takes the rock chips, gravel and road salt so your paint does not.",
+    body: "Self-healing film from The Vault, SunTek or STEK that takes the rock chips, gravel and road salt for your paint.",
     points: ["Front, full front or full body coverage", "Gloss or matte finish", "Manufacturer warranty on the film"],
   },
   {

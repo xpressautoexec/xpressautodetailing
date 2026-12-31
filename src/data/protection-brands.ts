@@ -2,7 +2,7 @@
 export const AUTHORIZED_BRANDS = ["SunTek", "CARPRO", "ExoShield"] as const;
 export const FILM_PRODUCTS = {
   suntek: {
-    name: "SunTek", official: "https://suntekfilms.com/na/en/paint-protection-film/", path: "/paint-protection-film/suntek/",
+    name: "SunTek", official: "https://suntekfilms.com/na/en/paint-protection-film/", path: "/paint-protection-film/compare-brands",
     products: [
       { name: "Reaction", description: "Gloss paint protection film with a super-hydrophobic, ceramic-style topcoat.", benefits: ["Water-beading surface for easier cleaning", "Self-healing surface and environmental stain resistance"] },
       { name: "Ultra", description: "High-gloss, self-healing paint protection film with HydroResist™ topcoat.", benefits: ["Helps shield paint from rocks and road debris", "Topcoat limits water and dirt buildup"] },

@@ -97,7 +97,7 @@ const CATEGORIES: Category[] = [
       },
       {
         name: "Paint protection film",
-        line: "SunTek film, partial front to full coverage",
+        line: "The Vault, SunTek or STEK film, partial front to full coverage",
         price: `From ${money(CAR_PPF_FROM)}`,
         photo: ppfPhoto,
         pos: "50% 50%",

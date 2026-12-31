@@ -29,7 +29,7 @@ const ROUTES = [
   "/headlight-restoration",
   "/windshield-ppf",
   "/paint-protection-film",
-  "/paint-protection-film/suntek",
+  "/paint-protection-film/compare-brands",
   "/paint-protection-film/portfolio",
   "/ceramic-coating/carpro-dquartz",
   "/gallery",
@@ -82,7 +82,7 @@ ROUTES.push(
 const PRIORITY = [
   [/^\/$/, "1.0"],
   [/^\/(detailing|ceramic-coating|paint-protection-film|windshield-ppf|rv-trailer|fleet)$/, "0.9"],
-  [/^\/(rv-trailer\/ppf|rv-detailing|auto-detailing|paint-correction|headlight-restoration|ceramic-paint-correction|marine|xpress-pass|quote|reviews|gallery|paint-protection-film\/portfolio)$/, "0.8"],
+  [/^\/(rv-trailer\/ppf|rv-detailing|auto-detailing|paint-correction|headlight-restoration|ceramic-paint-correction|marine|xpress-pass|quote|reviews|gallery|paint-protection-film\/portfolio|paint-protection-film\/compare-brands)$/, "0.8"],
   [/^\/(terms-of-service|privacy-policy|cancellation-policy)$/, "0.3"],
 ];
 const priorityFor = (route) => PRIORITY.find(([re]) => re.test(route))?.[1] ?? "0.6";
