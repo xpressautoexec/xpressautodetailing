@@ -28,7 +28,7 @@ const PpfPortfolio = () => {
       <div className="min-h-screen bg-canvas">
         <SEO
           title="PPF Portfolio Calgary | Paint Protection Film Installs | Xpress"
-          description="Photos and clips of paint protection film installs from our Airdrie shop, sorted by make and project. See the edges, corners and badges up close."
+          description="Photos and clips of paint protection film installs by Xpress, sorted by make and project. See the edges, corners and badges up close."
           canonical={PPF_PORTFOLIO_PATH}
           jsonLd={{
             "@context": "https://schema.org",
@@ -44,7 +44,7 @@ const PpfPortfolio = () => {
           openings={false}
           eyebrow="Paint protection film"
           title="PPF portfolio"
-          subtitle="Film installs from our Airdrie shop, sorted by make and project. Every photo and clip is a customer vehicle."
+          subtitle="Paint protection film installs by our crew, sorted by make and project. Every photo and clip is a customer vehicle."
           image={heroImg}
           imageAlt="Black BMW X5 front end with paint protection film on the bumper and headlights"
           imagePosition="50% 38%"
