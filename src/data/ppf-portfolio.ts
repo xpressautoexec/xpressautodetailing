@@ -10,6 +10,7 @@
  */
 import bmwLogo from "@/assets/makes/bmw.svg";
 import lamborghiniLogo from "@/assets/makes/lamborghini.svg";
+import porscheLogo from "@/assets/makes/porsche.svg";
 import { CAR_PPF } from "@/data/pricing";
 
 const files = import.meta.glob<string>("/src/assets/portfolio/ppf/**/*.{webp,mp4}", {
@@ -70,6 +71,8 @@ const coverage = (id: (typeof CAR_PPF)[number]["id"]) =>
 const X5 = "bmw-x5";
 const URUS = "lamborghini-urus";
 const DEFENDER = "land-rover-defender";
+const RANGE = "land-rover-range-rover";
+const MACAN = "porsche-macan";
 
 export const PPF_PORTFOLIO: PortfolioMake[] = [
   {
@@ -148,6 +151,35 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
           photo(DEFENDER, "defender-05", "Door after install"),
           clip(DEFENDER, "defender-clip-door-gloss", "Door finish after install"),
         ],
+      },
+      {
+        id: "range-rover",
+        slug: RANGE,
+        title: "Range Rover",
+        coverage: "Paint protection film",
+        cover: file(`${RANGE}/range-rover-01.webp`),
+        items: [
+          photo(RANGE, "range-rover-01", "Front end"),
+          photo(RANGE, "range-rover-02", "Front three-quarter"),
+          photo(RANGE, "range-rover-03", "Rear three-quarter"),
+          photo(RANGE, "range-rover-04", "Tailgate"),
+          photo(RANGE, "range-rover-05", "Wheel and fender"),
+        ],
+      },
+    ],
+  },
+  {
+    id: "porsche",
+    name: "Porsche",
+    logo: porscheLogo,
+    projects: [
+      {
+        id: "macan",
+        slug: MACAN,
+        title: "Macan",
+        coverage: "Paint protection film",
+        cover: file(`${MACAN}/macan-01.webp`),
+        items: [photo(MACAN, "macan-01", "Front three-quarter"), photo(MACAN, "macan-02", "Front end")],
       },
     ],
   },
