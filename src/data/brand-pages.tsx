@@ -4,6 +4,7 @@ import { WHY_PPF, WHY_CERAMIC } from "@/data/why";
 import type { WhyItem } from "@/components/site/WhyBand";
 import type { QuoteNeed } from "@/components/QuoteForm";
 import QuoteLink from "@/components/site/QuoteLink";
+import { PortfolioTeaser } from "@/components/ppf/PortfolioParts";
 import heroPpfFront from "@/assets/jobs/card-car-mercedes-c-class.webp";
 import heroRangeRover from "@/assets/jobs/ceramic-range-rover-headlight.webp";
 import heroDquartz from "@/assets/jobs/hero-dquartz-water-beading.webp";
@@ -73,6 +74,7 @@ export const SUNTEK_PPF: BrandPage = {
   ],
   productsTitle: "The SunTek films we install",
   products: FILM_PRODUCTS.suntek.products,
+  extra: <PortfolioTeaser tone="canvas" />,
   why: WHY_PPF,
   quoteTitle: "Get a SunTek PPF quote",
   quoteNeed: "PPF/windshield film",

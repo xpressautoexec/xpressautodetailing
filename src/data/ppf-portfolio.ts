@@ -1,7 +1,9 @@
 /**
- * Paint protection film portfolio shown on /paint-protection-film.
- * Makes -> projects -> photos and short clips. Add a project by dropping its files in
- * src/assets/portfolio/ppf/<make>-<model>/ and listing them here.
+ * Paint protection film portfolio: /paint-protection-film/portfolio (all projects, filtered
+ * by make) and /paint-protection-film/portfolio/<slug> (one project's photos and clips).
+ * Add a project by dropping its files in src/assets/portfolio/ppf/<slug>/ and listing them
+ * here. The folder name is the project's URL slug; scripts/prerender.mjs reads the folder
+ * names, so a new project gets its own static page and sitemap entry without more wiring.
  *
  * Make marks in src/assets/makes come from the Simple Icons set (CC0). They are the
  * manufacturers' trademarks and are used only to label the make of the vehicle.
@@ -28,6 +30,10 @@ export type PortfolioItem = {
 
 export type PortfolioProject = {
   id: string;
+  /** URL slug and asset folder name, e.g. "bmw-x5". */
+  slug: string;
+  /** Package id in CAR_PPF, for linking the coverage to its price card. */
+  coverageId: (typeof CAR_PPF)[number]["id"];
   /** Model name, shown after the make. */
   title: string;
   /** Coverage level, named from pricing.ts. */
@@ -71,7 +77,9 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
     projects: [
       {
         id: "x5",
+        slug: X5,
         title: "X5",
+        coverageId: "partial-front",
         coverage: coverage("partial-front"),
         cover: file(`${X5}/x5-01.webp`),
         items: [
@@ -102,7 +110,9 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
     projects: [
       {
         id: "urus",
+        slug: URUS,
         title: "Urus",
+        coverageId: "full-vehicle",
         coverage: coverage("full-vehicle"),
         cover: file(`${URUS}/urus-07.webp`),
         items: [
@@ -119,3 +129,31 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
     ],
   },
 ];
+
+export const PPF_PORTFOLIO_PATH = "/paint-protection-film/portfolio";
+export const projectPath = (slug: string) => `${PPF_PORTFOLIO_PATH}/${slug}`;
+
+export type PortfolioEntry = { make: PortfolioMake; project: PortfolioProject };
+
+/** Every project with its make, in display order. */
+export const PPF_PROJECTS: PortfolioEntry[] = PPF_PORTFOLIO.flatMap((make) =>
+  make.projects.map((project) => ({ make, project })),
+);
+
+export const findProject = (slug: string | undefined) => PPF_PROJECTS.find((e) => e.project.slug === slug) ?? null;
+
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+export const projectCounts = (p: PortfolioProject) => {
+  const photos = p.items.filter((i) => i.kind === "photo").length;
+  const clips = p.items.length - photos;
+  return { photos, clips };
+};
+
+/** "11 photos · 5 clips" */
+export const projectSummary = (p: PortfolioProject) => {
+  const { photos, clips } = projectCounts(p);
+  return [photos && count(photos, "photo", "photos"), clips && count(clips, "clip", "clips")].filter(Boolean).join(" · ");
+};
+
+export const projectCountLabel = (n: number) => count(n, "project", "projects");
