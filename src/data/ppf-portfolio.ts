@@ -10,6 +10,7 @@
  */
 import bmwLogo from "@/assets/makes/bmw.svg";
 import lamborghiniLogo from "@/assets/makes/lamborghini.svg";
+import landRoverLogo from "@/assets/makes/landrover.svg";
 import porscheLogo from "@/assets/makes/porsche.svg";
 import { CAR_PPF } from "@/data/pricing";
 
@@ -136,6 +137,7 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
   {
     id: "land-rover",
     name: "Land Rover",
+    logo: landRoverLogo,
     projects: [
       {
         id: "defender",
@@ -149,7 +151,9 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
           photo(DEFENDER, "defender-04", "Rear three-quarter"),
           photo(DEFENDER, "defender-02", "Film going on the door"),
           photo(DEFENDER, "defender-05", "Door after install"),
+          clip(DEFENDER, "defender-clip-fender-gloss", "Front fender finish"),
           clip(DEFENDER, "defender-clip-door-gloss", "Door finish after install"),
+          clip(DEFENDER, "defender-clip-rear-quarter", "Rear three-quarter"),
         ],
       },
       {

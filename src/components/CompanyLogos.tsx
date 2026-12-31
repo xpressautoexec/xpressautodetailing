@@ -6,6 +6,7 @@ import brandNewWestTruck from "@/assets/brand-new-west-truck.png.asset.json";
 import brandRanchmans from "@/assets/brand-ranchmans.png.asset.json";
 import brandMidas from "@/assets/brand-midas.png";
 import brandIntegratedSustainability from "@/assets/brand-integrated-sustainability.png";
+import brandCarstar from "@/assets/brand-carstar.webp";
 
 /** `logo` is optional: a partner without a file yet renders as a neutral text label. */
 const partners: { name: string; logo?: string }[] = [
@@ -17,6 +18,7 @@ const partners: { name: string; logo?: string }[] = [
   { name: "New West Truck Centres", logo: brandNewWestTruck.url },
   { name: "Ranchman's", logo: brandRanchmans.url },
   { name: "Midas", logo: brandMidas },
+  { name: "CARSTAR", logo: brandCarstar },
 ];
 
 const CompanyLogos = () => (
@@ -25,8 +27,8 @@ const CompanyLogos = () => (
       <h2 className="text-balance text-center font-heading text-lg font-semibold leading-snug tracking-tight text-ink">
         Companies that have trusted us with their vehicles and equipment
       </h2>
-      {/* One even row of eight on desktop; four per row below that. */}
-      <ul className="mt-6 grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
+      {/* One even row of nine on desktop; three rows of three below that. */}
+      <ul className="mt-6 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-9">
         {partners.map((partner) => (
           <li
             key={partner.name}
@@ -40,7 +42,7 @@ const CompanyLogos = () => (
                 className="max-h-8 w-auto max-w-[88%] object-contain sm:max-h-10 opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
               />
             ) : (
-              <span className="font-heading text-base font-semibold uppercase tracking-[0.14em] text-muted-ink opacity-80">
+              <span className="font-heading text-sm font-semibold uppercase tracking-[0.1em] text-muted-ink opacity-80 sm:text-base">
                 {partner.name}
               </span>
             )}

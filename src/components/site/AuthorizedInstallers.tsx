@@ -1,6 +1,9 @@
 import suntek from "@/assets/brand-suntek.svg.asset.json";
 import carpro from "@/assets/carpro/logo-carpro.png";
 import exoshield from "@/assets/brand-exoshield.svg";
+import stek from "@/assets/brand-stek.svg";
+import { Link } from "react-router-dom";
+import { COMPARE_PATH } from "@/data/ppf-brands";
 import { AUTHORIZED_BRANDS } from "@/data/protection-brands";
 import {
   Popover,
@@ -95,6 +98,17 @@ export default function AuthorizedInstallers({ showInfo = false }: { showInfo?: 
               </Popover>
             );
           })}
+        </div>
+        {/* STEK is a film we install. It sits outside the authorized-installer row on purpose. */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-line pt-6">
+          <p className="text-[11px] font-semibold uppercase tracking-label text-muted-ink">Also installing</p>
+          <Link
+            to={`${COMPARE_PATH}#brand-stek`}
+            aria-label="STEK paint protection film: compare our film brands"
+            className="installer-logo flex min-h-10 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <img src={stek} alt="STEK paint protection film" className="h-6 w-auto object-contain" loading="lazy" />
+          </Link>
         </div>
       </div>
     </section>
