@@ -122,7 +122,7 @@ const CompareTool = () => {
       </div>
 
       {/* Brand header: stays in view on larger screens while the rows scroll under it. */}
-      <div style={cols} className={`sticky top-header z-20 mt-6 hidden border-b-2 border-ink bg-tint py-4 ${grid}`}>
+      <div style={cols} className={`sticky top-header z-20 mt-6 hidden border-b-2 border-ink bg-canvas py-4 ${grid}`}>
         <span />
         {brands.map((b) => (
           <div key={b.id}>
@@ -202,7 +202,7 @@ const CompareTool = () => {
           const p = chosen(b.id);
           return (
             <div key={b.id} className="mb-3 md:mb-0">
-              <Button variant="pillOutline" className="w-full md:w-auto" onClick={() => quoteWith(b, "compare_table", { product: p?.name, finish: lineInfo.finish })}>
+              <Button variant="pillOutline" className="h-auto w-full !whitespace-normal !px-4 py-2.5 md:w-auto md:max-w-full" onClick={() => quoteWith(b, "compare_table", { product: p?.name, finish: lineInfo.finish })}>
                 Price {p ? p.name.replace(/ colour and pattern films$/, " colour") : b.name}
               </Button>
             </div>

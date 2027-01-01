@@ -33,7 +33,7 @@ const PpfProject = () => {
       <div className="min-h-screen bg-canvas">
         <SEO
           title={`${name} ${project.coverage} | PPF Portfolio | Xpress`}
-          description={`${name} with ${project.coverage}, installed by Xpress. ${projectSummary(project)} of the finished film up close.`}
+          description={`${name} with ${project.coverage}. ${projectSummary(project)} of the finished film up close.`}
           canonical={path}
           jsonLd={{
             "@context": "https://schema.org",
@@ -54,7 +54,7 @@ const PpfProject = () => {
             </span>
           }
           title={name}
-          subtitle={`${project.coverage}, installed by our crew. ${projectSummary(project)}.`}
+          subtitle={`${project.coverage}. ${projectSummary(project)}.`}
           image={project.cover}
           imageAlt={`${name} with ${project.coverage}`}
           imagePosition="50% 40%"
