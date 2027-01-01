@@ -4,6 +4,8 @@ import { REAL_REVIEWS, GOOGLE_REVIEWS_URL } from "@/data/copy";
 import GoogleG from "@/components/site/GoogleG";
 
 const reviews = REAL_REVIEWS;
+/** On the three-column layout the last review stretches across any leftover columns, so the grid never ends in an empty cell. */
+const LAST_SPAN = ["", "md:col-span-3", "md:col-span-2"][reviews.length % 3];
 
 const GoogleLogo = () => <GoogleG className="h-4 w-4" />;
 
@@ -35,8 +37,8 @@ const GoogleReviewBadge = () => (
       </div>
 
       <div className="mt-12 grid gap-px overflow-hidden rounded-card bg-primary-foreground/10 md:grid-cols-3">
-        {reviews.map((r) => (
-          <figure key={r.text} className="flex flex-col bg-brand-dark p-7">
+        {reviews.map((r, i) => (
+          <figure key={r.text} className={`flex flex-col bg-brand-dark p-7 ${i === reviews.length - 1 ? LAST_SPAN : ""}`}>
             <blockquote className="flex-1 text-[15px] leading-relaxed text-primary-foreground/85">
               {r.text}
             </blockquote>
