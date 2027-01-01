@@ -20,7 +20,7 @@ import { PortfolioTeaser } from "@/components/ppf/PortfolioParts";
 import { BRAND_FAQS, COLOUR_COMPARE, COMPARE_PATH, PPF_BRANDS, brandById } from "@/data/ppf-brands";
 import { CAR_PPF_FROM, money } from "@/data/pricing";
 import { FILM_CUT_SYSTEM } from "@/data/copy";
-import heroImg from "@/assets/portfolio/ppf/lamborghini-urus/urus-08.webp";
+import heroImg from "@/assets/ppf-compare-hero.webp";
 
 const DESCRIPTION =
   "Compare The Vault, SunTek and STEK paint protection film in Calgary and Airdrie: warranty, finish, colour options and price level, with a film finder and quotes for your vehicle.";
@@ -65,7 +65,7 @@ const ComparePpfBrands = () => (
         subtitle="Three exceptional film brands. Different strengths. Find the protection that fits your vehicle, your priorities and your budget."
         image={heroImg}
         imageAlt="Blue Lamborghini Urus side vent with the Italian flag badge, under paint protection film"
-        imagePosition="50% 45%"
+        imagePosition="50% 50%"
         ctaType="call"
         quoteHref="#quote"
         bookHref="/paint-protection-film#pricing"
