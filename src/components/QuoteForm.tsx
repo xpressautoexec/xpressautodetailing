@@ -8,6 +8,8 @@ import { getAttribution } from "@/lib/attribution";
 import { NAP } from "@/data/copy";
 import { FIVE_STAR_REVIEWS } from "@/data/pricing";
 import { TEL_HREF } from "@/components/site/QuoteLink";
+import { FILM_PREFERENCES, FINISH_PREFERENCES } from "@/data/ppf-brands";
+import { PPF_PICK_EVENT, ppfPickLines, readPpfPick, type PpfPick } from "@/lib/ppfPick";
 
 /* Legacy coarse values, still stored in vehicle_type / need and checked by the database policy. */
 export const QUOTE_VEHICLES = ["Car/SUV", "Truck", "RV/Trailer", "Boat", "Fleet"] as const;
@@ -215,6 +217,21 @@ const QuoteForm = ({
   const [area, setArea] = useState("");
   const timing = "";
   const [notes, setNotes] = useState("");
+  /** Film brand and finish preference, pre-filled from the brand comparison page when the visitor picked there. */
+  const [ppf, setPpf] = useState<PpfPick>({});
+  useEffect(() => {
+    // On load the pick only fills the fields; a fresh pick on this page also ticks the PPF service.
+    const load = (fresh: boolean) => {
+      const p = readPpfPick();
+      if (!p) return;
+      setPpf(p);
+      if (fresh) setServices((cur) => (cur.includes("Paint Protection Film") ? cur : [...cur, "Paint Protection Film"]));
+    };
+    const onPick = () => load(true);
+    load(false);
+    window.addEventListener(PPF_PICK_EVENT, onPick);
+    return () => window.removeEventListener(PPF_PICK_EVENT, onPick);
+  }, []);
   const [c, setC] = useState({ name: "", phone: "", email: "", heard: "" });
   const pref: ContactPref = "Call";
   const [photos, setPhotos] = useState<{ file: File; url: string }[]>([]);
@@ -338,7 +355,16 @@ const QuoteForm = ({
         location_pref: location ?? null,
         area: location === "shop" ? null : area || null,
         timing: timing || null,
-        notes: t([vehicle === "Fleet / Commercial" && v.yard.trim() ? `Yard address: ${v.yard.trim().slice(0, 200)}` : "", notes.trim()].filter(Boolean).join("\n\n"), 2000),
+        notes: t(
+          [
+            vehicle === "Fleet / Commercial" && v.yard.trim() ? `Yard address: ${v.yard.trim().slice(0, 200)}` : "",
+            chosen.includes("Paint Protection Film") ? ppfPickLines(ppf).join("\n") : "",
+            notes.trim(),
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
+          2000,
+        ),
         name: c.name.trim().slice(0, 120),
         phone: c.phone.trim().slice(0, 30),
         email: c.email.trim().slice(0, 255),
@@ -379,6 +405,8 @@ const QuoteForm = ({
         if (fb.error) throw fb.error;
       }
       trackQuoteSubmit({ leadId, phone: c.phone, vehicle: row.vehicle_type, need, photos: paths.length, source });
+      if (chosen.includes("Paint Protection Film") && (ppf.film || ppf.finish))
+        trackEvent("ppf_quote_submit", { film: ppf.film, product: ppf.product, finish: ppf.finish, coverage: ppf.coverage, form_source: source });
       if (photos.length && paths.length < photos.length) {
         toast({ title: `Some photos didn't upload. Email them to ${NAP.email} and we'll add them to your quote.` });
       }
@@ -564,6 +592,34 @@ const QuoteForm = ({
               </div>
               <Err msg={errors.services} />
             </fieldset>
+
+            {chosen.includes("Paint Protection Film") && (
+              <div className="grid gap-4 rounded-lg bg-tint p-4 sm:grid-cols-2">
+                <label className={labelCls}>
+                  Film preference {opt}
+                  <select value={ppf.film ?? ""} onChange={(e) => setPpf((p) => ({ ...p, film: e.target.value || undefined, product: undefined }))} className={input}>
+                    <option value="">No preference yet</option>
+                    {FILM_PREFERENCES.map((f) => (
+                      <option key={f} value={f}>{f}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className={labelCls}>
+                  Finish {opt}
+                  <select value={ppf.finish ?? ""} onChange={(e) => setPpf((p) => ({ ...p, finish: e.target.value || undefined }))} className={input}>
+                    <option value="">No preference yet</option>
+                    {FINISH_PREFERENCES.map((f) => (
+                      <option key={f} value={f}>{f}</option>
+                    ))}
+                  </select>
+                </label>
+                {(ppf.product || ppf.coverage) && (
+                  <p className="text-sm text-ink-2 sm:col-span-2">
+                    From your comparison: {[ppf.product, ppf.coverage].filter(Boolean).join(" · ")}. We will quote this and tell you if another film fits better.
+                  </p>
+                )}
+              </div>
+            )}
 
             <fieldset>
               <legend className={labelCls}>Where would you like the work done?</legend>

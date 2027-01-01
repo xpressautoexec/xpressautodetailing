@@ -10,6 +10,8 @@
  */
 import bmwLogo from "@/assets/makes/bmw.svg";
 import lamborghiniLogo from "@/assets/makes/lamborghini.svg";
+import landRoverLogo from "@/assets/makes/landrover.svg";
+import porscheLogo from "@/assets/makes/porsche.svg";
 import { CAR_PPF } from "@/data/pricing";
 
 const files = import.meta.glob<string>("/src/assets/portfolio/ppf/**/*.{webp,mp4}", {
@@ -33,7 +35,7 @@ export type PortfolioProject = {
   /** URL slug and asset folder name, e.g. "bmw-x5". */
   slug: string;
   /** Package id in CAR_PPF, for linking the coverage to its price card. */
-  coverageId: (typeof CAR_PPF)[number]["id"];
+  coverageId?: (typeof CAR_PPF)[number]["id"];
   /** Model name, shown after the make. */
   title: string;
   /** Coverage level, named from pricing.ts. */
@@ -45,7 +47,8 @@ export type PortfolioProject = {
 export type PortfolioMake = {
   id: string;
   name: string;
-  logo: string;
+  /** Make mark; the make's initials are shown when there is none on file. */
+  logo?: string;
   projects: PortfolioProject[];
 };
 
@@ -68,6 +71,9 @@ const coverage = (id: (typeof CAR_PPF)[number]["id"]) =>
 
 const X5 = "bmw-x5";
 const URUS = "lamborghini-urus";
+const DEFENDER = "land-rover-defender";
+const RANGE = "land-rover-range-rover";
+const MACAN = "porsche-macan";
 
 export const PPF_PORTFOLIO: PortfolioMake[] = [
   {
@@ -125,6 +131,59 @@ export const PPF_PORTFOLIO: PortfolioMake[] = [
           photo(URUS, "urus-05", "Panel edge"),
           photo(URUS, "urus-02", "Lamborghini script"),
         ],
+      },
+    ],
+  },
+  {
+    id: "land-rover",
+    name: "Land Rover",
+    logo: landRoverLogo,
+    projects: [
+      {
+        id: "defender",
+        slug: DEFENDER,
+        title: "Defender",
+        coverage: "Paint protection film",
+        cover: file(`${DEFENDER}/defender-03.webp`),
+        items: [
+          photo(DEFENDER, "defender-03", "Front end"),
+          photo(DEFENDER, "defender-01", "Front fender"),
+          photo(DEFENDER, "defender-04", "Rear three-quarter"),
+          photo(DEFENDER, "defender-02", "Film going on the door"),
+          photo(DEFENDER, "defender-05", "Door after install"),
+          clip(DEFENDER, "defender-clip-fender-gloss", "Front fender finish"),
+          clip(DEFENDER, "defender-clip-door-gloss", "Door finish after install"),
+          clip(DEFENDER, "defender-clip-rear-quarter", "Rear three-quarter"),
+        ],
+      },
+      {
+        id: "range-rover",
+        slug: RANGE,
+        title: "Range Rover",
+        coverage: "Paint protection film",
+        cover: file(`${RANGE}/range-rover-01.webp`),
+        items: [
+          photo(RANGE, "range-rover-01", "Front end"),
+          photo(RANGE, "range-rover-02", "Front three-quarter"),
+          photo(RANGE, "range-rover-03", "Rear three-quarter"),
+          photo(RANGE, "range-rover-04", "Tailgate"),
+          photo(RANGE, "range-rover-05", "Wheel and fender"),
+        ],
+      },
+    ],
+  },
+  {
+    id: "porsche",
+    name: "Porsche",
+    logo: porscheLogo,
+    projects: [
+      {
+        id: "macan",
+        slug: MACAN,
+        title: "Macan",
+        coverage: "Paint protection film",
+        cover: file(`${MACAN}/macan-01.webp`),
+        items: [photo(MACAN, "macan-01", "Front three-quarter"), photo(MACAN, "macan-02", "Front end")],
       },
     ],
   },

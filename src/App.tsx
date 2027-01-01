@@ -86,7 +86,7 @@ const FleetLp = lazyPage(() => import("./pages/lp/FleetLp"));
 const CancellationPolicyPage = lazyPage(
   () => import("./pages/CancellationPolicyPage"),
 );
-const SunTekPPF = lazyPage(() => import("./pages/brand/SunTekPPF"));
+const ComparePpfBrands = lazyPage(() => import("./pages/ComparePpfBrands"));
 const PpfPortfolio = lazyPage(() => import("./pages/PpfPortfolio"));
 const PpfProject = lazyPage(() => import("./pages/PpfProject"));
 const DQuartz = lazyPage(() => import("./pages/brand/DQuartz"));
@@ -198,12 +198,13 @@ export const AnimatedRoutes = () => {
 
           <Route path="/windshield-ppf" element={<WindshieldPPF />} />
           <Route path="/paint-protection-film" element={<CarPPF />} />
-          <Route path="/paint-protection-film/suntek" element={<SunTekPPF />} />
+          <Route path="/paint-protection-film/compare-brands" element={<ComparePpfBrands />} />
+          <Route path="/paint-protection-film/suntek" element={<Navigate to="/paint-protection-film/compare-brands#brand-suntek" replace />} />
           <Route path="/paint-protection-film/portfolio" element={<PpfPortfolio />} />
           <Route path="/paint-protection-film/portfolio/:project" element={<PpfProject />} />
           <Route
             path="/paint-protection-film/llumar"
-            element={<Navigate to="/paint-protection-film/suntek" replace />}
+            element={<Navigate to="/paint-protection-film/compare-brands" replace />}
           />
           <Route path="/ceramic-coating/carpro-dquartz" element={<DQuartz />} />
           <Route
@@ -322,7 +323,7 @@ const PRELOAD: [string, { preload: () => Promise<unknown> }][] = [
   ["/training/ppf-installation", PPFTraining],
   ["/windshield-ppf", WindshieldPPF],
   ["/paint-protection-film", CarPPF],
-  ["/paint-protection-film/suntek", SunTekPPF],
+  ["/paint-protection-film/compare-brands", ComparePpfBrands],
   ["/paint-protection-film/portfolio", PpfPortfolio],
   ["/paint-protection-film/portfolio/:project", PpfProject],
   ["/ceramic-coating/carpro-dquartz", DQuartz],

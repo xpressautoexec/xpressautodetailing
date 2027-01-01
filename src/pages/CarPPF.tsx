@@ -34,6 +34,7 @@ import {
   WINDSHIELD_WITH_PPF_OFF,
   WINDSHIELD_PPF,
   carPpfPrice,
+  carPpfBrandFrom,
   bookingHref,
   money,
   type CarPpfSizeId,
@@ -42,7 +43,7 @@ import { FILM_BRAND, FILM_CUT_SYSTEM } from "@/data/copy";
 import { FILM, SYSTEMS } from "@/data/brand";
 import { IS_3M_CERTIFIED } from "@/config/site";
 import { WHY_PPF } from "@/data/why";
-import ProtectionProductLinks from "@/components/site/ProtectionProductLinks";
+import { ChooseYourFilm } from "@/components/ppf/brands/BrandBits";
 import { packageTrackProps } from "@/lib/bookLink";
 
 const TEL = "tel:+15875004523";
@@ -59,7 +60,7 @@ const faqs = [
   },
   {
     q: "Which film do you use?",
-    a: `${FILM_BRAND} paint protection film, installed by an authorized SunTek installer. It is optically clear, self-healing under heat and carries a manufacturer film warranty.`,
+    a: `You choose from three brands: The Vault for value and colour, ${FILM_BRAND} for everyday protection (we are an authorized SunTek installer), and STEK for a premium finish. Package prices on this page are for ${FILM_BRAND}. The Vault starts at ${money(carPpfBrandFrom("vault"))} and STEK at ${money(carPpfBrandFrom("stek"))}; the brand comparison page prices every coverage in all three.`,
   },
   {
     q: "Is the film cut on my car?",
@@ -149,9 +150,9 @@ const CarPPF = () => {
       childrenFirst
       products={["suntek", "carpro"]}
       why={WHY_PPF}
-      afterFeatures={<ProtectionProductLinks />}
+      afterFeatures={<ChooseYourFilm />}
       seo={{
-        title: "Paint Protection Film Calgary | SunTek PPF | Xpress",
+        title: "Paint Protection Film Calgary | SunTek, STEK & The Vault | Xpress",
         description: `${FILM_BRAND} paint protection film in Calgary from ${money(from)}. Plotter-cut and installed by our own crew, partial front to full vehicle.`,
         canonical: "/paint-protection-film",
         serviceName: "Paint Protection Film",
@@ -210,6 +211,7 @@ const CarPPF = () => {
       }}
       faqs={{ title: "Paint protection film questions", items: faqs }}
       related={[
+        { label: "Compare PPF brands", to: "/paint-protection-film/compare-brands" },
         { label: "Windshield protection film", to: "/windshield-ppf" },
         { label: "Ceramic coating", to: "/ceramic-paint-correction" },
         { label: "RV paint protection film", to: "/rv-trailer/ppf" },
@@ -229,7 +231,7 @@ const CarPPF = () => {
         <SectionHeading
           eyebrow={SYSTEMS.protect.tm}
           title="Four levels of coverage."
-          intro="From a partial front to full front PPF and a full body clear bra. The blue on each car shows exactly which panels get film."
+          intro={`From a partial front to full front PPF and a full body clear bra. The blue on each car shows exactly which panels get film. Prices shown are for ${FILM_BRAND} film. The Vault starts at ${money(carPpfBrandFrom("vault"))} and STEK at ${money(carPpfBrandFrom("stek"))}.`}
         />
 
         <div

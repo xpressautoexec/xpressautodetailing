@@ -33,7 +33,7 @@ const PpfProject = () => {
       <div className="min-h-screen bg-canvas">
         <SEO
           title={`${name} ${project.coverage} | PPF Portfolio | Xpress`}
-          description={`${name} with ${project.coverage}, installed at our Airdrie shop. ${projectSummary(project)} of the finished film up close.`}
+          description={`${name} with ${project.coverage}, installed by Xpress. ${projectSummary(project)} of the finished film up close.`}
           canonical={path}
           jsonLd={{
             "@context": "https://schema.org",
@@ -49,18 +49,18 @@ const PpfProject = () => {
           openings={false}
           eyebrow={
             <span className="inline-flex items-center gap-2.5">
-              <MakeMark logo={make.logo} className="h-6 w-6" />
+              <MakeMark logo={make.logo} name={make.name} className="h-6 w-6" />
               {make.name} · PPF portfolio
             </span>
           }
           title={name}
-          subtitle={`${project.coverage}, installed at our Airdrie shop. ${projectSummary(project)}.`}
+          subtitle={`${project.coverage}, installed by our crew. ${projectSummary(project)}.`}
           image={project.cover}
           imageAlt={`${name} with ${project.coverage}`}
           imagePosition="50% 40%"
           ctaType="call"
-          bookHref={`/paint-protection-film#pkg-${project.coverageId}`}
-          bookLabel={`See ${project.coverage} pricing`}
+          bookHref={project.coverageId ? `/paint-protection-film#pkg-${project.coverageId}` : "/paint-protection-film#pricing"}
+          bookLabel={project.coverageId ? `See ${project.coverage} pricing` : "See coverage and prices"}
         />
 
         <Section id="photos">

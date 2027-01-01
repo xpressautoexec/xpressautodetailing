@@ -763,6 +763,23 @@ export const CAR_PPF = [
 ];
 
 /**
+ * Package prices for the other two film brands, same coverage and vehicle sizes as CAR_PPF.
+ * CAR_PPF.prices are the SunTek prices and the only ones bookable online; The Vault and STEK
+ * are quoted from these numbers and confirmed before booking. Proposed 31 Dec 2026.
+ */
+export const CAR_PPF_BRAND_PRICES = {
+  vault: { "partial-front": { car: 689, suv: 759, truck: 809 }, "full-front": { car: 1349, suv: 1499, truck: 1549 }, "track-pack": { car: 1799, suv: 1949, truck: 2049 }, "full-vehicle": { car: 4449, suv: 4899, truck: 5349 } },
+  stek: { "partial-front": { car: 869, suv: 959, truck: 999 }, "full-front": { car: 1799, suv: 1999, truck: 2099 }, "track-pack": { car: 2399, suv: 2649, truck: 2799 }, "full-vehicle": { car: 5999, suv: 6599, truck: 7199 } },
+} as const;
+export type PpfFilmBrand = "vault" | "suntek" | "stek";
+export type CarPpfPricedSize = "car" | "suv" | "truck";
+/** Price of a CAR_PPF package in a given film brand and vehicle size. */
+export const carPpfBrandPrice = (brand: PpfFilmBrand, pkg: (typeof CAR_PPF)[number], size: CarPpfPricedSize) =>
+  brand === "suntek" ? pkg.prices[size] : CAR_PPF_BRAND_PRICES[brand][pkg.id][size];
+/** Lowest package price for a film brand (sedan or coupe). */
+export const carPpfBrandFrom = (brand: PpfFilmBrand) => Math.min(...CAR_PPF.map((p) => carPpfBrandPrice(brand, p, "car")));
+
+/**
  * Film add-ons for a single area. `includedIn` lists the CAR_PPF packages that already cover it.
  * Headlights match the hub's "Headlight PPF (pair)" add-on.
  */
