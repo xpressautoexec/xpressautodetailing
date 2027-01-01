@@ -67,14 +67,15 @@ export const BrandCards = () => (
             </div>
           ))}
         </dl>
-        <div className="mt-auto flex flex-wrap gap-3 pt-7">
-          <Button variant="pill" onClick={() => quoteWith(b, "brand_card")}>
+        {/* Two equal buttons on one row in every card, so the cards line up whatever the brand name's length. */}
+        <div className="mt-auto grid grid-cols-2 gap-3 pt-7">
+          <Button variant="pill" className="w-full !px-3" onClick={() => quoteWith(b, "brand_card")}>
             Get a quote
           </Button>
           {b.explore && (
-            <Button asChild variant="pillOutline">
+            <Button asChild variant="pillOutline" className="w-full !px-3">
               <a href={`#brand-${b.id}`} onClick={() => trackEvent("ppf_brand_explore", { brand: b.id })}>
-                Explore {b.name}
+                Explore<span className="sr-only"> {b.name}</span>
               </a>
             </Button>
           )}

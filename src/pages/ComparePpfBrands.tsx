@@ -94,14 +94,14 @@ const ComparePpfBrands = () => (
         <BrandCards />
       </Section>
 
-      <Section tone="surface" id="compare">
-        <SectionHeading title="Compare side by side" intro="Pick any two brands or all three, choose a film type, and open the technical details when you want them." />
-        <CompareTool />
-      </Section>
-
-      <Section id="priorities">
+      <Section tone="surface" id="priorities">
         <SectionHeading title="What matters most to you?" intro="Tap your priorities. Each one shows the films that fit and the reason." />
         <PriorityPicker />
+      </Section>
+
+      <Section id="compare">
+        <SectionHeading title="Compare side by side" intro="Pick any two brands or all three, choose a film type, and open the technical details when you want them." />
+        <CompareTool />
       </Section>
 
       <Section tone="surface" id="finder">

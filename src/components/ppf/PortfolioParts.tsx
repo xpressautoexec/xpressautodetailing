@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
 import { Section, cardClass } from "@/components/site/Section";
@@ -89,9 +89,28 @@ export const ProjectCard = ({ entry }: { entry: PortfolioEntry }) => {
   );
 };
 
-/** A short silent clip: shows its poster until tapped, then plays in place. */
+/** Fired when a clip starts, so every other clip on the page stops and drops back to its poster. */
+const CLIP_PLAY_EVENT = "xp:ppf-clip-play";
+
+/**
+ * A short silent clip: shows its poster until tapped, then plays in place.
+ * Only one clip plays at a time. Starting one unmounts the others' video elements,
+ * so a page of clips never has several decoding and looping at once.
+ */
 export const ClipTile = ({ item, label }: { item: PortfolioItem; label: string }) => {
+  const id = useId();
   const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const stopIfOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== id) setPlaying(false);
+    };
+    window.addEventListener(CLIP_PLAY_EVENT, stopIfOther);
+    return () => window.removeEventListener(CLIP_PLAY_EVENT, stopIfOther);
+  }, [id]);
+  const play = () => {
+    window.dispatchEvent(new CustomEvent(CLIP_PLAY_EVENT, { detail: id }));
+    setPlaying(true);
+  };
   return (
     <figure>
       <div className="relative aspect-[9/16] overflow-hidden rounded-card bg-charcoal-2">
@@ -100,6 +119,7 @@ export const ClipTile = ({ item, label }: { item: PortfolioItem; label: string }
             src={item.src}
             poster={item.thumb}
             className="h-full w-full object-cover"
+            preload="auto"
             autoPlay
             muted
             loop
@@ -110,7 +130,7 @@ export const ClipTile = ({ item, label }: { item: PortfolioItem; label: string }
         ) : (
           <button
             type="button"
-            onClick={() => setPlaying(true)}
+            onClick={play}
             className="group block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric"
             aria-label={`Play clip: ${label}`}
           >
