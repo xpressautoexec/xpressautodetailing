@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import LandingPage from "@/components/site/LandingPage";
 import { PortfolioTeaser } from "@/components/ppf/PortfolioParts";
 import { Section, SectionHeading } from "@/components/site/Section";
-import heroImg from "@/assets/windshield-ppf-hero.jpg";
+import heroImg from "@/assets/jobs/exoshield-windshield-ppf-install.webp";
 import {
   WINDSHIELD_PPF,
   WINDSHIELD_REPLACEMENT_COSTS,
